@@ -531,9 +531,14 @@ class PitchControlLayerGenerator:
     interval_dict: PitchControlIntervalMap = dataclasses.field(
         default_factory=PitchControlIntervalMap
     )
-    anchor_curve: PitchControlAnchorCurve | None = dataclasses.field(init=False, default=None)
+    _note_ranges: dataclasses.InitVar[list[tuple[int, int]] | None] = None
+    anchor_curves: PitchControlIntervalMap = dataclasses.field(
+        default_factory=PitchControlIntervalMap
+    )
 
-    def __post_init__(self, _pitch_controls: list[PitchControl]) -> None:
+    def __post_init__(
+        self, _pitch_controls: list[PitchControl], _note_ranges: list[tuple[int, int]] | None
+    ) -> None:
         anchors: list[tuple[int, float]] = []
         for pitch_control in _pitch_controls:
             if pitch_control.type_ == "curve" and len(pitch_control.points):
@@ -551,33 +556,27 @@ class PitchControlLayerGenerator:
             elif pitch_control.type_ == "point":
                 anchors.append((pitch_control.pos, pitch_control.pitch * 100))
         if len(anchors) >= 2:
-            anchors.sort()
-            anchor_ticks: list[int] = []
-            anchor_values: list[float] = []
-            for anchor_pos, anchor_value in anchors:
-                if anchor_ticks and anchor_ticks[-1] == anchor_pos:
-                    anchor_values[-1] = anchor_value
-                else:
-                    anchor_ticks.append(anchor_pos)
-                    anchor_values.append(anchor_value)
-            if len(anchor_ticks) >= 2:
-                self.anchor_curve = PitchControlAnchorCurve(
-                    ticks=anchor_ticks, values=anchor_values
-                )
+            values_by_tick = dict(sorted(anchors))
+            ticks = list(values_by_tick)
+            ranges = _note_ranges if _note_ranges is not None else [(ticks[0], ticks[-1])]
+            for start, end in ranges:
+                left = bisect.bisect_left(ticks, start)
+                right = bisect.bisect_right(ticks, end)
+                section = ticks[left:right]
+                if not section:
+                    continue
+                values = [values_by_tick[tick] for tick in section]
+                if right < len(ticks) and section[-1] < end:
+                    section.append(end)
+                    values.append(values[-1])
+                self.anchor_curves.append_curve(PitchControlAnchorCurve(section, values))
 
     def value_at_ticks(self, ticks: int) -> float | None:
         value = self.interval_dict.get(ticks)
-        if value is not None:
-            return value
-        if self.anchor_curve is not None:
-            return self.anchor_curve.value_at_ticks(ticks)
-        return None
+        return value if value is not None else self.anchor_curves.get(ticks)
 
     def domain(self) -> portion.Interval:
-        result = self.interval_dict.domain()
-        if self.anchor_curve is not None:
-            result |= self.anchor_curve.domain()
-        return result
+        return self.interval_dict.domain() | self.anchor_curves.domain()
 
 
 @dataclasses.dataclass
@@ -599,7 +598,17 @@ class SynthVPitchSimulator:
         self.gaussian_layer = GaussianLayerGenerator(_note_list)
         self.vibrato_layer = VibratoLayerGenerator(_note_list)
         if _pitch_controls:
-            self.pitch_control_layer = PitchControlLayerGenerator(_pitch_controls)
+            note_ranges: list[tuple[int, int]] = []
+            for i, note in enumerate(_note_list):
+                start = round(self.synchronizer.get_actual_ticks_from_secs(note.start))
+                end = round(self.synchronizer.get_actual_ticks_from_secs(note.end))
+                if i and note.start - _note_list[i - 1].end <= MAX_BREAK:
+                    note_ranges[-1] = (note_ranges[-1][0], end)
+                else:
+                    note_ranges.append((start, end))
+            self.pitch_control_layer = PitchControlLayerGenerator(
+                _pitch_controls, _note_ranges=note_ranges
+            )
 
     def pitch_at_ticks(self, ticks: int) -> float:
         return self.pitch_at_secs(self.synchronizer.get_actual_secs_from_ticks(ticks), ticks)
