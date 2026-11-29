@@ -59,6 +59,14 @@ from .track_merge_utils import track_override_with
 clip = cast("Callable[[int], int]", partial(clamp, lower=-1000, upper=1000))
 
 
+def _group_database(database: SVDatabase, parent: SVDatabase) -> SVDatabase:
+    if database.language_override or ("language" in database.model_fields_set and database.language):
+        return database
+    return database.model_copy(
+        update={"language": parent.language, "language_override": parent.language_override}
+    )
+
+
 @dataclasses.dataclass
 class SynthVParser:
     options: InputOptions
@@ -471,6 +479,7 @@ class SynthVParser:
         note = Note(
             start_pos=position_to_ticks(sv_note.onset),
             key_number=sv_note.pitch,
+            even_syllable_duration=sv_note.attributes.even_syllable_duration,
         )
         note.length = position_to_ticks(sv_note.onset + sv_note.duration) - note.start_pos
         note.lyric = SVNote.normalize_lyric(sv_note.lyrics)
@@ -675,6 +684,7 @@ class SynthVParser:
             )
             if self.options.group.value == GroupOption.SPLIT.value:
                 for sv_ref in sv_track.groups:
+                    database = _group_database(sv_ref.database, sv_track.main_ref.database)
                     group = (
                         self.group_library[sv_ref.group_id] + sv_ref.blick_offset
                         ^ sv_ref.pitch_offset
@@ -690,7 +700,7 @@ class SynthVParser:
                         SingingTrack(
                             ai_singer_name=sv_ref.database.name,
                             title=f"{group.name} ({self.group_split_counts[sv_ref.group_id]})",
-                            note_list=self.parse_note_list(group.notes, sv_ref.database),
+                            note_list=self.parse_note_list(group.notes, database),
                             edited_params=self.parse_params(
                                 group.parameters,
                                 group.notes,
@@ -702,6 +712,7 @@ class SynthVParser:
             elif self.options.group.value == GroupOption.MERGE.value:
                 merged_group = sv_track.main_group
                 for sv_ref in sv_track.groups:
+                    database = _group_database(sv_ref.database, sv_track.main_ref.database)
                     group = (
                         self.group_library[sv_ref.group_id] + sv_ref.blick_offset
                         ^ sv_ref.pitch_offset
@@ -718,7 +729,7 @@ class SynthVParser:
                             SingingTrack(
                                 ai_singer_name=sv_ref.database.name,
                                 title=f"{group.name} ({self.group_split_counts[sv_ref.group_id]})",
-                                note_list=self.parse_note_list(group.notes, sv_ref.database),
+                                note_list=self.parse_note_list(group.notes, database),
                                 edited_params=self.parse_params(
                                     group.parameters,
                                     group.notes,
@@ -730,7 +741,7 @@ class SynthVParser:
                     else:
                         track_override_with(
                             singing_track,
-                            self.parse_note_list(group.notes, sv_ref.database),
+                            self.parse_note_list(group.notes, database),
                             self.parse_params(
                                 group.parameters,
                                 group.notes,

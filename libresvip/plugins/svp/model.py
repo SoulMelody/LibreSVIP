@@ -250,7 +250,7 @@ class SVNoteAttributes(SVBaseAttributes):
     strength: list[float] | None = None
     r_tone: float | None = Field(None, alias="rTone")
     r_intonation: float | None = Field(None, alias="rIntonation")
-    even_syllable_duration: float | None = Field(None, alias="evenSyllableDuration")
+    even_syllable_duration: bool | None = Field(None, alias="evenSyllableDuration")
     phonemes: list[SVPhonemeAttribute] | None = None
     muted: bool | None = None
 
