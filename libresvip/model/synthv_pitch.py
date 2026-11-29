@@ -590,11 +590,17 @@ class PitchControlLayerGenerator:
             for tick in ticks:
                 if tick not in assigned:
                     self.anchor_offsets.append_curve(
-                        PitchControlAnchorCurve([tick], [values_by_tick[tick] - _base_pitch_at_tick(tick)])
+                        PitchControlAnchorCurve(
+                            [tick], [values_by_tick[tick] - _base_pitch_at_tick(tick)]
+                        )
                     )
             self.anchor_offsets.curves.sort(key=lambda curve: curve.ticks[0])
-            self.anchor_offsets._curve_starts = [curve.ticks[0] for curve in self.anchor_offsets.curves]
-            self.anchor_offsets._curve_ends = [curve.ticks[-1] for curve in self.anchor_offsets.curves]
+            self.anchor_offsets._curve_starts = [
+                curve.ticks[0] for curve in self.anchor_offsets.curves
+            ]
+            self.anchor_offsets._curve_ends = [
+                curve.ticks[-1] for curve in self.anchor_offsets.curves
+            ]
             for start, end in _individual_notes:
                 left = bisect.bisect_left(ticks, start)
                 right = bisect.bisect_right(ticks, end)
@@ -625,11 +631,19 @@ class PitchControlLayerGenerator:
                         PitchControlAnchorCurve(section, [values_by_tick[tick] for tick in section])
                     )
             self.anchor_absolute.curves.sort(key=lambda curve: curve.ticks[0])
-            self.anchor_absolute._curve_starts = [curve.ticks[0] for curve in self.anchor_absolute.curves]
-            self.anchor_absolute._curve_ends = [curve.ticks[-1] for curve in self.anchor_absolute.curves]
+            self.anchor_absolute._curve_starts = [
+                curve.ticks[0] for curve in self.anchor_absolute.curves
+            ]
+            self.anchor_absolute._curve_ends = [
+                curve.ticks[-1] for curve in self.anchor_absolute.curves
+            ]
 
     def domain(self) -> portion.Interval:
-        return self.interval_dict.domain() | self.anchor_offsets.domain() | self.anchor_absolute.domain()
+        return (
+            self.interval_dict.domain()
+            | self.anchor_offsets.domain()
+            | self.anchor_absolute.domain()
+        )
 
 
 @dataclasses.dataclass
