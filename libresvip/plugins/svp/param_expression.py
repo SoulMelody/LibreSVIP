@@ -17,10 +17,12 @@ from libresvip.model.synthv_pitch import (
 )
 from libresvip.utils.search import binary_find_last
 
+from .constants import TICK_RATE
+from .cubic import cubic_segment
 from .interval_utils import position_to_ticks
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable
+    from collections.abc import Callable, Iterable, Sequence
 
     import portion
 
@@ -120,6 +122,9 @@ class CurveGenerator(ParamExpression):
     ]
     _base_value: dataclasses.InitVar[int]
     interval: portion.Interval | None = None
+    cubic_points: Sequence[tuple[int, float]] | None = None
+    cubic_offset: int = 0
+    cubic_mapping: Callable[[float], float] = float
 
     def __post_init__(
         self,
@@ -144,10 +149,39 @@ class CurveGenerator(ParamExpression):
         self.interpolation = _interpolation
         self.base_value = _base_value
         self.pos_indexes = [(p.x, i) for i, p in enumerate(self.point_list)]
+        if self.cubic_points is not None:
+            points: list[tuple[int, float]] = []
+            count = 0
+            for pos, value in self.cubic_points:
+                if points and points[-1][0] == pos:
+                    count += 1
+                    points[-1] = (pos, points[-1][1] + (value - points[-1][1]) / count)
+                else:
+                    points.append((pos, value))
+                    count = 1
+            self.cubic_points = points
+            self.point_list = [
+                Point(position_to_ticks(pos) + self.cubic_offset, round(self.cubic_mapping(value)))
+                for pos, value in points
+            ]
+            self.pos_indexes = [(p[0], i) for i, p in enumerate(points)]
 
     def value_at_ticks(self, ticks: int) -> float:
         if len(self.point_list) == 0 or (self.interval is not None and ticks not in self.interval):
             return self.base_value
+        if self.cubic_points is not None:
+            pos = (ticks - self.cubic_offset) * TICK_RATE
+            index_item = binary_find_last(self.pos_indexes, lambda item: item[0] <= pos)
+            if index_item is None:
+                return self.cubic_mapping(self.cubic_points[0][1])
+            _, index = index_item
+            x0, y0 = self.cubic_points[index]
+            if index == len(self.cubic_points) - 1:
+                return self.cubic_mapping(y0)
+            x1 = self.cubic_points[index + 1][0]
+            t = (pos - x0) / (x1 - x0)
+            a, b, c, d = cubic_segment(self.cubic_points, index)
+            return self.cubic_mapping(((a * t + b) * t + c) * t + d)
         index_item = binary_find_last(self.pos_indexes, lambda item: item[0] <= ticks)
         if index_item is None:
             return self.point_list[0].y
@@ -166,11 +200,24 @@ class CurveGenerator(ParamExpression):
                 )
             )
             return result
+        if self.cubic_points is not None:
+            first = self.point_list[0]
+            result.append(Point.start_point(first.y))
+            previous = first.x
+            for point in self.point_list[1:]:
+                result.extend(
+                    Point(tick, round(self.value_at_ticks(tick)))
+                    for tick in range(previous, point.x, step)
+                )
+                previous = point.x
+            result.append(Point(previous, round(self.value_at_ticks(previous))))
+            result.append(Point.end_point(self.point_list[-1].y))
+            return result
         prev_point = self.point_list[0]
         result.extend(
             (
                 Point.start_point(prev_point.y),
-                Point(prev_point.x, prev_point.y),
+                prev_point,
             )
         )
         for current_point in self.point_list[1:]:
@@ -186,7 +233,7 @@ class CurveGenerator(ParamExpression):
                     v = round(self.interpolation(p, prev_point, current_point))
                     result.append(Point(p, v))
             prev_point = current_point
-        result.extend((Point(prev_point.x, prev_point.y), Point.end_point(prev_point.y)))
+        result.extend((prev_point, Point.end_point(prev_point.y)))
         return result
 
 

@@ -173,6 +173,16 @@ class SVParamCurve(SVBasePoints):
             if (
                 abs(points[i - 1].value - default_value) < tolerance
                 and abs(points[i].value - default_value) < tolerance
+                and (
+                    self.mode != "cubic"
+                    or (
+                        (i < 2 or abs(points[i - 2].value - default_value) < tolerance)
+                        and (
+                            i + 1 == len(points)
+                            or abs(points[i + 1].value - default_value) < tolerance
+                        )
+                    )
+                )
             ):
                 if start < end:
                     interval |= RangeInterval([(start, end)])

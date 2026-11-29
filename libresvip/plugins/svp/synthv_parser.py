@@ -29,7 +29,6 @@ from libresvip.model.point import Point
 from libresvip.utils.music_math import (
     clamp,
     cosine_easing_in_out_interpolation,
-    cubic_interpolation,
     db_to_float,
     linear_interpolation,
     ratio_to_db,
@@ -61,7 +60,9 @@ clip = cast("Callable[[int], int]", partial(clamp, lower=-1000, upper=1000))
 
 
 def _group_database(database: SVDatabase, parent: SVDatabase) -> SVDatabase:
-    if database.language_override or ("language" in database.model_fields_set and database.language):
+    if database.language_override or (
+        "language" in database.model_fields_set and database.language
+    ):
         return database
     return database.model_copy(
         update={"language": parent.language, "language_override": parent.language_override}
@@ -94,10 +95,32 @@ class SynthVParser:
     ) -> Callable[[float, tuple[float, float], tuple[float, float]], float]:
         if mode == "cosine":
             return cosine_easing_in_out_interpolation
-        elif mode == "cubic":
-            return cubic_interpolation
         else:
             return linear_interpolation
+
+    def curve_expression(
+        self,
+        curve: SVParamCurve,
+        base: int,
+        mapping: Callable[[float], float] = float,
+        offset: int = 0,
+    ) -> CurveGenerator:
+        cubic = curve.mode == "cubic"
+        return CurveGenerator(
+            _point_list=(
+                []
+                if cubic
+                else [
+                    Point(position_to_ticks(point.offset) + offset, round(mapping(point.value)))
+                    for point in curve.points.root
+                ]
+            ),
+            _interpolation=self.parse_interpolation(curve.mode),
+            _base_value=base,
+            cubic_points=curve.points.root if cubic else None,
+            cubic_offset=offset,
+            cubic_mapping=mapping,
+        )
 
     def parse_audio_offset(self, offset: int) -> int:
         if offset >= 0:
@@ -133,62 +156,23 @@ class SynthVParser:
         if base_value is None:
             base_value = 0.0
         curve = ParamCurve()
-        interpolation_func = self.parse_interpolation(sv_curve.mode)
-        decoded_base_value = mapping_func(base_value)
-
-        generator = CurveGenerator(
-            _point_list=[
-                Point(
-                    position_to_ticks(point.offset) + self.first_bar_tick,
-                    mapping_func(point.value + base_value),
-                )
-                for point in sv_curve.points.root
-            ],
-            _interpolation=interpolation_func,
-            _base_value=decoded_base_value,
-        )
-        if master_curve is None or not len(master_curve.points):
+        if master_curve is None or not master_curve.points or not sv_curve.points:
+            source = master_curve if master_curve is not None and not sv_curve.points else sv_curve
+            generator = self.curve_expression(
+                source,
+                mapping_func(base_value),
+                lambda v: mapping_func(v + base_value),
+                self.first_bar_tick,
+            )
             curve.points.root = [
                 Point(point.x, clip(point.y)) for point in generator.get_converted_curve(5)
             ]
             return curve
-        if not len(sv_curve.points):
-            master_generator = CurveGenerator(
-                _point_list=[
-                    Point(
-                        position_to_ticks(point.offset) + self.first_bar_tick,
-                        mapping_func(point.value + base_value),
-                    )
-                    for point in master_curve.points.root
-                ],
-                _interpolation=interpolation_func,
-                _base_value=decoded_base_value,
-            )
-            curve.points.root = [
-                Point(point.x, clip(point.y)) for point in master_generator.get_converted_curve(5)
-            ]
-            return curve
-        group_expr = CurveGenerator(
-            _point_list=[
-                Point(
-                    position_to_ticks(point.offset) + self.first_bar_tick,
-                    round(point.value * 1000),
-                )
-                for point in sv_curve.points.root
-            ],
-            _interpolation=self.parse_interpolation(sv_curve.mode),
-            _base_value=round(base_value * 1000),
+        group_expr = self.curve_expression(
+            sv_curve, round(base_value * 1000), lambda value: value * 1000, self.first_bar_tick
         )
-        master_expr = CurveGenerator(
-            _point_list=[
-                Point(
-                    position_to_ticks(point.offset) + self.first_bar_tick,
-                    round(point.value * 1000),
-                )
-                for point in master_curve.points.root
-            ],
-            _interpolation=self.parse_interpolation(master_curve.mode),
-            _base_value=0,
+        master_expr = self.curve_expression(
+            master_curve, 0, lambda value: value * 1000, self.first_bar_tick
         )
         compound_expr = group_expr + master_expr
         group_points = group_expr.point_list
@@ -222,7 +206,13 @@ class SynthVParser:
                 current_point = master_points[j]
                 j += 1
                 current_point_is_base = current_point.y == 0
-            if prev_point_is_base and current_point_is_base and prev_point.x <= current_point.x:
+            if (
+                sv_curve.mode != "cubic"
+                and master_curve.mode != "cubic"
+                and prev_point_is_base
+                and current_point_is_base
+                and prev_point.x <= current_point.x
+            ):
                 curve.points.append(
                     Point(
                         prev_point.x,
@@ -273,51 +263,15 @@ class SynthVParser:
             curve.points.append(Point.start_point())
             curve.points.append(Point.end_point())
             return curve
-        pitch_diff_expr: ParamExpression = CurveGenerator(
-            _point_list=[
-                Point(
-                    position_to_ticks(point.offset),
-                    round(point.value),
-                )
-                for point in pitch_diff.points.root
-            ],
-            _interpolation=self.parse_interpolation(pitch_diff.mode),
-            _base_value=0,
-        )
-        vibrato_env_expr: ParamExpression = CurveGenerator(
-            _point_list=[
-                Point(
-                    position_to_ticks(point.offset),
-                    round(point.value * 1000),
-                )
-                for point in vibrato_env.points.root
-            ],
-            _interpolation=self.parse_interpolation(vibrato_env.mode),
-            _base_value=1000,
+        pitch_diff_expr: ParamExpression = self.curve_expression(pitch_diff, 0)
+        vibrato_env_expr: ParamExpression = self.curve_expression(
+            vibrato_env, 1000, lambda value: value * 1000
         )
         if master_pitch_diff is not None:
-            pitch_diff_expr += CurveGenerator(
-                _point_list=[
-                    Point(
-                        position_to_ticks(point.offset),
-                        round(point.value),
-                    )
-                    for point in master_pitch_diff.points.root
-                ],
-                _interpolation=self.parse_interpolation(master_pitch_diff.mode),
-                _base_value=0,
-            )
+            pitch_diff_expr += self.curve_expression(master_pitch_diff, 0)
         if master_vibrato_env is not None:
-            vibrato_env_expr += CurveGenerator(
-                _point_list=[
-                    Point(
-                        position_to_ticks(point.offset),
-                        round(point.value * 1000),
-                    )
-                    for point in master_vibrato_env.points.root
-                ],
-                _interpolation=self.parse_interpolation(vibrato_env.mode),
-                _base_value=0,
+            vibrato_env_expr += self.curve_expression(
+                master_vibrato_env, 0, lambda value: value * 1000
             )
         if self.options.instant:
             instant_interval = RangeInterval(
@@ -330,18 +284,9 @@ class SynthVParser:
                     if note.instant_mode is not False
                 ]
             )
-            pitch_diff_expr += CurveGenerator(
-                interval=instant_interval.interval,
-                _point_list=[
-                    Point(
-                        position_to_ticks(point.offset),
-                        round(point.value),
-                    )
-                    for point in self.instant_pitch.points.root
-                ],
-                _interpolation=self.parse_interpolation(self.instant_pitch.mode),
-                _base_value=0,
-            )
+            instant_expr = self.curve_expression(self.instant_pitch, 0)
+            instant_expr.interval = instant_interval.interval
+            pitch_diff_expr += instant_expr
         interval = RangeInterval(
             [
                 (
@@ -407,16 +352,26 @@ class SynthVParser:
                 param_edited_range.interval |= generator.pitch_control_layer.domain()
             if master_vibrato_env is not None:
                 param_edited_range |= master_vibrato_env.edited_range(1.0)
+            if self.options.instant and self.instant_pitch.mode == "cubic":
+                param_edited_range |= self.instant_pitch.edited_range() & instant_interval
             interval &= note_edited_range | param_edited_range
-        anchor_ticks = sorted(
-            {
-                position_to_ticks(c.pos + point.offset)
-                for c in pitch_controls or []
-                if c.type_ == "curve"
-                for point in c.points.root
-            }
-            | {position_to_ticks(c.pos) for c in pitch_controls or [] if c.type_ == "point"}
-        )
+        knots = {
+            position_to_ticks(c.pos + point.offset)
+            for c in pitch_controls or []
+            if c.type_ == "curve"
+            for point in c.points.root
+        }
+        knots.update(position_to_ticks(c.pos) for c in pitch_controls or [] if c.type_ == "point")
+        for param in (
+            pitch_diff,
+            master_pitch_diff,
+            vibrato_env,
+            master_vibrato_env,
+            self.instant_pitch if self.options.instant else None,
+        ):
+            if param is not None and param.mode == "cubic":
+                knots.update(position_to_ticks(p.offset) for p in param.points.root)
+        anchor_ticks = sorted(knots)
         curve.points.append(Point.start_point())
         for start, end in interval.sub_ranges():
             curve.points.append(Point(start + self.first_bar_tick, -100))
@@ -428,7 +383,9 @@ class SynthVParser:
                     for i in range(start, stop, step)
                 )
                 start = stop
-            curve.points.append(Point(end + self.first_bar_tick, round(generator.value_at_ticks(end))))
+            curve.points.append(
+                Point(end + self.first_bar_tick, round(generator.value_at_ticks(end)))
+            )
             curve.points.append(Point(end + self.first_bar_tick, -100))
         curve.points.append(Point.end_point())
         return curve
