@@ -528,16 +528,25 @@ class PitchControlAnchorCurve(PitchControlCurve):
 @dataclasses.dataclass
 class PitchControlLayerGenerator:
     _pitch_controls: dataclasses.InitVar[list[PitchControl]]
+    _note_ranges: dataclasses.InitVar[list[tuple[int, int]]]
+    _base_pitch_at_tick: dataclasses.InitVar[Callable[[int], float]]
+    _individual_notes: dataclasses.InitVar[list[tuple[int, int]]]
     interval_dict: PitchControlIntervalMap = dataclasses.field(
         default_factory=PitchControlIntervalMap
     )
-    _note_ranges: dataclasses.InitVar[list[tuple[int, int]] | None] = None
-    anchor_curves: PitchControlIntervalMap = dataclasses.field(
+    anchor_offsets: PitchControlIntervalMap = dataclasses.field(
+        default_factory=PitchControlIntervalMap
+    )
+    anchor_absolute: PitchControlIntervalMap = dataclasses.field(
         default_factory=PitchControlIntervalMap
     )
 
     def __post_init__(
-        self, _pitch_controls: list[PitchControl], _note_ranges: list[tuple[int, int]] | None
+        self,
+        _pitch_controls: list[PitchControl],
+        _note_ranges: list[tuple[int, int]],
+        _base_pitch_at_tick: Callable[[int], float],
+        _individual_notes: list[tuple[int, int]],
     ) -> None:
         anchors: list[tuple[int, float]] = []
         for pitch_control in _pitch_controls:
@@ -555,28 +564,72 @@ class PitchControlLayerGenerator:
                 self.interval_dict.append_curve(PitchControlCurve(ticks=ticks, values=values))
             elif pitch_control.type_ == "point":
                 anchors.append((pitch_control.pos, pitch_control.pitch * 100))
-        if len(anchors) >= 2:
+        if anchors:
             values_by_tick = dict(sorted(anchors))
             ticks = list(values_by_tick)
-            ranges = _note_ranges if _note_ranges is not None else [(ticks[0], ticks[-1])]
-            for start, end in ranges:
-                left = bisect.bisect_left(ticks, start)
-                right = bisect.bisect_right(ticks, end)
+            assigned: set[int] = set()
+            # shortcut: anchors over half a beat from a phrase stay isolated; refine with timing data.
+            for index, (start, end) in enumerate(_note_ranges):
+                left_bound = start - 240
+                right_bound = end + 240
+                if index:
+                    left_bound = max(left_bound, (_note_ranges[index - 1][1] + start) // 2 + 1)
+                if index + 1 < len(_note_ranges):
+                    right_bound = min(right_bound, (end + _note_ranges[index + 1][0]) // 2)
+                left = bisect.bisect_left(ticks, left_bound)
+                right = bisect.bisect_right(ticks, right_bound)
                 section = ticks[left:right]
                 if not section:
                     continue
-                values = [values_by_tick[tick] for tick in section]
+                assigned.update(section)
+                values = [values_by_tick[tick] - _base_pitch_at_tick(tick) for tick in section]
                 if right < len(ticks) and section[-1] < end:
                     section.append(end)
                     values.append(values[-1])
-                self.anchor_curves.append_curve(PitchControlAnchorCurve(section, values))
-
-    def value_at_ticks(self, ticks: int) -> float | None:
-        value = self.interval_dict.get(ticks)
-        return value if value is not None else self.anchor_curves.get(ticks)
+                self.anchor_offsets.append_curve(PitchControlAnchorCurve(section, values))
+            for tick in ticks:
+                if tick not in assigned:
+                    self.anchor_offsets.append_curve(
+                        PitchControlAnchorCurve([tick], [values_by_tick[tick] - _base_pitch_at_tick(tick)])
+                    )
+            self.anchor_offsets.curves.sort(key=lambda curve: curve.ticks[0])
+            self.anchor_offsets._curve_starts = [curve.ticks[0] for curve in self.anchor_offsets.curves]
+            self.anchor_offsets._curve_ends = [curve.ticks[-1] for curve in self.anchor_offsets.curves]
+            for start, end in _individual_notes:
+                left = bisect.bisect_left(ticks, start)
+                right = bisect.bisect_right(ticks, end)
+                section = ticks[left:right]
+                if len(section) >= 2:
+                    self.anchor_absolute.append_curve(
+                        PitchControlAnchorCurve(section, [values_by_tick[tick] for tick in section])
+                    )
+            for (start, end), (next_start, next_end) in itertools.pairwise(_individual_notes):
+                if end >= next_start:
+                    continue
+                if not any(
+                    phrase_start <= end < next_start <= phrase_end
+                    for phrase_start, phrase_end in _note_ranges
+                ):
+                    continue
+                left = bisect.bisect_right(ticks, end) - 1
+                right = bisect.bisect_left(ticks, next_start)
+                if (
+                    left >= 0
+                    and right < len(ticks)
+                    and right == left + 1
+                    and start <= ticks[left]
+                    and ticks[right] <= next_end
+                ):
+                    section = ticks[left : right + 1]
+                    self.anchor_absolute.append_curve(
+                        PitchControlAnchorCurve(section, [values_by_tick[tick] for tick in section])
+                    )
+            self.anchor_absolute.curves.sort(key=lambda curve: curve.ticks[0])
+            self.anchor_absolute._curve_starts = [curve.ticks[0] for curve in self.anchor_absolute.curves]
+            self.anchor_absolute._curve_ends = [curve.ticks[-1] for curve in self.anchor_absolute.curves]
 
     def domain(self) -> portion.Interval:
-        return self.interval_dict.domain() | self.anchor_curves.domain()
+        return self.interval_dict.domain() | self.anchor_offsets.domain() | self.anchor_absolute.domain()
 
 
 @dataclasses.dataclass
@@ -599,15 +652,22 @@ class SynthVPitchSimulator:
         self.vibrato_layer = VibratoLayerGenerator(_note_list)
         if _pitch_controls:
             note_ranges: list[tuple[int, int]] = []
+            individual_notes: list[tuple[int, int]] = []
             for i, note in enumerate(_note_list):
                 start = round(self.synchronizer.get_actual_ticks_from_secs(note.start))
                 end = round(self.synchronizer.get_actual_ticks_from_secs(note.end))
-                if i and note.start - _note_list[i - 1].end <= MAX_BREAK:
+                individual_notes.append((start, end))
+                if i and note.start - _note_list[i - 1].end <= 0.1:
                     note_ranges[-1] = (note_ranges[-1][0], end)
                 else:
                     note_ranges.append((start, end))
             self.pitch_control_layer = PitchControlLayerGenerator(
-                _pitch_controls, _note_ranges=note_ranges
+                _pitch_controls,
+                note_ranges,
+                lambda tick: self.base_layer.pitch_at_secs(
+                    self.synchronizer.get_actual_secs_from_ticks(tick)
+                ),
+                individual_notes,
             )
 
     def pitch_at_ticks(self, ticks: int) -> float:
@@ -620,9 +680,12 @@ class SynthVPitchSimulator:
 
     def _pitch_from_aligned_secs_and_ticks(self, secs: float, ticks: int) -> float:
         if self.pitch_control_layer is not None:
-            pitch_control_value = self.pitch_control_layer.value_at_ticks(ticks)
-            if pitch_control_value is not None:
-                return pitch_control_value
+            if (drawn_pitch := self.pitch_control_layer.interval_dict.get(ticks)) is not None:
+                return drawn_pitch
+            if (absolute := self.pitch_control_layer.anchor_absolute.get(ticks)) is not None:
+                return absolute
+            if (offset := self.pitch_control_layer.anchor_offsets.get(ticks)) is not None:
+                return self.base_layer.pitch_at_secs(secs) + offset
         if not self.base_layer.note_list:
             return 0.0
         return (

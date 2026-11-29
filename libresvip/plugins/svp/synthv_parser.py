@@ -2,6 +2,7 @@ import dataclasses
 import itertools
 import operator
 import re
+from bisect import bisect_left, bisect_right
 from collections.abc import Callable
 from functools import partial, reduce
 from typing import cast
@@ -358,6 +359,8 @@ class SynthVParser:
             _vibrato_env=vibrato_env_expr,
             _pitch_controls=pitch_controls,
         )
+        if generator.pitch_control_layer is not None:
+            interval.interval |= generator.pitch_control_layer.domain()
         if self.options.pitch in {PitchOption.VIBRATO, PitchOption.PLAIN}:
             regard_default_vibrato_as_unedited = self.options.pitch == PitchOption.PLAIN
             pitch_interval = 0.1
@@ -405,20 +408,28 @@ class SynthVParser:
             if master_vibrato_env is not None:
                 param_edited_range |= master_vibrato_env.edited_range(1.0)
             interval &= note_edited_range | param_edited_range
+        anchor_ticks = sorted(
+            {
+                position_to_ticks(c.pos + point.offset)
+                for c in pitch_controls or []
+                if c.type_ == "curve"
+                for point in c.points.root
+            }
+            | {position_to_ticks(c.pos) for c in pitch_controls or [] if c.type_ == "point"}
+        )
         curve.points.append(Point.start_point())
-        for start, end in interval.shift(self.first_bar_tick).sub_ranges():
-            curve.points.append(Point(start, -100))
-            curve.points.extend(
-                Point(i, round(generator.value_at_ticks(i - self.first_bar_tick)))
-                for i in range(start, end, step)
-            )
-            curve.points.append(
-                Point(
-                    end,
-                    round(generator.value_at_ticks(end - self.first_bar_tick)),
+        for start, end in interval.sub_ranges():
+            curve.points.append(Point(start + self.first_bar_tick, -100))
+            left = bisect_right(anchor_ticks, start)
+            right = bisect_left(anchor_ticks, end, lo=left)
+            for stop in itertools.chain(anchor_ticks[left:right], (end,)):
+                curve.points.extend(
+                    Point(i + self.first_bar_tick, round(generator.value_at_ticks(i)))
+                    for i in range(start, stop, step)
                 )
-            )
-            curve.points.append(Point(end, -100))
+                start = stop
+            curve.points.append(Point(end + self.first_bar_tick, round(generator.value_at_ticks(end))))
+            curve.points.append(Point(end + self.first_bar_tick, -100))
         curve.points.append(Point.end_point())
         return curve
 
