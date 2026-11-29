@@ -53,6 +53,7 @@ from .options import (
 )
 from .param_expression import to_note_struct
 from .phoneme_utils import default_phone_marks, number_of_phones, pinyin_to_xsampa, sv_g2p
+from .pitch_fit import fit_pitch_curve
 
 
 @dataclasses.dataclass
@@ -131,9 +132,15 @@ class SynthVGenerator:
                     )
                     raise NotesOverlappedError(msg)
             sv_track.main_group.parameters = self.generate_params(track.edited_params)
-            pitch_curve = track.edited_params.pitch.reduce_sample_rate(
-                self.options.down_sample, interrupt_value=-100
+            cubic_pitch = (
+                self.options.cubic_pitch
+                and self.options.version_compatibility < SVProjectVersionCompatibility.ABOVE_2_0_0
             )
+            pitch_curve = track.edited_params.pitch
+            if not cubic_pitch:
+                pitch_curve = pitch_curve.reduce_sample_rate(
+                    self.options.down_sample, interrupt_value=-100
+                )
             if self.options.version_compatibility >= SVProjectVersionCompatibility.ABOVE_2_0_0:
                 sv_track.main_group.pitch_controls = self.generate_pitch_controls(pitch_curve)
 
@@ -340,6 +347,7 @@ class SynthVGenerator:
         point_list = sv_curve.points
         min_interval = 1
         last_point = None
+        protected: set[int] = set()
         for segment in self.iter_pitch_segments(curve):
             if last_point is None or last_point.x + min_interval < segment[0].x:
                 if last_point is not None and last_point.x + 2 * min_interval < segment[0].x:
@@ -350,6 +358,13 @@ class SynthVGenerator:
                     SVPoint(offset=ticks_to_position(segment[0].x - min_interval), value=0)
                 )
 
+                if self.options.cubic_pitch:
+                    protected.add(ticks_to_position(segment[0].x - min_interval))
+                    if last_point is not None:
+                        protected.add(ticks_to_position(last_point.x + min_interval))
+            if self.options.cubic_pitch:
+                protected.add(ticks_to_position(segment[0].x))
+                protected.add(ticks_to_position(segment[-1].x))
             add_delta(*segment[0])
             for left, right in pairwise(segment):
                 i = bisect_right(transition_ticks, left.x)
@@ -362,6 +377,13 @@ class SynthVGenerator:
             point_list.append(
                 SVPoint(offset=ticks_to_position(last_point.x + min_interval), value=0)
             )
+            if self.options.cubic_pitch:
+                protected.add(ticks_to_position(last_point.x + min_interval))
+        if self.options.cubic_pitch and len(point_list) >= 2:
+            fitted = fit_pitch_curve(point_list.root, protected)
+            if fitted is not None:
+                sv_curve.points.root = fitted
+                sv_curve.mode = "cubic"
         return sv_curve
 
     def phonemes_for(self, note: Note) -> str | None:

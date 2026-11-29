@@ -144,6 +144,13 @@ msgstr "サンプリング間隔を小さくするとパラメータカーブの
 msgid "Override default language for the voicebank"
 msgstr "音源の既定言語を上書き"
 
+msgid "Fit legacy pitch deviation with cubic curves (5 cents)"
+msgstr "旧バージョンのピッチ偏差を三次曲線で近似（5 セント）"
+
+msgid "For Synthesizer V 1.x only; uses the full-resolution pitch curve instead of the sampling interval. Falls back to linear if cubic fitting cannot meet the tolerance."
+msgstr "Synthesizer V 1.x 専用。サンプリング間隔を使わず、元の解像度のピッチカーブを使用します。三次曲線で許容誤差を満たせない場合は線形曲線を使用します。"
+
+
 msgid "SynthV Studio"
 msgstr "SynthV Studio"
 

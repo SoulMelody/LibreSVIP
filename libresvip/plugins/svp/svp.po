@@ -154,6 +154,13 @@ msgstr ""
 msgid "Override default language for the voicebank"
 msgstr ""
 
+msgid "Fit legacy pitch deviation with cubic curves (5 cents)"
+msgstr ""
+
+msgid "For Synthesizer V 1.x only; uses the full-resolution pitch curve instead of the sampling interval. Falls back to linear if cubic fitting cannot meet the tolerance."
+msgstr ""
+
+
 msgid "SynthV Studio"
 msgstr ""
 
