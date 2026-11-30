@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
-"PO-Revision-Date: 2026-10-10 05:32\n"
+"PO-Revision-Date: 2026-11-30 07:43\n"
 
 msgid "TLPX v0 (legacy)"
 msgstr "TLPX v0(旧版)"
