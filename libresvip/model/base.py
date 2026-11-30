@@ -199,6 +199,7 @@ class Note(BaseModel):
     lyric: str = Field("", alias="Lyric")
     pronunciation: str | None = Field(None, alias="Pronunciation")
     edited_phones: Phones | None = Field(None, alias="EditedPhones")
+    even_syllable_duration: bool | None = Field(None, alias="EvenSyllableDuration")
     vibrato: VibratoParam | None = Field(None, alias="Vibrato")
 
     @property

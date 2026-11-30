@@ -393,6 +393,7 @@ class SynthVGenerator:
             else None,
             onset=onset,
             pitch=note.key_number,
+            attributes=SVNoteAttributes(even_syllable_duration=note.even_syllable_duration),
             lyrics=note.lyric or note.pronunciation or "",
             duration=ticks_to_position(note.end_pos) - onset,
         )
