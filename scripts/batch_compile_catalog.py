@@ -7,6 +7,8 @@ if __name__ == "__main__":
     for file_path in base_dir.rglob("**/*.po"):
         if file_path.parent.name == "LC_MESSAGES":
             continue
+        if not any((file_path.parent / "locales").glob(f"*/LC_MESSAGES/{file_path.name}")):
+            continue
         cmdinst = setuptools_frontend.compile_catalog()
         cmdinst.initialize_options()
         cmdinst.domain = file_path.stem
