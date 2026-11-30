@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Japanese\n"
 "Language: ja_JP\n"
-"PO-Revision-Date: 2026-10-10 05:33\n"
+"PO-Revision-Date: 2026-11-30 07:43\n"
 
 msgid "Compatible with Synthesizer V Studio 1.9.0 and below"
 msgstr "Synthesizer V Studio 1.9.0 以前と互換"
@@ -149,7 +149,6 @@ msgstr "旧バージョンのピッチ偏差を三次曲線で近似（5 セン�
 
 msgid "For Synthesizer V 1.x only; uses the full-resolution pitch curve instead of the sampling interval. Falls back to linear if cubic fitting cannot meet the tolerance."
 msgstr "Synthesizer V 1.x 専用。サンプリング間隔を使わず、元の解像度のピッチカーブを使用します。三次曲線で許容誤差を満たせない場合は線形曲線を使用します。"
-
 
 msgid "SynthV Studio"
 msgstr "SynthV Studio"
