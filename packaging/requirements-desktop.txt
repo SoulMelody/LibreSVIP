@@ -12,18 +12,19 @@ construct==2.10.70
 construct-typing==0.8.1
 cryptography==50.0.2
 dbus-fast==5.2.0 ; sys_platform == 'linux'
-desktop-notifier==6.2.0
+desktop-notifier==6.3.0
 fsspec==2026.9.0
 h11==0.16.0 ; sys_platform != 'emscripten'
 httpcore2==2.16.2 ; sys_platform != 'emscripten'
 httpx2==2.16.2
 httpx2-jsfetch==1.0 ; python_full_version >= '3.12' and sys_platform == 'emscripten'
 idna==3.20
+immutabledict==4.3.1
 jinja2==3.1.6
 jyutping==0.3.4
 ko-pron==1.3
 loguru==0.8.0
-lxml==6.2.0
+lxml==6.2.1
 macholib==1.16.4 ; sys_platform == 'darwin'
 markupsafe==3.0.4
 more-itertools==11.2.1
