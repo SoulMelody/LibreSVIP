@@ -14,6 +14,61 @@ jobs:
         id: get_version
         run: echo "VERSION=${GITHUB_REF/refs\/tags\/v/}" >> $GITHUB_OUTPUT
 
+  release_cli_windows_x86:
+    runs-on: windows-latest
+    needs: [make-outputs]
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          version: "latest"
+          cache-suffix: cli-windows-x86
+      - name: Set up rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: i686-pc-windows-msvc
+      - name: Download OpenSSL
+        uses: dawidd6/action-download-artifact@v28
+        with:
+          repo: pyca/infra
+          workflow: build-windows-openssl.yml
+          branch: main
+          workflow_conclusion: success
+          name: openssl-win32
+          path: C:/openssl-win32/
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build with pyinstaller
+        shell: bash -el {0}
+        env:
+          OPENSSL_DIR: C:/openssl-win32
+          OPENSSL_STATIC: "1"
+        run: |
+          unset MINGW_PREFIX
+          uv build --wheel
+          uv venv --python cpython-3.15.2-windows-x86-none
+          cd packaging
+          uv pip install -r requirements-cli.txt
+          uv pip install ../dist/*.whl --no-deps
+          uv run pyinstaller libresvip-cli.spec
+          mkdir -p archive
+          cd dist
+          7z a ../archive/LibreSVIP-CLI-${{ needs.make-outputs.outputs.VERSION }}.win-x86.zip libresvip-cli
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: libresvip-cli-win-x86.zip
+          path: ./packaging/archive/
+      - name: Create Release
+        uses: softprops/action-gh-release@v3
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          tag_name: v${{ needs.make-outputs.outputs.VERSION }}
+          files: |
+            ./packaging/archive/LibreSVIP-CLI-${{ needs.make-outputs.outputs.VERSION }}.win-x86.zip
+
   release_cli_windows_amd64:
     runs-on: windows-latest
     needs: [make-outputs]
