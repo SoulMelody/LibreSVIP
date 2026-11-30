@@ -122,7 +122,7 @@ all = [
   { include-group = "test" }
 ]
 agents = [
-  "apm-cli>=0.39.1",
+  "apm-cli>=0.39.2",
   # `flet-mcp` and `flet-cli` hard-pin `flet==<their own version>`, so their version
   # is deliberately left open here: the resolver picks the release matching the `flet`
   # range declared in the `mobile` extra. Pinning them here as well makes Renovate's
@@ -143,11 +143,11 @@ docs = [
 i18n = ["babel>=2.19.0"]
 linting = [
   "prek>=0.5.12",
-  "pyrefly>=1.5.0,<1.5.1",
+  "pyrefly>=1.5.1,<1.5.2",
   "pyside6<6.13.0,>=6.12.0",
   "ruff>=0.17.6",
   "sortedcontainers-stubs>=2.4.3",
-  "ty>=0.0.114",
+  "ty>=0.0.115",
   "types-lxml>=2026.2.16",
   "types-pyinstaller>=6.22.1.20261122",
   "types-pyyaml>=6.0.12.20261122",
