@@ -3,6 +3,7 @@ version: 1.0.0
 description: APM project for LibreSVIP
 author: SoulMelody
 targets:
+  - antigravity
   - claude
   - codex
   - copilot
@@ -16,8 +17,10 @@ dependencies:
     - astral-sh/agent-plugins/plugins/astral/skills/uv#main
     - pydantic/skills/skills/pydantic#main
     - bufbuild/claude-plugins/plugins/protobuf#main
+    - crowdin/skills#main
   mcp:
     - io.github.upstash/context7
+    - io.usefulapi/crowdin
     - name: qt-documentation
       registry: false
       transport: http

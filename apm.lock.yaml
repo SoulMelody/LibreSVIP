@@ -1,7 +1,8 @@
 lockfile_version: '4'
-generated_at: '2026-11-24T02:10:56.146212+00:00'
-apm_version: 0.38.0
+generated_at: '2026-11-30T07:21:39.300329+00:00'
+apm_version: 0.39.1
 manifest_targets:
+- antigravity
 - claude
 - codex
 - copilot
@@ -174,10 +175,116 @@ dependencies:
   native_declared:
   - claude
   - copilot
+- repo_url: crowdin/skills
+  name: crowdin
+  host: github.com
+  resolved_commit: d7ce1ebff4a13dd9d2c424743715c9bd47d41e79
+  resolved_ref: main
+  version: d7ce1eb
+  package_type: marketplace_plugin
+  content_hash: sha256:84a176763f882a32fe84a839d959a3deffc02b323f5273af2dc6ad60de0ea234
+  declared_license: MIT
+  carried_licenses:
+  - path: .apm/skills/context-extraction/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/create-app/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/croql/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/crowdin-api-client/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/crowdin-cli/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/feedback/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/generate-screenshots/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/github-action/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/glossary-term-translations/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/glossary-terms-extraction/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/graphql/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/how-to-crowdin/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/i18n-setup/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/integration-sync/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/lqa-evaluation/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: .apm/skills/translate/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/context-extraction/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/create-app/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/croql/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/crowdin-api-client/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/crowdin-cli/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/feedback/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/generate-screenshots/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/github-action/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/glossary-term-translations/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/glossary-terms-extraction/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/graphql/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/how-to-crowdin/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/i18n-setup/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/integration-sync/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/lqa-evaluation/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
+  - path: skills/translate/LICENSE
+    source: LICENSE
+    hash: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
 - repo_url: pydantic/skills
   name: pydantic
   host: github.com
-  resolved_commit: 98f591c0886eb11df0bdd57804419e11439efc93
+  resolved_commit: 06d0f39341721a983bd6ac931e3629d2006ed70d
   resolved_ref: main
   version: unknown
   virtual_path: skills/pydantic
@@ -209,7 +316,7 @@ dependencies:
   materialization_repo_url: TheQtCompanyRnD/agent-skills
   name: qt-qml
   host: github.com
-  resolved_commit: 062f7c9f0e16b7d2f66cd55e449a3ed85fba699e
+  resolved_commit: dce029506599e3a01bd628d106b005b37c17f525
   resolved_ref: main
   version: unknown
   virtual_path: skills/qt-qml
