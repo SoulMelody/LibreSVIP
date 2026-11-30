@@ -144,6 +144,12 @@ msgstr "Das Abtastintervall reduzieren, um die Genauigkeit der Parameterkurven z
 msgid "Override default language for the voicebank"
 msgstr "Standardsprache für die Voicebank überschreiben"
 
+msgid "Fit legacy pitch deviation with cubic curves (5 cents)"
+msgstr "Tonhöhenabweichung für ältere Versionen mit kubischen Kurven annähern (5 Cent)"
+
+msgid "For Synthesizer V 1.x only; uses the full-resolution pitch curve instead of the sampling interval. Falls back to linear if cubic fitting cannot meet the tolerance."
+msgstr "Nur für Synthesizer V 1.x; verwendet die Tonhöhenkurve in voller Auflösung statt des Abtastintervalls. Falls die kubische Kurve die Toleranz nicht einhält, wird eine lineare Kurve verwendet."
+
 msgid "SynthV Studio"
 msgstr "SynthV Studio"
 

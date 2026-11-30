@@ -258,6 +258,13 @@ class OutputOptions(BaseModel):
             "Reduce the sampling interval to improve the accuracy of parameter curves, but may cause rendering lag (e.g. Synthesizer V Studio Pro + AI voicebank). Please set this value according to your hardware configuration and actual experience."
         ),
     )
+    cubic_pitch: bool = Field(
+        default=False,
+        title=_("Fit legacy pitch deviation with cubic curves (5 cents)"),
+        description=_(
+            "For Synthesizer V 1.x only; uses the full-resolution pitch curve instead of the sampling interval. Falls back to linear if cubic fitting cannot meet the tolerance."
+        ),
+    )
     language_override: LanguageOption = Field(
         default=LanguageOption.MANDARIN,
         title=_("Override default language for the voicebank"),
