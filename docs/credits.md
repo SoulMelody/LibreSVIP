@@ -57,3 +57,4 @@
 | qasync                  | Python library for using asyncio in Qt-based applications.                                                                   | BSD License                                         |
 | soundfile               | An audio library based on libsndfile, CFFI and NumPy                                                                         | BSD License                                         |
 | that-depends            | Simple Dependency injection framework for Python                                                                            | MIT License                                         |
+| yamlcore                | YAML 1.2 Support for PyYAML                                                                            | MIT License                                         |

@@ -9,6 +9,27 @@ except ImportError:
         from yaml_rs import loads as load_yaml_1_2
     except ImportError:
         try:
+            import yaml
+
+            try:
+                from yamlcore import CCoreDumper as CoreDumper
+                from yamlcore import CCoreLoader as CoreLoader
+            except ImportError:
+                from yamlcore import CoreDumper, CoreLoader
+
+            def load_yaml_1_2(text: str) -> dict[str, Any]:
+                return yaml.load(text, CoreLoader)
+
+            def dump_yaml_1_2(data: dict[str, Any]) -> str:
+                return yaml.dump(
+                    data,
+                    None,
+                    CoreDumper,
+                    allow_unicode=True,
+                    sort_keys=False,
+                )
+
+        except ImportError:
             import io
 
             from ruamel.yaml import YAML
@@ -22,27 +43,6 @@ except ImportError:
                 with YAML(output=stream) as yml:
                     yml.dump(data)
                     return stream.getvalue()
-
-        except ImportError:
-            # The following functions are adapted from https://github.com/kislyuk/yq/.
-            from libresvip.core import compat  # noqa: F401 # isort:skip
-
-            import yaml
-
-            from .dumper import get_dumper
-            from .loader import get_loader
-
-            def load_yaml_1_2(text: str) -> dict[str, Any]:
-                return yaml.load(text, get_loader())
-
-            def dump_yaml_1_2(data: dict[str, Any]) -> str:
-                return yaml.dump(
-                    data,
-                    None,
-                    get_dumper(grammar_version="1.2"),
-                    allow_unicode=True,
-                    sort_keys=False,
-                )
 
 
 __all__ = [

@@ -7,7 +7,7 @@ if TYPE_CHECKING:
 
 
 class EchoGenerator(saxutils.XMLGenerator):
-    # from https://code.activestate.com/recipes/84516-using-the-sax2-lexicalhandler-interface/
+    # from https://github.com/ActiveState/code/blob/master/recipes/Python/84516_Using_SAX2_LexicalHandler/recipe-84516.py
 
     def __init__(
         self,

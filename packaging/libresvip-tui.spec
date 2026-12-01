@@ -52,7 +52,7 @@ a = Analysis(
         "xsdata_pydantic.fields",
         "xsdata_pydantic.hooks.class_type",
         "yaml_ft",
-        "yaml",
+        "yamlcore",
         "yaml12",
         "yaml_rs",
     ] + collect_submodules("textual.widgets"),
