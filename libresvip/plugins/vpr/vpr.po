@@ -40,10 +40,10 @@ msgstr ""
 msgid "Vpr"
 msgstr ""
 
-msgid "New Vocaloid Project file"
+msgid "VOCALOID 5/6 project file"
 msgstr ""
 
-msgid "Conversion plugin for New Vocaloid project file"
+msgid "Conversion plugin for VOCALOID 5/6 project file"
 msgstr ""
 
 msgid "SoulMelody"

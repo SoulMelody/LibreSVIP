@@ -54,11 +54,11 @@ msgstr "Standard-Sängername der Voicebank"
 msgid "Vpr"
 msgstr "Vpr"
 
-msgid "New Vocaloid Project file"
-msgstr "Neue Vocaloid-Projektdatei"
+msgid "VOCALOID 5/6 project file"
+msgstr "VOCALOID 5/6-Projektdatei"
 
-msgid "Conversion plugin for New Vocaloid project file"
-msgstr "Konvertierungs-Plugin für neue Vocaloid-Projektdateien"
+msgid "Conversion plugin for VOCALOID 5/6 project file"
+msgstr "Konvertierungs-Plugin für VOCALOID 5/6-Projektdateien"
 
 msgid "SoulMelody"
 msgstr "SoulMelody"

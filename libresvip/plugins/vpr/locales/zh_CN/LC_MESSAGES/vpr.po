@@ -54,11 +54,11 @@ msgstr "默认声库对应的歌手名"
 msgid "Vpr"
 msgstr ""
 
-msgid "New Vocaloid Project file"
-msgstr "新版Vocaloid工程格式"
+msgid "VOCALOID 5/6 project file"
+msgstr "VOCALOID 5/6 工程文件"
 
-msgid "Conversion plugin for New Vocaloid project file"
-msgstr "新版Vocaloid工程格式转换插件"
+msgid "Conversion plugin for VOCALOID 5/6 project file"
+msgstr "VOCALOID 5/6 工程文件转换插件"
 
 msgid "SoulMelody"
 msgstr "岁月静好_初心不忘"
