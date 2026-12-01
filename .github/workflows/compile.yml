@@ -100,7 +100,7 @@ jobs:
       - name: Build docs
         if: steps.changed-files.outputs.docs_any_changed == 'true'
         run: |
-          uv venv
+          uv venv --clear
           uv pip install zensical
           uv run zensical build
 
