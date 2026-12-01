@@ -54,7 +54,6 @@ a = Analysis(
         "yaml_ft",
         "yamlcore",
         "yaml12",
-        "yaml_rs",
     ] + collect_submodules("textual.widgets"),
     hookspath=[],
     hooksconfig={},
