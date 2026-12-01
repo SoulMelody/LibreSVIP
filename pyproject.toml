@@ -133,7 +133,7 @@ code_gen = [
   "datamodel-code-generator>=0.106.0",
   "protoloom>=0.1.4",
   "protoc-gen-py<0.8.0,>=0.7.0",
-  "pyside6-addons<6.13.0,>=6.12.0",
+  "pyside6-addons<6.13.0,>=6.12.1",
   "xsdata[cli]>=26.11.1",
 ]
 docs = [
@@ -143,7 +143,7 @@ i18n = ["babel>=2.19.0"]
 linting = [
   "prek>=0.5.12",
   "pyrefly>=1.5.1,<1.5.2",
-  "pyside6<6.13.0,>=6.12.0",
+  "pyside6<6.13.0,>=6.12.1",
   "ruff>=0.17.6",
   "sortedcontainers-stubs>=2.4.3",
   "ty>=0.0.115",
