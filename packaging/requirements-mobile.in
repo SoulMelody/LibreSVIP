@@ -2,9 +2,6 @@ cffi==2.1.1
 cbor2==6.3.0
 cryptography==48.0.0
 lxml==6.1.3
-# Android only: platformdirs>=4.13 probes jnius for org.kivy.android.PythonActivity at
-# import time, which aborts the process in Flet apps (JNI CallObjectMethodA on null).
-platformdirs==4.12.4
 pydantic==2.14.3
 pydantic-core==2.50.4
 pyyaml==6.0.3
