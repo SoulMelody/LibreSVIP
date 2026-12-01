@@ -55,8 +55,7 @@ pysubs2==1.9.1 ; python_full_version >= '3.12'
 python-dateutil==4.0.0
 python-dotenv==1.2.4
 pywin32-ctypes==0.2.3 ; sys_platform == 'win32'
-pyyaml==6.0.4 ; python_full_version != '3.13.*' or sys_platform == 'emscripten'
-pyyaml-ft==8.0.0 ; python_full_version == '3.13.*' and sys_platform != 'emscripten'
+pyyaml==6.0.4
 retrie==0.3.1
 rich==15.0.0
 ruamel-yaml==0.19.1
@@ -81,6 +80,7 @@ winloop==0.8.4 ; sys_platform == 'win32'
 xsdata==26.11.1
 xsdata-pydantic==24.5
 yaml-rs==0.1.6 ; sys_platform == 'darwin' or sys_platform == 'emscripten' or sys_platform == 'linux' or sys_platform == 'win32'
+yamlcore==0.1.1
 zeromcp==1.10.3
 zhon==2.1.1
 zipctl==0.2.0

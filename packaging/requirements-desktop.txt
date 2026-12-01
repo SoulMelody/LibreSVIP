@@ -50,14 +50,13 @@ pyinstaller @ https://github.com/webcomics/pyinstaller-builder/releases/download
 pyinstaller-hooks-contrib==2026.10
 pymediainfo==7.0.1 ; sys_platform == 'darwin' or sys_platform == 'linux' or sys_platform == 'win32'
 pypinyin==0.55.0
-pyside6-essentials==6.12.0
+pyside6-essentials==6.12.1
 pysubs2==1.8.1 ; python_full_version < '3.12'
 pysubs2==1.9.1 ; python_full_version >= '3.12'
 python-dateutil==4.0.0
 python-dotenv==1.2.4
 pywin32-ctypes==0.2.3 ; sys_platform == 'win32'
-pyyaml==6.0.4 ; python_full_version != '3.13.*' or sys_platform == 'emscripten'
-pyyaml-ft==8.0.0 ; python_full_version == '3.13.*' and sys_platform != 'emscripten'
+pyyaml==6.0.4
 qasync==0.28.0
 retrie==0.3.1
 ruamel-yaml==0.19.1
@@ -65,7 +64,7 @@ ruamel-yaml-clib==0.2.15 ; sys_platform != 'darwin' and sys_platform != 'emscrip
 rubicon-objc==0.6.0 ; sys_platform == 'darwin'
 setuptools==84.2.1
 shellingham==1.5.4
-shiboken6==6.12.0
+shiboken6==6.12.1
 sortedcontainers==2.4.0
 soundfile==0.14.0 ; sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32'
 svg-py==1.10.0
@@ -92,6 +91,7 @@ winrt-windows-ui-notifications==4!10.0.28000.2957 ; sys_platform == 'win32'
 xsdata==26.11.1
 xsdata-pydantic==24.5
 yaml-rs==0.1.6 ; sys_platform == 'darwin' or sys_platform == 'emscripten' or sys_platform == 'linux' or sys_platform == 'win32'
+yamlcore==0.1.1
 zhon==2.1.1
 zipctl==0.2.0
 zstandard==0.25.0 ; python_full_version < '3.14' and platform_python_implementation == 'CPython' and sys_platform != 'darwin' and sys_platform != 'linux' and sys_platform != 'win32'
