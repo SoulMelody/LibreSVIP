@@ -12,7 +12,7 @@ uv sync --all-extras --group linting
 
 | 用途 | 命令 |
 | --- | --- |
-| 类型检查 | `uv run pyrefly check .` |
+| 类型检查 | `uv run ty check .` |
 | Lint 并自动修复 | `uv run ruff check --fix .` |
 | 格式化 | `uv run ruff format --config pyproject.toml --exclude tests/ .` |
 | 测试 | `uv run pytest tests/ -v` |

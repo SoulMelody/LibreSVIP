@@ -14,13 +14,19 @@ dependencies:
   apm:
     - TheQtCompanyRnD/agent-skills/skills/qt-qml#main
     - astral-sh/agent-plugins/plugins/astral/skills/ruff#main
+    - astral-sh/agent-plugins/plugins/astral/skills/ty#main
     - astral-sh/agent-plugins/plugins/astral/skills/uv#main
     - pydantic/skills/skills/pydantic#main
     - bufbuild/claude-plugins/plugins/protobuf#main
-    - crowdin/skills#main
+    - crowdin/skills#d7ce1ebff4a13dd9d2c424743715c9bd47d41e79
   mcp:
     - io.github.upstash/context7
-    - io.usefulapi/crowdin
+    - name: crowdin
+      registry: false
+      transport: http
+      url: https://mcp.crowdin.com/v2/mcp
+      headers:
+        Authorization: Bearer ${CROWDIN_PERSONAL_TOKEN}
     - name: qt-documentation
       registry: false
       transport: http
@@ -43,9 +49,9 @@ dependencies:
         ".pyi": python
       transport: stdio
       startupTimeout: 10000
-    - name: pyrefly
-      command: pyrefly
-      args: ["lsp"]
+    - name: ty
+      command: ty
+      args: ["server"]
       extensionToLanguage:
         ".py": python
         ".pyi": python
@@ -54,9 +60,9 @@ dependencies:
     - name: qmlls
       command: pyside6-qmlls
       args: []
-      transport: stdio
       extensionToLanguage:
         ".qml": qml
+      transport: stdio
       startupTimeout: 15000
 includes: auto
 scripts: {}

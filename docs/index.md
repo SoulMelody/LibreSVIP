@@ -4,7 +4,7 @@
 [![Python 版本](https://img.shields.io/pypi/pyversions/libresvip.svg)](https://pypi.org/project/libresvip/)
 [![PyPI - 下载量](https://static.pepy.tech/badge/libresvip/month)](https://pypi.org/project/libresvip/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![使用 pyrefly 进行静态类型检查](https://img.shields.io/endpoint?url=https://pyrefly.org/badge.json)](https://github.com/facebook/pyrefly/)
+[![使用 ty 进行静态类型检查](https://img.shields.io/badge/checked%20with-ty-blue)](https://docs.astral.sh/ty/)
 [![许可证](https://img.shields.io/pypi/l/libresvip?color=blue)](https://opensource.org/licenses/MIT)
 [![GitHub Build](https://img.shields.io/github/actions/workflow/status/SoulMelody/LibreSVIP/package.yml?label=packaging)](https://github.com/SoulMelody/LibreSVIP/actions/workflows/package.yml?query=workflow%3APackaging)
 [![react-badge](https://img.shields.io/badge/react-%2320232a.svg?logo=react&logoColor=%2361DAFB)](https://soulmelody.github.io/libresvip-pwa/)

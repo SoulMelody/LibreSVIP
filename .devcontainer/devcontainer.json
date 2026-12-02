@@ -11,7 +11,7 @@
 				"charliermarsh.ruff",
 				"hbenl.vscode-test-explorer",
 				"littlefoxteam.vscode-python-test-adapter",
-				"meta.pyrefly",
+				"astral-sh.ty",
 				"mrorz.language-gettext",
 				"ms-python.mypy-type-checker",
 				"ms-python.python",
