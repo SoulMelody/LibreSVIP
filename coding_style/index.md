@@ -2,21 +2,21 @@
 
 ## 类型检查
 
-默认类型检查器是 **pyrefly**（`.pre-commit-config.yaml` 中的 `pyrefly-check` 钩子即门禁）：
+默认类型检查器是 **ty**（`.pre-commit-config.yaml` 中的 `ty` 钩子即门禁）：
 
 ```
-uv run pyrefly check .
+uv run ty check .
 ```
 
-mypy（含 pydantic.mypy 插件）已降级为遗留工具——慢且明显更严，不要把它的输出当作通过/失败标准，也不要为满足它去改代码。
+pyrefly 与 mypy（含 pydantic.mypy 插件）保留为可选的交叉检查工具——它们更慢或更激进，不要把它们的输出当作通过/失败标准，也不要为满足它们去改代码。
 
-`pyproject.toml` 中 `[tool.pyrefly.errors]` / `[tool.ty.rules]` 忽略了一批调用形状错误，这是有意为之：
+`pyproject.toml` 中 `[tool.ty.rules]`（以及可选的 `[tool.pyrefly.errors]`）忽略了一批属性/调用形状错误，这是有意为之：
 
-本仓库 pydantic 模型密集（`libresvip/model/base.py` 与各插件），其 `__init__` 由 dataclass\_transform 合成。pyright / basedpyright / ty 等静态检查器解析不了它，会对普通的模型构造大量误报"参数不存在 / missing argument / unexpected keyword"（包括从未改动的文件）。遇到这类报错时：
+本仓库 pydantic 模型密集（`libresvip/model/base.py` 与各插件），其 `__init__` 由 dataclass\_transform 合成。任何静态检查器都解析不了它，会对普通的模型构造大量误报"参数不存在 / missing argument / unexpected keyword"（包括从未改动的文件）；ty 的相关规则已在 `[tool.ty.rules]` 里有意忽略。遇到这类报错时：
 
 - 不要加 `# type: ignore`、不要改写正常工作的 pydantic 代码来消音；
 - IDE / 语言服务器里几十条此类错误属于工具噪音，不是代码问题；
-- 判断标准只有一个：`uv run pyrefly check .` 零错误。
+- 判断标准只有一个：`uv run ty check .` 零错误。
 
 ## Lint
 

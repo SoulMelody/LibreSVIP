@@ -867,16 +867,16 @@
 
 <h1 id="_1">代码规范</h1>
 <h2 id="_2">类型检查</h2>
-<p>默认类型检查器是 <strong>pyrefly</strong>（<code>.pre-commit-config.yaml</code> 中的 <code>pyrefly-check</code> 钩子即门禁）：</p>
-<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pyrefly<span class="w"> </span>check<span class="w"> </span>.
+<p>默认类型检查器是 <strong>ty</strong>（<code>.pre-commit-config.yaml</code> 中的 <code>ty</code> 钩子即门禁）：</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>ty<span class="w"> </span>check<span class="w"> </span>.
 </code></pre></div>
-<p>mypy（含 pydantic.mypy 插件）已降级为遗留工具——慢且明显更严，不要把它的输出当作通过/失败标准，也不要为满足它去改代码。</p>
-<p><code>pyproject.toml</code> 中 <code>[tool.pyrefly.errors]</code> / <code>[tool.ty.rules]</code> 忽略了一批调用形状错误，这是有意为之：</p>
-<p>本仓库 pydantic 模型密集（<code>libresvip/model/base.py</code> 与各插件），其 <code>__init__</code> 由 dataclass_transform 合成。pyright / basedpyright / ty 等静态检查器解析不了它，会对普通的模型构造大量误报"参数不存在 / missing argument / unexpected keyword"（包括从未改动的文件）。遇到这类报错时：</p>
+<p>pyrefly 与 mypy（含 pydantic.mypy 插件）保留为可选的交叉检查工具——它们更慢或更激进，不要把它们的输出当作通过/失败标准，也不要为满足它们去改代码。</p>
+<p><code>pyproject.toml</code> 中 <code>[tool.ty.rules]</code>（以及可选的 <code>[tool.pyrefly.errors]</code>）忽略了一批属性/调用形状错误，这是有意为之：</p>
+<p>本仓库 pydantic 模型密集（<code>libresvip/model/base.py</code> 与各插件），其 <code>__init__</code> 由 dataclass_transform 合成。任何静态检查器都解析不了它，会对普通的模型构造大量误报"参数不存在 / missing argument / unexpected keyword"（包括从未改动的文件）；ty 的相关规则已在 <code>[tool.ty.rules]</code> 里有意忽略。遇到这类报错时：</p>
 <ul>
 <li>不要加 <code># type: ignore</code>、不要改写正常工作的 pydantic 代码来消音；</li>
 <li>IDE / 语言服务器里几十条此类错误属于工具噪音，不是代码问题；</li>
-<li>判断标准只有一个：<code>uv run pyrefly check .</code> 零错误。</li>
+<li>判断标准只有一个：<code>uv run ty check .</code> 零错误。</li>
 </ul>
 <h2 id="lint">Lint</h2>
 <p>Lint 与格式化统一用 <a href="https://docs.astral.sh/ruff/">ruff</a>（pre-commit 的 <code>ruff-check</code> / <code>ruff-format</code> 钩子即门禁，规则配置在 <code>pyproject.toml</code> 的 <code>[tool.ruff]</code>）：</p>
