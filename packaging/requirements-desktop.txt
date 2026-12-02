@@ -10,7 +10,7 @@ charset-normalizer==3.5.3
 colorama==0.4.6 ; sys_platform == 'win32'
 construct==2.10.70
 construct-typing==0.8.1
-cryptography==50.0.2
+cryptography==51.0.0
 dbus-fast==5.2.0 ; sys_platform == 'linux'
 desktop-notifier==6.3.0
 fsspec==2026.9.0
