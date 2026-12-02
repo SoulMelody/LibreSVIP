@@ -27,7 +27,7 @@ def create_translation(
     return translation
 
 
-def gettext_lazy(message: str) -> str:
+def gettext_lazy(message: str | None) -> str:
     if not message:
         return message
     with contextlib.suppress(LookupError):
@@ -36,7 +36,7 @@ def gettext_lazy(message: str) -> str:
     return gettext.gettext(message)
 
 
-def pgettext_lazy(context: str | None, message: str) -> str:
+def pgettext_lazy(context: str | None, message: str | None) -> str:
     if context is None:
         frame = sys._getframe(1)
         context = frame.f_globals.get("__package__")

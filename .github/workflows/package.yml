@@ -123,21 +123,8 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-pc-windows-msvc
-      - name: Download OpenSSL
-        uses: dawidd6/action-download-artifact@v28
-        with:
-          repo: pyca/infra
-          workflow: build-windows-openssl.yml
-          branch: main
-          workflow_conclusion: success
-          name: openssl-arm64
-          path: C:/openssl-arm64/
-          github_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Build with pyinstaller
         shell: bash -el {0}
-        env:
-          OPENSSL_DIR: C:/openssl-arm64
-          OPENSSL_STATIC: "1"
         run: |
           unset MINGW_PREFIX
           uv build --wheel
@@ -422,21 +409,8 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-pc-windows-msvc
-      - name: Download OpenSSL
-        uses: dawidd6/action-download-artifact@v28
-        with:
-          repo: pyca/infra
-          workflow: build-windows-openssl.yml
-          branch: main
-          workflow_conclusion: success
-          name: openssl-arm64
-          path: C:/openssl-arm64/
-          github_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Build with pydeploy
         shell: bash -el {0}
-        env:
-          OPENSSL_DIR: C:/openssl-arm64
-          OPENSSL_STATIC: "1"
         run: |
           uv build --wheel
           uv venv --python 3.15

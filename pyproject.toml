@@ -172,21 +172,17 @@ libresvip-mobile = "libresvip.mobile.__main__:main"
 hook-dirs = "libresvip.__pyinstaller:get_hook_dirs"
 
 [tool.uv]
-# `ruamel.yaml.clib` is only pulled in where there is no `yaml-rs` wheel, and only its
+# `ruamel.yaml.clib` is only pulled in where there is no `py-yaml12` wheel, and only its
 # sdist exists. Its build reads source files with the locale codec, which breaks under a
 # GBK locale, so force UTF-8 for that build only.
 extra-build-variables = { ruamel-yaml-clib = { PYTHONUTF8 = "1" } }
-# prerelease-package = { pyside6 = "allow", pyside6-addons = "allow", pyside6-essentials = "allow", shiboken6 = "allow"}
+resolution = "highest"
 # index-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
 # python-install-mirror = "https://mirror.nju.edu.cn/github-release/astral-sh/python-build-standalone"
 
 [tool.uv.sources]
 jyutping = { index = "piwheels" }
 wanakana-python = { index = "piwheels" }
-# pyside6 = { index = "pyside6-dev", marker = "python_version == \"3.15\""}
-# pyside6-addons = { index = "pyside6-dev", marker = "python_version == \"3.15\""}
-# pyside6-essentials = { index = "pyside6-dev", marker = "python_version == \"3.15\""}
-# shiboken6 = { index = "pyside6-dev", marker = "python_version == \"3.15\""}
 
 [[tool.uv.index]]
 name = "piwheels"
