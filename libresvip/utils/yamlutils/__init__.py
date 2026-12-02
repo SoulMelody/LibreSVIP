@@ -8,8 +8,8 @@ except ImportError:
         import yaml
 
         try:
-            from yamlcore import CCoreDumper as CoreDumper
-            from yamlcore import CCoreLoader as CoreLoader
+            from yamlcore import CCoreDumper as CoreDumper  # ty: ignore[possibly-missing-import]
+            from yamlcore import CCoreLoader as CoreLoader  # ty: ignore[possibly-missing-import]
         except ImportError:
             from yamlcore import CoreDumper, CoreLoader
 
