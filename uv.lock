@@ -272,7 +272,7 @@ wheels = [
 
 [[package]]
 name = "apm-cli"
-version = "0.39.3"
+version = "0.39.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -293,9 +293,9 @@ dependencies = [
     { name = "watchdog" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e4/9c/ca7fe55579894fc164a20100fddf6a30b8c8fb481b808025697305fc63c7/apm_cli-0.39.3.tar.gz", hash = "sha256:6ca73b1877d95e891173c83cde077ade82de381bc8406805eff14bbe9177bcd0", size = 3132901, upload-time = "2026-12-01T18:11:22.037Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a9/21/d8d1dada50c53b114dfc8cdfedb6fccb46e8dc5f771a54b102a5bf34ca2c/apm_cli-0.39.4.tar.gz", hash = "sha256:5e3d31c76d1e6341a7c458a949b14948368026021cb1dfea35cade8a3de1d9f7", size = 3136052, upload-time = "2026-12-02T20:47:54.348Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/10/15/1a0cf78a72c74c5c6ee76f89045fdce1e93814993805f390aaa377e196fe/apm_cli-0.39.3-py3-none-any.whl", hash = "sha256:e6672de7b4a97bc3721eada94c1f16219c4e7266491eb5df5f9381acd80ceacc", size = 3536708, upload-time = "2026-12-01T18:11:19.761Z" },
+    { url = "https://files.pythonhosted.org/packages/5c/69/49aa775f3488bd43bc5d9df4b13ab4deab7e3645cc81a014a83b5cf6a9bc/apm_cli-0.39.4-py3-none-any.whl", hash = "sha256:4e415b4372fa140c5e0e46e89f862a1837828927e497b14d76781bb7b4e26040", size = 3541777, upload-time = "2026-12-02T20:47:52.734Z" },
 ]
 
 [[package]]
@@ -2459,11 +2459,11 @@ provides-extras = ["cli", "crypto", "desktop", "lxml", "minijinja", "mobile", "t
 
 [package.metadata.requires-dev]
 agents = [
-    { name = "apm-cli", specifier = ">=0.39.3" },
+    { name = "apm-cli", specifier = ">=0.39.4" },
     { name = "flet-mcp" },
 ]
 all = [
-    { name = "apm-cli", specifier = ">=0.39.3" },
+    { name = "apm-cli", specifier = ">=0.39.4" },
     { name = "babel", specifier = ">=2.19.0" },
     { name = "buf-bin", specifier = ">=1.75.0" },
     { name = "datamodel-code-generator", specifier = ">=0.107.0" },
