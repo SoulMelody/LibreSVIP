@@ -8,6 +8,11 @@ if [ -n "$START_LINE_NUM" ]; then
 fi
 sed -i 's/dev_packages_configured/True/' $FLET_BUILD_COMMAND_PATH
 sed -i 's/cleanup_packages = self.get_bool_setting/cleanup_packages = False and /' $FLET_BUILD_COMMAND_PATH
+# flet_permission_handler's wheel ships no `flutter/` folder and no `flet-extension.toml`,
+# so `flet build` never registers its Dart extension. Without it the client has no
+# PermissionHandler service and every invoke times out after 10s. The pubspec override
+# below only redirects an existing dependency, it does not add one, hence this injection.
+sed -i 's/self.flutter_dependencies = {}/self.flutter_dependencies = {"flet_permission_handler": "any"}/' $FLET_BUILD_COMMAND_PATH
 cp  ../libresvip/mobile/__main__.py main.py
 mkdir -p assets
 cat > pyproject.toml << EOF
@@ -23,10 +28,17 @@ startup_message = "Getting things ready…"
 flet = { git = { url = "https://github.com/flet-dev/flet.git", path = "packages/flet", ref = "v${FLET_VERSION}" } }
 flet_notifications = { git = { url = "https://github.com/flet-dev/flet.git", path = "sdk/python/packages/flet-notifications/src/flutter/flet_notifications", ref = "v${FLET_VERSION}" } }
 flet_permission_handler = { git = { url = "https://github.com/flet-dev/flet.git", path = "sdk/python/packages/flet-permission-handler/src/flutter/flet_permission_handler", ref = "v${FLET_VERSION}" } }
+
+[tool.flet.android.permission]
+"android.permission.READ_EXTERNAL_STORAGE" = true
+"android.permission.WRITE_EXTERNAL_STORAGE" = true
+"android.permission.MANAGE_EXTERNAL_STORAGE" = true
+"android.permission.REQUEST_INSTALL_PACKAGES" = true
+
+[tool.flet.android]
+extract_packages = ["pypinyin", "jyutping"]
 EOF
 uv run --project .. flet build apk -v --yes --skip-flutter-doctor \
-    --android-permissions android.permission.READ_EXTERNAL_STORAGE=True android.permission.WRITE_EXTERNAL_STORAGE=True android.permission.MANAGE_EXTERNAL_STORAGE=True android.permission.REQUEST_INSTALL_PACKAGES=True \
-    --android-extract-packages pypinyin jyutping \
     --org org.soulmelody \
     --project LibreSVIP \
     --build-version $LIBRESVIP_VERSION \
