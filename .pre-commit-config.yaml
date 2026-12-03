@@ -10,7 +10,7 @@ repos:
       - id: trailing-whitespace
 
   - repo: https://github.com/tombi-toml/tombi-pre-commit
-    rev: v1.11.3
+    rev: v1.11.4
     hooks:
       - id: tombi-format
         args: ["--offline"]
@@ -29,7 +29,7 @@ repos:
         args: ["--config", "pyproject.toml", "--exclude", "tests/"]
 
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: v1.0.0
+    rev: v1.1.0
     hooks:
       - id: ty
         name: ty (type checking)
