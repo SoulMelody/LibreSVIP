@@ -121,7 +121,7 @@ all = [
   { include-group = "test" }
 ]
 agents = [
-  "apm-cli>=0.39.3",
+  "apm-cli>=0.39.4",
   # `flet-mcp` and `flet-cli` hard-pin `flet==<their own version>`, so their version
   # is deliberately left open here: the resolver picks the release matching the `flet`
   # range declared in the `mobile` extra. Pinning them here as well makes Renovate's
