@@ -79,7 +79,7 @@ cli = [
   "zeromcp>=1.10.3",
 ]
 crypto = [
-  "cryptography>=51.0.0",
+  "cryptography>=51.0.1",
   "zipctl>=0.2.0",
 ]
 desktop = [
