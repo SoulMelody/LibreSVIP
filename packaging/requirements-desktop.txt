@@ -10,7 +10,7 @@ charset-normalizer==3.5.3
 colorama==0.4.6 ; sys_platform == 'win32'
 construct==2.10.70
 construct-typing==0.8.1
-cryptography==51.0.0
+cryptography==51.0.1
 dbus-fast==5.2.0 ; sys_platform == 'linux'
 desktop-notifier==6.3.0
 fsspec==2026.9.0
@@ -18,7 +18,7 @@ h11==0.16.0 ; sys_platform != 'emscripten'
 httpcore2==2.17.1 ; sys_platform != 'emscripten'
 httpx2==2.17.1
 httpx2-jsfetch==1.0 ; python_full_version >= '3.12' and sys_platform == 'emscripten'
-idna==3.20
+idna==3.21
 immutabledict==4.3.1
 jinja2==3.1.6
 jyutping==0.3.4
