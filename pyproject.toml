@@ -63,7 +63,7 @@ dependencies = [
   "xsdata-pydantic<24.6,>=24.5",
   "yamlcore>=0.1.1",
   "zhon<3.0.0,>=2.1.1",
-  "zstandard<0.25.1,>=0.25.0; (sys_platform != \"win32\" and sys_platform != \"darwin\" and sys_platform != \"linux\") and platform_python_implementation == \"CPython\" and python_version < \"3.14\"",
+  "zstandard<0.26.1,>=0.26.0; (sys_platform != \"win32\" and sys_platform != \"darwin\" and sys_platform != \"linux\") and platform_python_implementation == \"CPython\" and python_version < \"3.14\"",
 ]
 dynamic = ["readme", "version"]
 
@@ -85,7 +85,7 @@ crypto = [
 desktop = [
   "pyside6-essentials<6.13.0,>=6.12.1",
   "tkinter-icons-mat>=1.1.2",
-  "httpx2>=2.17.2",
+  "httpx2>=2.18.0",
   "desktop-notifier>=6.3.0",
   "qasync>=0.28.0",
 ]
