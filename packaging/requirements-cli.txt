@@ -68,7 +68,7 @@ soundfile==0.14.0 ; sys_platform != 'darwin' and sys_platform != 'linux' and sys
 svg-py==1.10.0
 tatsu==5.24.0 ; python_full_version >= '3.12'
 tatsu-lts==5.16.0 ; python_full_version < '3.12'
-that-depends==4.3.0
+that-depends==4.3.2
 typer==0.29.3
 typing-extensions==4.16.0
 typing-inspection==0.4.5
