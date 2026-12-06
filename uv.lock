@@ -2441,7 +2441,7 @@ requires-dist = [
     { name = "tatsu", marker = "python_full_version >= '3.12'", specifier = ">=5.24.0,<6.0.0" },
     { name = "tatsu-lts", marker = "python_full_version < '3.12'", specifier = ">=5.16.0,<6.0.0" },
     { name = "textual-fspicker", marker = "extra == 'tui'", specifier = ">=1.1.0" },
-    { name = "that-depends", specifier = ">=4.3.1" },
+    { name = "that-depends", specifier = ">=4.3.2" },
     { name = "tkinter-icons-mat", marker = "extra == 'desktop'", specifier = ">=1.1.2" },
     { name = "typer", marker = "extra == 'cli'", specifier = ">=0.29.3,<1.0.0" },
     { name = "ujson", marker = "extra == 'ujson'", specifier = ">=6.1.0" },
@@ -5345,14 +5345,14 @@ wheels = [
 
 [[package]]
 name = "that-depends"
-version = "4.3.1"
+version = "4.3.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/36/d2/12718798c8228c646caa8078275134288e1c25ea4f8c6a56a337fdff9e19/that_depends-4.3.1.tar.gz", hash = "sha256:ecd73d94b463c3aaef48e5e8e68250960dcf87a0b6fe1939d04e89fc2ce05d75", size = 36720, upload-time = "2026-12-05T16:52:43.328Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d9/5b/faf558cfd0e4863319bebf5df9bfd3bf63f82e2cc08113c96fdc431dd275/that_depends-4.3.2.tar.gz", hash = "sha256:2b1f470215d68e5ae1672f52ec05046ecf77de350c6f12d55201a53ad309eefd", size = 36715, upload-time = "2026-12-05T18:16:50.224Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/04/8c/f3d405c3d6c3ee27a8435d18296f90dd035f06bffda9dec5761979a5e7c1/that_depends-4.3.1-py3-none-any.whl", hash = "sha256:ac7f02c4b43cebb64af7863af1da82f55b2c59a8327ab319d0df541d11545a58", size = 47774, upload-time = "2026-12-05T16:52:42.39Z" },
+    { url = "https://files.pythonhosted.org/packages/f6/71/7e5ddf1e9ac12cd45ca6c28718a974d69f1a6b429cbe6b426528ace7ff5d/that_depends-4.3.2-py3-none-any.whl", hash = "sha256:7677f55b9c73bd03efb3021756527f1f6d3e9b8c87e3014918810313bdbe060a", size = 47775, upload-time = "2026-12-05T18:16:49.153Z" },
 ]
 
 [[package]]
