@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-02T08:54:30.579709+00:00'
+generated_at: '2026-12-07T17:59:50.755250+00:00'
 apm_version: 0.39.3
 manifest_targets:
 - antigravity
@@ -13,7 +13,7 @@ dependencies:
 - repo_url: astral-sh/agent-plugins
   name: ruff
   host: github.com
-  resolved_commit: 855418fb9ebfada49a8345a5c3ada9db2cdc2419
+  resolved_commit: 5909ea5a409ca1c5cd089c5129fcd0c3467cf67f
   resolved_ref: main
   version: unknown
   virtual_path: plugins/astral/skills/ruff
@@ -34,7 +34,7 @@ dependencies:
 - repo_url: astral-sh/agent-plugins
   name: ty
   host: github.com
-  resolved_commit: 855418fb9ebfada49a8345a5c3ada9db2cdc2419
+  resolved_commit: 5909ea5a409ca1c5cd089c5129fcd0c3467cf67f
   resolved_ref: main
   version: unknown
   virtual_path: plugins/astral/skills/ty
@@ -55,7 +55,7 @@ dependencies:
 - repo_url: astral-sh/agent-plugins
   name: uv
   host: github.com
-  resolved_commit: 855418fb9ebfada49a8345a5c3ada9db2cdc2419
+  resolved_commit: 5909ea5a409ca1c5cd089c5129fcd0c3467cf67f
   resolved_ref: main
   version: unknown
   virtual_path: plugins/astral/skills/uv
@@ -76,7 +76,7 @@ dependencies:
 - repo_url: bufbuild/claude-plugins
   name: protobuf
   host: github.com
-  resolved_commit: 5c08b2ad3f211f42207f273f0505361cc8b586a7
+  resolved_commit: f11bef1ff2c5f718ff40bff422702945b296e4d0
   resolved_ref: main
   version: 1.0.0
   virtual_path: plugins/protobuf
@@ -5105,7 +5105,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:e93e7a2293ce763c6ab46037baf75e0f1db183add11cb4b92f61d82c1ccc54ae
+  content_hash: sha256:4d4d775ba196971cfa103b257b05c6876239df180a1e0ec42ffffd64be633dca
 - kind: uri
   target: mcp
   value: debugmcp
@@ -5150,7 +5150,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:951cb18ed8dbea8d3883b4aa68392459013418e12e134b0642686e8fc2212144
+  content_hash: sha256:98d315c35286dc8a83026143feabaccbf1a7dcaba162e444959423ec81d1d84f
 - kind: uri
   target: mcp
   value: debugmcp
@@ -5195,7 +5195,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:7cebbcbfd058b83a798b955ff9924b823f14c1de2cf0a8bf17af18eec0821669
+  content_hash: sha256:99852d6f3843f60d631432a139bf8cef851277fd6cfa055577c1b7d46137ecc0
 - kind: uri
   target: mcp
   value: debugmcp
@@ -5222,7 +5222,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:a9723d237eeb5557270613ed4c9394986f9e372e36b8f1feb27837fd0c5544ad
+  content_hash: sha256:38a6b5209309a21f27fc7acb01a0bad936e8e8899a22ae79c251faa5c1ee5371
 - kind: uri
   target: mcp
   value: qt-documentation
@@ -5240,7 +5240,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:951cb18ed8dbea8d3883b4aa68392459013418e12e134b0642686e8fc2212144
+  content_hash: sha256:98d315c35286dc8a83026143feabaccbf1a7dcaba162e444959423ec81d1d84f
 - kind: uri
   target: mcp
   value: debugmcp
@@ -5285,7 +5285,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:951cb18ed8dbea8d3883b4aa68392459013418e12e134b0642686e8fc2212144
+  content_hash: sha256:dd32d5fc0ffbc9850f472f9dad6bbc507d59d3146df2f3f698c68ad314cd929e
 - kind: uri
   target: mcp
   value: debugmcp
@@ -5330,7 +5330,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:2b8031e8b1d70689e17708902a58f8ffd336db27a46ec2c99af5340dfe3a1bf6
+  content_hash: sha256:fa4841a3f9066824ef36effa3562d495357e1081577a7e55ca37b87454983647
 - kind: uri
   target: mcp
   value: debugmcp
@@ -5378,6 +5378,8 @@ mcp_configs:
     name: crowdin
     transport: http
     registry: false
+    headers:
+      Authorization: Bearer ${CROWDIN_PERSONAL_TOKEN}
     url: https://mcp.crowdin.com/v2/mcp
   debugmcp:
     name: debugmcp
