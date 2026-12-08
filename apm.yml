@@ -10,6 +10,8 @@ targets:
   - cursor
   - grok-build
   - opencode
+  - pi
+  - windsurf
 dependencies:
   apm:
     - TheQtCompanyRnD/agent-skills/skills/qt-qml#main

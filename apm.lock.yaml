@@ -1,6 +1,6 @@
 lockfile_version: '4'
-generated_at: '2026-12-07T17:59:50.755250+00:00'
-apm_version: 0.39.3
+generated_at: '2026-12-08T08:37:13.423729+00:00'
+apm_version: 0.40.0
 manifest_targets:
 - antigravity
 - claude
@@ -9,6 +9,8 @@ manifest_targets:
 - cursor
 - grok-build
 - opencode
+- pi
+- windsurf
 dependencies:
 - repo_url: astral-sh/agent-plugins
   name: ruff
@@ -5099,15 +5101,6 @@ deployments:
   content_hash: null
 - kind: uri
   target: mcp
-  value: crowdin
-  runtime: antigravity
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:4d4d775ba196971cfa103b257b05c6876239df180a1e0ec42ffffd64be633dca
-- kind: uri
-  target: mcp
   value: debugmcp
   runtime: antigravity
   scope: project
@@ -5124,15 +5117,6 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:6e2e212bba8cd0c066b2df07089d15816398c2d198bbaf7853cd2bb8749011fb
-- kind: uri
-  target: mcp
-  value: io.github.upstash/context7
-  runtime: antigravity
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:6676caa3cd76ba182d59fb1ed6feb3418c03ce850c91679819801dd423d34ad2
 - kind: uri
   target: mcp
   value: qt-documentation
@@ -5222,7 +5206,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:38a6b5209309a21f27fc7acb01a0bad936e8e8899a22ae79c251faa5c1ee5371
+  content_hash: sha256:a9723d237eeb5557270613ed4c9394986f9e372e36b8f1feb27837fd0c5544ad
 - kind: uri
   target: mcp
   value: qt-documentation
@@ -5367,6 +5351,96 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:ba43d779a37cd894dcf01af9430230d206adc94ba0d3ffd1c49995fb6d641ca9
+- kind: uri
+  target: mcp
+  value: crowdin
+  runtime: pi
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:b6a5592b52ebba61c05110a65a06554d47df2d11ddc27c493ed380a67eb96e08
+- kind: uri
+  target: mcp
+  value: debugmcp
+  runtime: pi
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:ee03d4a8dbc9d5691edd7b0123a4e84154d9c48abe75aa47c86e67dcdae5120f
+- kind: uri
+  target: mcp
+  value: flet
+  runtime: pi
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:6e2e212bba8cd0c066b2df07089d15816398c2d198bbaf7853cd2bb8749011fb
+- kind: uri
+  target: mcp
+  value: io.github.upstash/context7
+  runtime: pi
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:34fe1b5d45d7e4d15701b203d146dff79f83c9bf9ad8d294eceb33e0fc2f4595
+- kind: uri
+  target: mcp
+  value: qt-documentation
+  runtime: pi
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:b92a4922b59a18cf96c8153fc83e7800427489aa8ea58abc76e7809fbf76f2c6
+- kind: uri
+  target: mcp
+  value: crowdin
+  runtime: windsurf
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256r:80bed5525ae14c9d9fcc8c80c77b76a69e058b0f555a5987951d69af1129f05f
+- kind: uri
+  target: mcp
+  value: debugmcp
+  runtime: windsurf
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256r:722ff49d59be9d6ec73870e08cd1433996271be139808166c14bdfcc2b779657
+- kind: uri
+  target: mcp
+  value: flet
+  runtime: windsurf
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256r:413fc105d1b839249a7eebc41be1d9f1d9558135c89ffd4ba398583d8833d4e7
+- kind: uri
+  target: mcp
+  value: io.github.upstash/context7
+  runtime: windsurf
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256r:00ca4c4817f30a49d279eb6ed54322257ebff218c3a67da74e72fc75d98e3a34
+- kind: uri
+  target: mcp
+  value: qt-documentation
+  runtime: windsurf
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256r:722ff49d59be9d6ec73870e08cd1433996271be139808166c14bdfcc2b779657
 mcp_servers:
 - crowdin
 - debugmcp
@@ -5404,10 +5478,8 @@ mcp_configs:
     url: https://qt-docs-mcp.qt.io/mcp
 mcp_target_servers:
   antigravity:
-  - crowdin
   - debugmcp
   - flet
-  - io.github.upstash/context7
   - qt-documentation
   claude:
   - crowdin
@@ -5434,6 +5506,18 @@ mcp_target_servers:
   - io.github.upstash/context7
   - qt-documentation
   opencode:
+  - crowdin
+  - debugmcp
+  - flet
+  - io.github.upstash/context7
+  - qt-documentation
+  pi:
+  - crowdin
+  - debugmcp
+  - flet
+  - io.github.upstash/context7
+  - qt-documentation
+  windsurf:
   - crowdin
   - debugmcp
   - flet
