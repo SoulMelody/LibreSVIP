@@ -210,6 +210,18 @@ class AcepParams(BaseModel):
     real_falsetto: AcepParamCurveList = Field(
         default_factory=AcepParamCurveList, alias="realFalsetto"
     )
+    mamba_energy: AcepParamCurveList = Field(
+        default_factory=AcepParamCurveList, alias="mambaEnergy"
+    )
+    mamba_tension: AcepParamCurveList = Field(
+        default_factory=AcepParamCurveList, alias="mambaTension"
+    )
+    mamba_breathiness: AcepParamCurveList = Field(
+        default_factory=AcepParamCurveList, alias="mambaBreathiness"
+    )
+    mamba_falsetto: AcepParamCurveList = Field(
+        default_factory=AcepParamCurveList, alias="mambaFalsetto"
+    )
     vuv: AcepParamCurveList | None = Field(default_factory=AcepParamCurveList)
 
 
@@ -261,9 +273,17 @@ class AcepPattern(BaseModel):
 
 class AcepAnalysedBeat(BaseModel):
     beat_times: list[float] = Field(default_factory=list, alias="beatTimes")
+    down_beat_times: list[float] = Field(default_factory=list, alias="downBeatTimes")
     length: float = 0
     offset: int = 0
     scales: list[int] = Field(default_factory=list)
+
+
+class AcepBeatAnalysisStatus(BaseModel):
+    state: str = ""
+    hash: str | None = None
+    size_bytes: int | None = Field(None, alias="sizeBytes")
+    mtime_ms: float | None = Field(None, alias="mtimeMs")
 
 
 class AcepAudioFadeShape(BaseModel):
@@ -281,6 +301,9 @@ class AcepAudioPattern(AcepPattern):
     path: str = ""
     gain: float | None = None
     analyzed_beat: AcepAnalysedBeat | None = Field(None, alias="analyzedBeat")
+    analyzed_bpm: float | None = Field(None, alias="analyzedBpm")
+    beat_analysis_status: AcepBeatAnalysisStatus | None = Field(None, alias="beatAnalysisStatus")
+    is_streaming: bool | None = Field(None, alias="isStreaming")
     time_unit: str | None = Field("sec", alias="timeUnit")
     fade_in: AcepAudioFadeEffect | None = Field(None, alias="fadeIn")
     fade_out: AcepAudioFadeEffect | None = Field(None, alias="fadeOut")
@@ -460,6 +483,7 @@ class AcepProject(BaseModel):
     video_track: dict[str, Any] | None = Field(None, alias="videoTrack")
     video_tracks: list[dict[str, Any]] = Field(default_factory=list, alias="videoTracks")
     marker_tracks: list[dict[str, Any]] = Field(default_factory=list, alias="markerTracks")
+    vocal_control_route: int | None = Field(None, alias="vocalControlRoute")
     canvas: dict[str, Any] | None = None
 
     @model_validator(mode="after")
