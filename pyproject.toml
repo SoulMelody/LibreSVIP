@@ -130,7 +130,7 @@ agents = [
 ]
 code_gen = [
   "buf-bin>=1.76.0",
-  "datamodel-code-generator>=0.110.0",
+  "datamodel-code-generator>=0.111.0",
   "protoloom>=0.1.4",
   "protoc-gen-py<0.8.0,>=0.7.0",
   "pyside6-addons<6.13.0,>=6.12.1",
