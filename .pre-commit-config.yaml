@@ -21,7 +21,7 @@ repos:
       - id: rumdl-fmt
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.7
     hooks:
       - id: ruff-check
         args: [--fix, --exit-non-zero-on-fix, --show-fixes]
@@ -35,7 +35,7 @@ repos:
         name: ty (type checking)
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.13
+    rev: 0.13.14
     hooks:
       - id: uv-lock
         args: ["--frozen"]
