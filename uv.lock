@@ -2425,7 +2425,7 @@ requires-dist = [
     { name = "nicegui", marker = "extra == 'webui'", specifier = ">=4.1.0" },
     { name = "packaging", specifier = ">=26.4,<26.5" },
     { name = "platformdirs", specifier = ">=4.14.10,<5.0.0" },
-    { name = "portion", specifier = ">=2.6.3,<3.0.0" },
+    { name = "portion", specifier = ">=2.6.4,<3.0.0" },
     { name = "protobuf-py", specifier = ">=0.7.0,<0.8.0" },
     { name = "py-yaml12", marker = "(sys_platform == 'darwin' or sys_platform == 'linux' or sys_platform == 'win32') and extra == 'yaml12'", specifier = ">=0.2.1,<0.3.0" },
     { name = "pydantic", specifier = ">=2.14.4,<3.0.0" },
@@ -3595,14 +3595,14 @@ wheels = [
 
 [[package]]
 name = "portion"
-version = "2.6.3"
+version = "2.6.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "sortedcontainers" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f1/5a/1a1529cfded038731348db1fdbe444c9bf24dcdaf7428449dbb1e8d918c1/portion-2.6.3.tar.gz", hash = "sha256:4dd6a68bb1cd7a553d9b1f556818708b973c4a8855244e0af79e2586bba5794e", size = 125019, upload-time = "2026-09-29T10:07:02.741Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b6/a3/f4f0439926d9bf16dd09dc3549afcfdfee83714121309fd57d34d3a32d2f/portion-2.6.4.tar.gz", hash = "sha256:410996f1f09e80c02e5e8105d0753d5d65e787b4fd6b827f6950dcd05ea94908", size = 51177, upload-time = "2026-12-10T10:43:29.158Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/85/8d/09471f7a9f322366cf8c20d375139239489a39352cf4630b1c39f1979f82/portion-2.6.3-py3-none-any.whl", hash = "sha256:9f5a26de92ff1241c7ba7ab23da0b544e67308187100681512871a50d6d206f1", size = 28491, upload-time = "2026-09-29T10:07:01.694Z" },
+    { url = "https://files.pythonhosted.org/packages/a5/7f/99212332b3759c349ff8c5dd1d1b35e87cffd7422576495dc220a30b4c74/portion-2.6.4-py3-none-any.whl", hash = "sha256:f1705ec83e214fd059218251cf31e0203f2e9b5fe3dbb123092b0af31a7f6ed0", size = 28535, upload-time = "2026-12-10T10:43:27.935Z" },
 ]
 
 [[package]]
