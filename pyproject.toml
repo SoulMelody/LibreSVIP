@@ -103,7 +103,7 @@ tui = [
 ]
 ujson = ["ujson>=6.1.0"]
 webui = [
-  "nicegui>=4.1.0",
+  "nicegui>=4.2.0",
 ]
 yaml12 = [
   "py-yaml12<0.3.0,>=0.2.1; (sys_platform == \"win32\" or sys_platform == \"darwin\" or sys_platform == \"linux\")",
