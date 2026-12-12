@@ -35,7 +35,7 @@ repos:
         name: ty (type checking)
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.14
+    rev: 0.13.15
     hooks:
       - id: uv-lock
         args: ["--frozen"]
