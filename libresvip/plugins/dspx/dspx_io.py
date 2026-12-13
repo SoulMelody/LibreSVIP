@@ -62,6 +62,7 @@ def load_model(data: bytes) -> Model:
     if not isinstance(version, str) or version not in VERSION_MODELS:
         msg = _("Unsupported project version") + f": {version!r}"
         raise UnsupportedProjectVersionError(msg)
+    raw_data.pop("$schema", None)
     model = VERSION_MODELS[version].model_validate(raw_data)
     if not isinstance(model, Model):
         msg = _("Unsupported project version") + f": {version!r}"

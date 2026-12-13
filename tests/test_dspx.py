@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from typing import Literal
 
@@ -69,7 +70,8 @@ def test_missing_pitch_is_not_replaced_by_transform() -> None:
     assert ResolvedParam(parameter, PitchImportMode.EDITED_AND_ORIGINAL).evaluate(0) is None
 
 
-def test_clamped_pitch_file_round_trip(tmp_path: Path) -> None:
+@pytest.mark.parametrize("include_schema", [False, True])
+def test_clamped_pitch_file_round_trip(tmp_path: Path, include_schema: bool) -> None:
     project = Project(
         song_tempo_list=[SongTempo()],
         time_signature_list=[TimeSignature()],
@@ -86,7 +88,10 @@ def test_clamped_pitch_file_round_trip(tmp_path: Path) -> None:
         transform=[make_curve("free", [SCALE // 4] * 3)],
     )
     source_path = tmp_path / "source.dspx"
-    source_path.write_text(model.model_dump_json(by_alias=True), encoding="utf-8")
+    raw_data = model.model_dump(mode="json", by_alias=True)
+    if include_schema:
+        raw_data["$schema"] = "https://dspx.diffscope.org/schema/1.0.0/dspx.schema.json"
+    source_path.write_text(json.dumps(raw_data), encoding="utf-8")
     imported = DspxConverter.load(source_path, {})
     track = imported.track_list[0]
     assert isinstance(track, SingingTrack)
