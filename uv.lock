@@ -272,7 +272,7 @@ wheels = [
 
 [[package]]
 name = "apm-cli"
-version = "0.40.1"
+version = "0.40.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -293,9 +293,9 @@ dependencies = [
     { name = "watchdog" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/50/33/761f92d548bcba6665f3c88b8719fab4c1ff2b16af8eefa878a98b836606/apm_cli-0.40.1.tar.gz", hash = "sha256:85887397afcce82a1fa3b40075f9044e7d7c72373cf4fd71e761a690ddc3891e", size = 3251528, upload-time = "2026-12-10T15:45:32.71Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a9/40/818fb45383725b254a0f2f401931e073f21d64d85c0ae761e13f252aaf37/apm_cli-0.40.2.tar.gz", hash = "sha256:5560f7a4e632584f3f47e755ccec6eab4beb6417f8e1abe3490b86661276df35", size = 3311549, upload-time = "2026-12-13T17:00:13.754Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/be/80/b8934e7c38d8b50e36956e2231086f2be1197ea81057b951cf9d8f168abc/apm_cli-0.40.1-py3-none-any.whl", hash = "sha256:e5a0f3d0d8e38bc20069eb3bb23e8cc2761ffd5064c01c3397fb63fbd2aa73b4", size = 3669824, upload-time = "2026-12-10T15:45:30.621Z" },
+    { url = "https://files.pythonhosted.org/packages/a6/b0/43fb5334ee9896fe5d1126066815e8a85218a2f19b62b027a69647558fe2/apm_cli-0.40.2-py3-none-any.whl", hash = "sha256:140c987a18b28e2baed0dbded3f0c86b12dca0a377b4786ecbeafd6e09d64d52", size = 3734921, upload-time = "2026-12-13T17:00:11.509Z" },
 ]
 
 [[package]]
@@ -2464,11 +2464,11 @@ provides-extras = ["cli", "crypto", "desktop", "lxml", "minijinja", "mobile", "t
 
 [package.metadata.requires-dev]
 agents = [
-    { name = "apm-cli", specifier = ">=0.40.1" },
+    { name = "apm-cli", specifier = ">=0.40.2" },
     { name = "flet-mcp" },
 ]
 all = [
-    { name = "apm-cli", specifier = ">=0.40.1" },
+    { name = "apm-cli", specifier = ">=0.40.2" },
     { name = "babel", specifier = ">=2.19.0" },
     { name = "buf-bin", specifier = ">=1.76.0" },
     { name = "datamodel-code-generator", specifier = ">=0.111.0" },
