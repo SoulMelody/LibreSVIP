@@ -134,7 +134,7 @@ code_gen = [
   "protoloom>=0.1.4",
   "protoc-gen-py<0.8.0,>=0.7.0",
   "pyside6-addons<6.13.0,>=6.12.1",
-  "xsdata[cli]>=26.11.1",
+  "xsdata[cli]>=26.12",
 ]
 docs = [
   "zensical>=0.1.6",
