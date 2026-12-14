@@ -27,6 +27,7 @@ from libresvip.core.constants import app_dir  # isort:skip
 from libresvip.core import compat  # noqa: F401 # isort:skip
 
 import yaml.constructor
+import yaml.resolver
 
 try:
     from yaml import CSafeLoader as DefaultSafeLoader

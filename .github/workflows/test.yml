@@ -36,18 +36,6 @@ jobs:
         with:
           targets: ${{ matrix.os == 'windows-11-arm' && 'aarch64-pc-windows-msvc' || 'x86_64-apple-darwin' }}
 
-      - name: Download Windows ARM OpenSSL
-        if: matrix.os == 'windows-11-arm'
-        uses: dawidd6/action-download-artifact@v28
-        with:
-          repo: pyca/infra
-          workflow: build-windows-openssl.yml
-          branch: main
-          workflow_conclusion: success
-          name: openssl-arm64
-          path: C:/openssl-arm64/
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Download macOS x86_64 OpenSSL
         if: matrix.os == 'macos-15-intel'
         uses: dawidd6/action-download-artifact@v28

@@ -1,6 +1,7 @@
 from decimal import Decimal
+from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from xsdata_pydantic.fields import field
 
 from .enums import (
@@ -6153,8 +6154,7 @@ class Link(BaseModel):
             "required": True,
         }
     )
-    type_value: TypeValue = field(
-        const=True,
+    type_value: Literal[TypeValue.SIMPLE] = Field(
         default=TypeValue.SIMPLE,
         metadata={
             "name": "type",
@@ -6980,8 +6980,7 @@ class Opus(BaseModel):
             "required": True,
         }
     )
-    type_value: TypeValue = field(
-        const=True,
+    type_value: Literal[TypeValue.SIMPLE] = Field(
         default=TypeValue.SIMPLE,
         metadata={
             "name": "type",
@@ -7427,8 +7426,7 @@ class PartLink(BaseModel):
             "required": True,
         }
     )
-    type_value: TypeValue = field(
-        const=True,
+    type_value: Literal[TypeValue.SIMPLE] = Field(
         default=TypeValue.SIMPLE,
         metadata={
             "name": "type",
