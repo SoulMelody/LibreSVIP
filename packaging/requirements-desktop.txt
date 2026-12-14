@@ -90,7 +90,7 @@ winrt-windows-foundation-collections==4!10.0.28000.3231 ; sys_platform == 'win32
 winrt-windows-storage-streams==4!10.0.28000.3231 ; sys_platform == 'win32'
 winrt-windows-ui-notifications==4!10.0.28000.3231 ; sys_platform == 'win32'
 xsdata==26.12
-xsdata-pydantic==24.5
+xsdata-pydantic==26.12
 yamlcore==0.1.1
 zhon==2.1.1
 zipctl==0.2.0
