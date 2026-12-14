@@ -1,0 +1,29 @@
+msgid "VoiSona"
+msgstr ""
+
+msgid "VoiSona Project File"
+msgstr ""
+
+msgid "Conversion plugin for VoiSona project file"
+msgstr ""
+
+msgid "LibreSVIP"
+msgstr ""
+
+msgid "Unsupported lyric: "
+msgstr ""
+
+msgid "Default Singer Name"
+msgstr ""
+
+msgid "Default Voicebank File Name"
+msgstr ""
+
+msgid "e.g. nitech-jp_ja_JP_f008_svss.tsnvoice"
+msgstr ""
+
+msgid "Default Voicebank Version"
+msgstr ""
+
+msgid "Default Language"
+msgstr ""

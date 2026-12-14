@@ -5,7 +5,7 @@
 | `acep`(版本2)   | ACE Studio                            | 自定义二进制格式 | 基于cbor；内容使用了zstandard压缩 | 文件头部仍存在加密区段                                     | 活跃开发 |
 | `ais`           | AISingers Web                         | 混合类型         | 将json头和自定义文本拼接而成      |                                                            | 暂停维护 |
 | `aisp`          | AISingers Studio                      | 混合类型         | 基于json；为两段json拼接而成      |                                                            | 尚在维护 |
-| `ccs/ccst`      | CeVIO Creative Studio                 | 标准序列化格式   | 基于xml                           |                                                            | 活跃开发 |
+| `ccs/ccst`      | CeVIO Creative Studio                 | 标准序列化格式   | 基于xml                           | `ccst` 为单轨轨道文件                                      | 活跃开发 |
 | `ds`            | DiffSinger                            | 标准序列化格式   | 基于json                          | 为临时解决方案                                             | 活跃开发 |
 | `dspx`          | DiffScope                             | 标准序列化格式   | 基于json                          | 尚在开发中                                                 | 活跃开发 |
 | `dv/sk`         | DeepVocal/Sharpkey                    | 自定义二进制格式 |                                   |                                                            | 疑似暂停 |
@@ -26,7 +26,7 @@
 | `svp`           | Synthesizer V Studio                  | 标准序列化格式   | 基于json                          |                                                            | 活跃开发 |
 | `tlp`           | TuneLab                               | 标准序列化格式   | 基于json                          |                                                            | 尚在维护 |
 | `tlpx`          | TuneLab                               | 标准序列化格式   | 基于cbor                          |                                                            | 活跃开发 |
-| `tssln/tssprj`  | VoiSona                               | 自定义二进制格式 | 基于JUCE框架的ValueTree数据结构   |                                                            | 活跃开发 |
+| `tssln/tssprj`  | VoiSona                               | 自定义二进制格式 | 基于JUCE框架的ValueTree数据结构   | `tssprj` 为单曲轨导出文件                                  | 活跃开发 |
 | `tsmsln`        | VoiSona Mobile                        | 自定义二进制格式 | 基于JUCE框架的ValueTree数据结构   |                                                            | 活跃开发 |
 | `ufdata`        | UtaFormatix 3                         | 标准序列化格式   | 基于json                          |                                                            | 活跃开发 |
 | `ust`           | Ameya UTAU                            | 自定义文本格式   |                                   |                                                            | 尚在维护 |

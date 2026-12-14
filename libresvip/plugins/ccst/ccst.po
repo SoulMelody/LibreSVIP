@@ -1,0 +1,20 @@
+msgid "CeVIO"
+msgstr ""
+
+msgid "CeVIO Track File"
+msgstr ""
+
+msgid "Conversion plugin for CeVIO track file"
+msgstr ""
+
+msgid "LibreSVIP"
+msgstr ""
+
+msgid "Unsupported lyric: "
+msgstr ""
+
+msgid "Default Singer Name"
+msgstr ""
+
+msgid "Default Voicebank ID"
+msgstr ""
