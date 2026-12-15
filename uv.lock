@@ -272,7 +272,7 @@ wheels = [
 
 [[package]]
 name = "apm-cli"
-version = "0.40.3"
+version = "0.41.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -293,9 +293,9 @@ dependencies = [
     { name = "watchdog" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d5/75/37fb7c48ac0c6e1606d4165c44d967b4923828e50f2ea50d1ee246e2d6cc/apm_cli-0.40.3.tar.gz", hash = "sha256:c9ce130fe0a7c0628f425779de182759ab4a4dd9448fafe7b4b8005bab37003d", size = 3417297, upload-time = "2026-12-14T12:03:03.166Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c4/cd/026d1a95e44821a2afdecca2e3f5a13f64b47b985ce5f05322fc9f9bf5c4/apm_cli-0.41.0.tar.gz", hash = "sha256:3b824b76ae3452adcc04eceaa4861d419911d550679fe3145c2a2d6f7655e63f", size = 3434019, upload-time = "2026-12-15T08:21:19.559Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9e/84/d0f4a7793036969bb61bbc8d475d3e2dfdc42dad29478c0fb95a36af540e/apm_cli-0.40.3-py3-none-any.whl", hash = "sha256:efcd0a891ee7a2f5e4567579654588f04678eb052df8af1605b40d765bf1f186", size = 3853704, upload-time = "2026-12-14T12:03:00.859Z" },
+    { url = "https://files.pythonhosted.org/packages/f1/a8/d5eb4ec8aa0c51b7cba7263ec71036ebad40c9c197ee6f7a3c3831885854/apm_cli-0.41.0-py3-none-any.whl", hash = "sha256:db1d1de6d34b7677ed72669112a364522388c2c70983a3b11ae35f637047b73b", size = 3872641, upload-time = "2026-12-15T08:21:17.026Z" },
 ]
 
 [[package]]
@@ -1105,7 +1105,7 @@ wheels = [
 
 [[package]]
 name = "datamodel-code-generator"
-version = "0.111.0"
+version = "0.112.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "argcomplete" },
@@ -1118,9 +1118,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/41/78/42de8df239620b40005bc69c95ef7f723a641ffd932b22e99e4430fbb889/datamodel_code_generator-0.111.0.tar.gz", hash = "sha256:8c9f65b72fadd1fa5485bb4ef566be9649958ab5fe4b453ad330be34ec1d1e1a", size = 15582083, upload-time = "2026-12-10T01:54:14.284Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/67/07/c184a3ec3cd20ab29fe7b7231e3a5052a312478697c2ac60529eb55f903a/datamodel_code_generator-0.112.0.tar.gz", hash = "sha256:f4811328f5d4de970bbbe40729252c6094648e76692faa86ed21ebc162c0ce42", size = 15705318, upload-time = "2026-12-14T17:45:13.469Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cd/de/0bcb3da0f9d885d0852fdc99ba763a5f82adcf353f16eebf670d1ce14795/datamodel_code_generator-0.111.0-py3-none-any.whl", hash = "sha256:657a7670805d60ef8c0bc1cf3cce7a8634ef017c6e59398283e1ef685e63ed3b", size = 2782298, upload-time = "2026-12-10T01:54:11.195Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/45/320078f0d8294445c7026c6f3ae50d071690a3e959d908dfaa449f3cd380/datamodel_code_generator-0.112.0-py3-none-any.whl", hash = "sha256:a2871d3c2bfa90a37a1bfe75c8dc1376524ad4540e3f0b66979fbe6ae3bb44fc", size = 2809406, upload-time = "2026-12-14T17:45:11.227Z" },
 ]
 
 [[package]]
@@ -2464,14 +2464,14 @@ provides-extras = ["cli", "crypto", "desktop", "lxml", "minijinja", "mobile", "t
 
 [package.metadata.requires-dev]
 agents = [
-    { name = "apm-cli", specifier = ">=0.40.3" },
+    { name = "apm-cli", specifier = ">=0.41.0" },
     { name = "flet-mcp" },
 ]
 all = [
-    { name = "apm-cli", specifier = ">=0.40.3" },
+    { name = "apm-cli", specifier = ">=0.41.0" },
     { name = "babel", specifier = ">=2.19.0" },
     { name = "buf-bin", specifier = ">=1.76.0" },
-    { name = "datamodel-code-generator", specifier = ">=0.111.0" },
+    { name = "datamodel-code-generator", specifier = ">=0.112.0" },
     { name = "flet-cli" },
     { name = "flet-mcp" },
     { name = "prek", specifier = ">=0.6.1" },
@@ -2497,7 +2497,7 @@ all = [
 ]
 code-gen = [
     { name = "buf-bin", specifier = ">=1.76.0" },
-    { name = "datamodel-code-generator", specifier = ">=0.111.0" },
+    { name = "datamodel-code-generator", specifier = ">=0.112.0" },
     { name = "protoc-gen-py", specifier = ">=0.7.0,<0.8.0" },
     { name = "protoloom", specifier = ">=0.1.4" },
     { name = "pyside6-addons", specifier = ">=6.12.1,<6.13.0" },
