@@ -121,7 +121,7 @@ all = [
   { include-group = "test" }
 ]
 agents = [
-  "apm-cli>=0.40.3",
+  "apm-cli>=0.41.0",
   # `flet-mcp` and `flet-cli` hard-pin `flet==<their own version>`, so their version
   # is deliberately left open here: the resolver picks the release matching the `flet`
   # range declared in the `mobile` extra. Pinning them here as well makes Renovate's
@@ -130,7 +130,7 @@ agents = [
 ]
 code_gen = [
   "buf-bin>=1.76.0",
-  "datamodel-code-generator>=0.111.0",
+  "datamodel-code-generator>=0.112.0",
   "protoloom>=0.1.4",
   "protoc-gen-py<0.8.0,>=0.7.0",
   "pyside6-addons<6.13.0,>=6.12.1",
