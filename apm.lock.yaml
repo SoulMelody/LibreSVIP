@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-08T08:37:13.423729+00:00'
+generated_at: '2026-12-15T00:02:33.464714+00:00'
 apm_version: 0.40.0
 manifest_targets:
 - antigravity
@@ -562,7 +562,7 @@ dependencies:
   - .grok/skills/translate/scripts/check-drafts.sh
   deployed_file_hashes:
     .agents/skills/context-extraction/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
-    .agents/skills/context-extraction/SKILL.md: sha256:5a713e1e8202798a24f9dd61189050678ad95d65039d79f904574091d5e64cdc
+    .agents/skills/context-extraction/SKILL.md: sha256:9244659c43d21f5fedcdaf1b6735f7a353f00366c1f573ed701d44f3e21d6971
     .agents/skills/create-app/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
     .agents/skills/create-app/SKILL.md: sha256:d6b58e7872495e873ba2f2854c2b7936e3be123cf002af56150ba79d9a68ab94
     .agents/skills/create-app/evals/evals.json: sha256:2f6bfa96120c52171a5e4f6ba709987569d9dcc0bbe539eb3dd159efdcf2da93
@@ -577,17 +577,17 @@ dependencies:
     .agents/skills/crowdin-api-client/SKILL.md: sha256:eca7151ce40d782894a18e72bc8e6dd86a90ae9552a7f828b058ed69a7548706
     .agents/skills/crowdin-api-client/references/recipes.md: sha256:3937c230759d260fd7b0caba813993bb1d97d78e6fbcfdecc18a2cd8c75bd96d
     .agents/skills/crowdin-cli/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
-    .agents/skills/crowdin-cli/SKILL.md: sha256:7881b3f3f6b8c914c1950e14afacfc130a6be448a9edb8c4536fb9278c68cb17
+    .agents/skills/crowdin-cli/SKILL.md: sha256:d90279037b18050b3580ec754fa5241f8e991f8c28b73a007eac24c84edc7a34
     .agents/skills/crowdin-cli/evals/evals.json: sha256:91fd408eeacd51653ac5218c57c338668fc9bf8f1410d5b9ca1a1a0efed6300b
     .agents/skills/crowdin-cli/references/commands.md: sha256:df9e232d7a87481cc2569f9c13c99974e47a116ae700245476610f6d71430ac5
     .agents/skills/crowdin-cli/references/configuration.md: sha256:3a4e83ab5ca80acf2bfe6814626537bfb3251bef25779501569d9fd2fb67ec05
-    .agents/skills/crowdin-cli/references/context.md: sha256:1f8333c0bd9159c753880c233a10e5e2c7c2514c4265481072b8dafef932f19a
+    .agents/skills/crowdin-cli/references/context.md: sha256:1b5da2719d239656d3b8657665fabfb047a2b3abbc98f68b7f566e4f288ec405
     .agents/skills/crowdin-cli/references/migrating-from-v4.md: sha256:8a9359c320e23d5b19467c428b85b0ae6434eeeca107c6d7b649f32640dff7dc
     .agents/skills/feedback/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
     .agents/skills/feedback/SKILL.md: sha256:a36e5a81c323853ae4a8d0dd05451f6d64bb98a0556e60df3e8a17a3f726ae54
     .agents/skills/feedback/evals/evals.json: sha256:72ecfc97742a4bca2053fb50317ac9ebedcfaf63fd8f20748e552c2190c24035
     .agents/skills/generate-screenshots/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
-    .agents/skills/generate-screenshots/SKILL.md: sha256:ee0eefe84588679ab66c104c0d34bbca7614359dd9e2afa06d4f9aa148c7d210
+    .agents/skills/generate-screenshots/SKILL.md: sha256:c90b7b7eed9065660beb3061f6abbc9921974e5658f4a08281e6bae2b3197bc9
     .agents/skills/generate-screenshots/evals/evals.json: sha256:a9dd9e10387a3942f7281289be0f57c92293e616409172f0589e62fe4d3bd1ed
     .agents/skills/generate-screenshots/references/computer-use.md: sha256:96cc08fe1f47732bdd1ac3af28e3f1e1ece3d9ab238890dfd2e694cb5319517c
     .agents/skills/generate-screenshots/references/expo-screenmap.md: sha256:2bdc5c13b0eabfa223b85c378eca212b6b25a509eb168890f8f60cfb88620653
@@ -596,17 +596,17 @@ dependencies:
     .agents/skills/generate-screenshots/references/mobile-maestro.md: sha256:9f25408971cfa8a38fae5d1150eee9d8a31a79d2675efe8dcf2b1bcf7d6ba3f8
     .agents/skills/generate-screenshots/references/web-playwright.md: sha256:001b0e3e9cc3faec22aa3c3e2e8ba6f840a6bb0bd0425f558b408743745417a6
     .agents/skills/github-action/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
-    .agents/skills/github-action/SKILL.md: sha256:00ecbcec3a12aba5bcb381d3fd4d27eaa5784d24fed42f61442ff7862051ed87
+    .agents/skills/github-action/SKILL.md: sha256:76d8a99dc897402e80c095611d862f8ce8903a8f9b41a1354bd2fec852232883
     .agents/skills/github-action/evals/evals.json: sha256:3ca77f486562ecbfce81d168247e0a0c11d21ce7fbd4d07ab5e320f01433478f
     .agents/skills/github-action/references/inputs.md: sha256:b87c06a3863c66bd6cc2198418f893fd88af6a839706e8c0f62ff2f2985f0f65
-    .agents/skills/github-action/references/recipes.md: sha256:f1c323f3a645619d16ae1dba323b40e01120907a2dba3c470c2cd77f2e99904f
+    .agents/skills/github-action/references/recipes.md: sha256:c9c153861a3c528c1c4cf6477da469aecf114ad0ac4c9a999889091a17d26b53
     .agents/skills/glossary-term-translations/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
     .agents/skills/glossary-term-translations/SKILL.md: sha256:b3e2a0678f40c19e61759e29207b342172d388728b38797633ec3cd4b6049248
     .agents/skills/glossary-term-translations/evals/evals.json: sha256:68947239ac219c6cfda54915f7a40742a4b39991ab22ad98565b9ba7546e1c7f
     .agents/skills/glossary-terms-extraction/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
     .agents/skills/glossary-terms-extraction/SKILL.md: sha256:411fb12bc182dbe5c85e15aa13a1e85bf7c7268d378fff900b94fea98506c12d
     .agents/skills/glossary-terms-extraction/evals/evals.json: sha256:393ef4a4fd469cc3172098ea834cfb17b30bc42edbeb19dffc0d4ef9cc3e16de
-    .agents/skills/glossary-terms-extraction/references/cli.md: sha256:a2c5207a0c537bb323c09ac236d12aee8743e9c6fd90b3d80549f4f623f513da
+    .agents/skills/glossary-terms-extraction/references/cli.md: sha256:39bcac0494b6353dfa38112082833ba8a3c13a1eb967f2db013f6b22885bd09f
     .agents/skills/glossary-terms-extraction/references/connector.md: sha256:f57e69619422eb9a40c7e718f6dec8713d842939ea319783f9bd1516bcb7cf36
     .agents/skills/graphql/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
     .agents/skills/graphql/SKILL.md: sha256:3f4dbefcfa62235ddbba2cab0a9aa820882d7a632f683a3d5798d08cbb0333cd
@@ -632,7 +632,7 @@ dependencies:
     .agents/skills/how-to-crowdin/references/reports/translation-savings.md: sha256:b22726d2890def29d3e58aa9b3803e74af3500676384193bd84f3b9835194afe
     .agents/skills/how-to-crowdin/references/reports/translator-accuracy.md: sha256:407a45016737204fe2204462d64d7c2855c57d085200d51e61c48333d9c924e1
     .agents/skills/i18n-setup/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
-    .agents/skills/i18n-setup/SKILL.md: sha256:10d0f0dc769e33d3cc6a926ba5f33a68f433dd9efb7d25e0d1d9a0e222384ff1
+    .agents/skills/i18n-setup/SKILL.md: sha256:3b187ece36428d057be1ef458936b5bfb34f8e2d6733a8fff29b5486afdc3513
     .agents/skills/i18n-setup/evals/README.md: sha256:617e0da363f06f5e92fdb92f02fd7bc5e52bc2e57f187e13de25b58f5e87bac6
     .agents/skills/i18n-setup/evals/expectations/detection/lingui-configured.json: sha256:6f0177fb7e81f31f76ed239c89cbe427015eac486f048f3b5443a9eb02b4af31
     .agents/skills/i18n-setup/evals/expectations/detection/vite-react-swc.json: sha256:0223750746c7befbfdd361e5972fc38bcf98ae94219ba00479bbaeace307fcaf
@@ -683,8 +683,8 @@ dependencies:
     .agents/skills/i18n-setup/evals/verify-manifest.sh: sha256:f8da1cf17670d5dc608230ad8647a7ef9bc4faad9ca5712155f31fc7cc5d1c01
     .agents/skills/i18n-setup/manifest.json: sha256:c22413896454390b8d68c5c7764da9ed8d4962a7660740aaa5bc7cb79ad3c643
     .agents/skills/i18n-setup/manifest.schema.json: sha256:9f8c5b396501ea25534ec8dd2aba68f86e1b342fca9d057ef271c66a4b90b483
-    .agents/skills/i18n-setup/references/connect.md: sha256:46b09d480f19e30a8ac5e35b4144f7e44042f4b88295e0a8e27820aeab50d62e
-    .agents/skills/i18n-setup/references/continuous-sync.md: sha256:3c4fde0437f3b07f1d8cd9926e27c16d33063ddb9735762939f93a7a7ef152b3
+    .agents/skills/i18n-setup/references/connect.md: sha256:7f2959a9ba9ae1584b5e4200e9cc9d2fc2a267acdf96b3748cd9ae3bc64cccb6
+    .agents/skills/i18n-setup/references/continuous-sync.md: sha256:dbaa1bbcf28beab48f02bd3595485ab91e377dbbafcc6ab7ae2e57a84d5405d3
     .agents/skills/i18n-setup/references/delegate.md: sha256:e929b918328c63511e8112c37fc091658eadec25efd53c486eba61db4a310905
     .agents/skills/i18n-setup/references/detect/js-ts.md: sha256:aa108021f76cc0b9b0a1b4aca6af8bd3ac66bd45c4a32dd1ef5b7dd97d1a46da
     .agents/skills/i18n-setup/references/extending.md: sha256:80e38fc97922f94b3b4e2a399928949c144a3719099dbd4511ef3578280f7d01
@@ -723,7 +723,7 @@ dependencies:
     .agents/skills/translate/references/resources.md: sha256:8849d5d8aa252d5e4089f004ac180aa7a38d6b0e21d80b72183362ee47548936
     .agents/skills/translate/scripts/check-drafts.sh: sha256:0ba725f7d41f8e48238aeebae2f6c751a955f2e49baedcb3411044e26fb8736b
     .grok/skills/context-extraction/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
-    .grok/skills/context-extraction/SKILL.md: sha256:5a713e1e8202798a24f9dd61189050678ad95d65039d79f904574091d5e64cdc
+    .grok/skills/context-extraction/SKILL.md: sha256:9244659c43d21f5fedcdaf1b6735f7a353f00366c1f573ed701d44f3e21d6971
     .grok/skills/create-app/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
     .grok/skills/create-app/SKILL.md: sha256:d6b58e7872495e873ba2f2854c2b7936e3be123cf002af56150ba79d9a68ab94
     .grok/skills/create-app/evals/evals.json: sha256:2f6bfa96120c52171a5e4f6ba709987569d9dcc0bbe539eb3dd159efdcf2da93
@@ -738,17 +738,17 @@ dependencies:
     .grok/skills/crowdin-api-client/SKILL.md: sha256:eca7151ce40d782894a18e72bc8e6dd86a90ae9552a7f828b058ed69a7548706
     .grok/skills/crowdin-api-client/references/recipes.md: sha256:3937c230759d260fd7b0caba813993bb1d97d78e6fbcfdecc18a2cd8c75bd96d
     .grok/skills/crowdin-cli/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
-    .grok/skills/crowdin-cli/SKILL.md: sha256:7881b3f3f6b8c914c1950e14afacfc130a6be448a9edb8c4536fb9278c68cb17
+    .grok/skills/crowdin-cli/SKILL.md: sha256:d90279037b18050b3580ec754fa5241f8e991f8c28b73a007eac24c84edc7a34
     .grok/skills/crowdin-cli/evals/evals.json: sha256:91fd408eeacd51653ac5218c57c338668fc9bf8f1410d5b9ca1a1a0efed6300b
     .grok/skills/crowdin-cli/references/commands.md: sha256:df9e232d7a87481cc2569f9c13c99974e47a116ae700245476610f6d71430ac5
     .grok/skills/crowdin-cli/references/configuration.md: sha256:3a4e83ab5ca80acf2bfe6814626537bfb3251bef25779501569d9fd2fb67ec05
-    .grok/skills/crowdin-cli/references/context.md: sha256:1f8333c0bd9159c753880c233a10e5e2c7c2514c4265481072b8dafef932f19a
+    .grok/skills/crowdin-cli/references/context.md: sha256:1b5da2719d239656d3b8657665fabfb047a2b3abbc98f68b7f566e4f288ec405
     .grok/skills/crowdin-cli/references/migrating-from-v4.md: sha256:8a9359c320e23d5b19467c428b85b0ae6434eeeca107c6d7b649f32640dff7dc
     .grok/skills/feedback/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
     .grok/skills/feedback/SKILL.md: sha256:a36e5a81c323853ae4a8d0dd05451f6d64bb98a0556e60df3e8a17a3f726ae54
     .grok/skills/feedback/evals/evals.json: sha256:72ecfc97742a4bca2053fb50317ac9ebedcfaf63fd8f20748e552c2190c24035
     .grok/skills/generate-screenshots/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
-    .grok/skills/generate-screenshots/SKILL.md: sha256:ee0eefe84588679ab66c104c0d34bbca7614359dd9e2afa06d4f9aa148c7d210
+    .grok/skills/generate-screenshots/SKILL.md: sha256:c90b7b7eed9065660beb3061f6abbc9921974e5658f4a08281e6bae2b3197bc9
     .grok/skills/generate-screenshots/evals/evals.json: sha256:a9dd9e10387a3942f7281289be0f57c92293e616409172f0589e62fe4d3bd1ed
     .grok/skills/generate-screenshots/references/computer-use.md: sha256:96cc08fe1f47732bdd1ac3af28e3f1e1ece3d9ab238890dfd2e694cb5319517c
     .grok/skills/generate-screenshots/references/expo-screenmap.md: sha256:2bdc5c13b0eabfa223b85c378eca212b6b25a509eb168890f8f60cfb88620653
@@ -757,17 +757,17 @@ dependencies:
     .grok/skills/generate-screenshots/references/mobile-maestro.md: sha256:9f25408971cfa8a38fae5d1150eee9d8a31a79d2675efe8dcf2b1bcf7d6ba3f8
     .grok/skills/generate-screenshots/references/web-playwright.md: sha256:001b0e3e9cc3faec22aa3c3e2e8ba6f840a6bb0bd0425f558b408743745417a6
     .grok/skills/github-action/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
-    .grok/skills/github-action/SKILL.md: sha256:00ecbcec3a12aba5bcb381d3fd4d27eaa5784d24fed42f61442ff7862051ed87
+    .grok/skills/github-action/SKILL.md: sha256:76d8a99dc897402e80c095611d862f8ce8903a8f9b41a1354bd2fec852232883
     .grok/skills/github-action/evals/evals.json: sha256:3ca77f486562ecbfce81d168247e0a0c11d21ce7fbd4d07ab5e320f01433478f
     .grok/skills/github-action/references/inputs.md: sha256:b87c06a3863c66bd6cc2198418f893fd88af6a839706e8c0f62ff2f2985f0f65
-    .grok/skills/github-action/references/recipes.md: sha256:f1c323f3a645619d16ae1dba323b40e01120907a2dba3c470c2cd77f2e99904f
+    .grok/skills/github-action/references/recipes.md: sha256:c9c153861a3c528c1c4cf6477da469aecf114ad0ac4c9a999889091a17d26b53
     .grok/skills/glossary-term-translations/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
     .grok/skills/glossary-term-translations/SKILL.md: sha256:b3e2a0678f40c19e61759e29207b342172d388728b38797633ec3cd4b6049248
     .grok/skills/glossary-term-translations/evals/evals.json: sha256:68947239ac219c6cfda54915f7a40742a4b39991ab22ad98565b9ba7546e1c7f
     .grok/skills/glossary-terms-extraction/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
     .grok/skills/glossary-terms-extraction/SKILL.md: sha256:411fb12bc182dbe5c85e15aa13a1e85bf7c7268d378fff900b94fea98506c12d
     .grok/skills/glossary-terms-extraction/evals/evals.json: sha256:393ef4a4fd469cc3172098ea834cfb17b30bc42edbeb19dffc0d4ef9cc3e16de
-    .grok/skills/glossary-terms-extraction/references/cli.md: sha256:a2c5207a0c537bb323c09ac236d12aee8743e9c6fd90b3d80549f4f623f513da
+    .grok/skills/glossary-terms-extraction/references/cli.md: sha256:39bcac0494b6353dfa38112082833ba8a3c13a1eb967f2db013f6b22885bd09f
     .grok/skills/glossary-terms-extraction/references/connector.md: sha256:f57e69619422eb9a40c7e718f6dec8713d842939ea319783f9bd1516bcb7cf36
     .grok/skills/graphql/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
     .grok/skills/graphql/SKILL.md: sha256:3f4dbefcfa62235ddbba2cab0a9aa820882d7a632f683a3d5798d08cbb0333cd
@@ -793,7 +793,7 @@ dependencies:
     .grok/skills/how-to-crowdin/references/reports/translation-savings.md: sha256:b22726d2890def29d3e58aa9b3803e74af3500676384193bd84f3b9835194afe
     .grok/skills/how-to-crowdin/references/reports/translator-accuracy.md: sha256:407a45016737204fe2204462d64d7c2855c57d085200d51e61c48333d9c924e1
     .grok/skills/i18n-setup/LICENSE: sha256:478b6d8f1f6fd7cd0d5078428f40e84221c171c1ff2601771c899a67cc8dcb60
-    .grok/skills/i18n-setup/SKILL.md: sha256:10d0f0dc769e33d3cc6a926ba5f33a68f433dd9efb7d25e0d1d9a0e222384ff1
+    .grok/skills/i18n-setup/SKILL.md: sha256:3b187ece36428d057be1ef458936b5bfb34f8e2d6733a8fff29b5486afdc3513
     .grok/skills/i18n-setup/evals/README.md: sha256:617e0da363f06f5e92fdb92f02fd7bc5e52bc2e57f187e13de25b58f5e87bac6
     .grok/skills/i18n-setup/evals/expectations/detection/lingui-configured.json: sha256:6f0177fb7e81f31f76ed239c89cbe427015eac486f048f3b5443a9eb02b4af31
     .grok/skills/i18n-setup/evals/expectations/detection/vite-react-swc.json: sha256:0223750746c7befbfdd361e5972fc38bcf98ae94219ba00479bbaeace307fcaf
@@ -844,8 +844,8 @@ dependencies:
     .grok/skills/i18n-setup/evals/verify-manifest.sh: sha256:f8da1cf17670d5dc608230ad8647a7ef9bc4faad9ca5712155f31fc7cc5d1c01
     .grok/skills/i18n-setup/manifest.json: sha256:c22413896454390b8d68c5c7764da9ed8d4962a7660740aaa5bc7cb79ad3c643
     .grok/skills/i18n-setup/manifest.schema.json: sha256:9f8c5b396501ea25534ec8dd2aba68f86e1b342fca9d057ef271c66a4b90b483
-    .grok/skills/i18n-setup/references/connect.md: sha256:46b09d480f19e30a8ac5e35b4144f7e44042f4b88295e0a8e27820aeab50d62e
-    .grok/skills/i18n-setup/references/continuous-sync.md: sha256:3c4fde0437f3b07f1d8cd9926e27c16d33063ddb9735762939f93a7a7ef152b3
+    .grok/skills/i18n-setup/references/connect.md: sha256:7f2959a9ba9ae1584b5e4200e9cc9d2fc2a267acdf96b3748cd9ae3bc64cccb6
+    .grok/skills/i18n-setup/references/continuous-sync.md: sha256:dbaa1bbcf28beab48f02bd3595485ab91e377dbbafcc6ab7ae2e57a84d5405d3
     .grok/skills/i18n-setup/references/delegate.md: sha256:e929b918328c63511e8112c37fc091658eadec25efd53c486eba61db4a310905
     .grok/skills/i18n-setup/references/detect/js-ts.md: sha256:aa108021f76cc0b9b0a1b4aca6af8bd3ac66bd45c4a32dd1ef5b7dd97d1a46da
     .grok/skills/i18n-setup/references/extending.md: sha256:80e38fc97922f94b3b4e2a399928949c144a3719099dbd4511ef3578280f7d01
@@ -1084,7 +1084,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:5a713e1e8202798a24f9dd61189050678ad95d65039d79f904574091d5e64cdc
+  content_hash: sha256:9244659c43d21f5fedcdaf1b6735f7a353f00366c1f573ed701d44f3e21d6971
 - kind: project-relative
   target: antigravity
   value: .agents/skills/create-app
@@ -1255,7 +1255,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:7881b3f3f6b8c914c1950e14afacfc130a6be448a9edb8c4536fb9278c68cb17
+  content_hash: sha256:d90279037b18050b3580ec754fa5241f8e991f8c28b73a007eac24c84edc7a34
 - kind: project-relative
   target: antigravity
   value: .agents/skills/crowdin-cli/evals/evals.json
@@ -1291,7 +1291,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:1f8333c0bd9159c753880c233a10e5e2c7c2514c4265481072b8dafef932f19a
+  content_hash: sha256:1b5da2719d239656d3b8657665fabfb047a2b3abbc98f68b7f566e4f288ec405
 - kind: project-relative
   target: antigravity
   value: .agents/skills/crowdin-cli/references/migrating-from-v4.md
@@ -1363,7 +1363,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:ee0eefe84588679ab66c104c0d34bbca7614359dd9e2afa06d4f9aa148c7d210
+  content_hash: sha256:c90b7b7eed9065660beb3061f6abbc9921974e5658f4a08281e6bae2b3197bc9
 - kind: project-relative
   target: antigravity
   value: .agents/skills/generate-screenshots/evals/evals.json
@@ -1453,7 +1453,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:00ecbcec3a12aba5bcb381d3fd4d27eaa5784d24fed42f61442ff7862051ed87
+  content_hash: sha256:76d8a99dc897402e80c095611d862f8ce8903a8f9b41a1354bd2fec852232883
 - kind: project-relative
   target: antigravity
   value: .agents/skills/github-action/evals/evals.json
@@ -1480,7 +1480,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:f1c323f3a645619d16ae1dba323b40e01120907a2dba3c470c2cd77f2e99904f
+  content_hash: sha256:c9c153861a3c528c1c4cf6477da469aecf114ad0ac4c9a999889091a17d26b53
 - kind: project-relative
   target: antigravity
   value: .agents/skills/glossary-term-translations
@@ -1561,7 +1561,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:a2c5207a0c537bb323c09ac236d12aee8743e9c6fd90b3d80549f4f623f513da
+  content_hash: sha256:39bcac0494b6353dfa38112082833ba8a3c13a1eb967f2db013f6b22885bd09f
 - kind: project-relative
   target: antigravity
   value: .agents/skills/glossary-terms-extraction/references/connector.md
@@ -1822,7 +1822,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:10d0f0dc769e33d3cc6a926ba5f33a68f433dd9efb7d25e0d1d9a0e222384ff1
+  content_hash: sha256:3b187ece36428d057be1ef458936b5bfb34f8e2d6733a8fff29b5486afdc3513
 - kind: project-relative
   target: antigravity
   value: .agents/skills/i18n-setup/evals/README.md
@@ -2281,7 +2281,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:46b09d480f19e30a8ac5e35b4144f7e44042f4b88295e0a8e27820aeab50d62e
+  content_hash: sha256:7f2959a9ba9ae1584b5e4200e9cc9d2fc2a267acdf96b3748cd9ae3bc64cccb6
 - kind: project-relative
   target: antigravity
   value: .agents/skills/i18n-setup/references/continuous-sync.md
@@ -2290,7 +2290,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:3c4fde0437f3b07f1d8cd9926e27c16d33063ddb9735762939f93a7a7ef152b3
+  content_hash: sha256:dbaa1bbcf28beab48f02bd3595485ab91e377dbbafcc6ab7ae2e57a84d5405d3
 - kind: project-relative
   target: antigravity
   value: .agents/skills/i18n-setup/references/delegate.md
@@ -3118,7 +3118,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:5a713e1e8202798a24f9dd61189050678ad95d65039d79f904574091d5e64cdc
+  content_hash: sha256:9244659c43d21f5fedcdaf1b6735f7a353f00366c1f573ed701d44f3e21d6971
 - kind: project-relative
   target: grok-build
   value: .grok/skills/create-app
@@ -3289,7 +3289,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:7881b3f3f6b8c914c1950e14afacfc130a6be448a9edb8c4536fb9278c68cb17
+  content_hash: sha256:d90279037b18050b3580ec754fa5241f8e991f8c28b73a007eac24c84edc7a34
 - kind: project-relative
   target: grok-build
   value: .grok/skills/crowdin-cli/evals/evals.json
@@ -3325,7 +3325,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:1f8333c0bd9159c753880c233a10e5e2c7c2514c4265481072b8dafef932f19a
+  content_hash: sha256:1b5da2719d239656d3b8657665fabfb047a2b3abbc98f68b7f566e4f288ec405
 - kind: project-relative
   target: grok-build
   value: .grok/skills/crowdin-cli/references/migrating-from-v4.md
@@ -3397,7 +3397,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:ee0eefe84588679ab66c104c0d34bbca7614359dd9e2afa06d4f9aa148c7d210
+  content_hash: sha256:c90b7b7eed9065660beb3061f6abbc9921974e5658f4a08281e6bae2b3197bc9
 - kind: project-relative
   target: grok-build
   value: .grok/skills/generate-screenshots/evals/evals.json
@@ -3487,7 +3487,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:00ecbcec3a12aba5bcb381d3fd4d27eaa5784d24fed42f61442ff7862051ed87
+  content_hash: sha256:76d8a99dc897402e80c095611d862f8ce8903a8f9b41a1354bd2fec852232883
 - kind: project-relative
   target: grok-build
   value: .grok/skills/github-action/evals/evals.json
@@ -3514,7 +3514,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:f1c323f3a645619d16ae1dba323b40e01120907a2dba3c470c2cd77f2e99904f
+  content_hash: sha256:c9c153861a3c528c1c4cf6477da469aecf114ad0ac4c9a999889091a17d26b53
 - kind: project-relative
   target: grok-build
   value: .grok/skills/glossary-term-translations
@@ -3595,7 +3595,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:a2c5207a0c537bb323c09ac236d12aee8743e9c6fd90b3d80549f4f623f513da
+  content_hash: sha256:39bcac0494b6353dfa38112082833ba8a3c13a1eb967f2db013f6b22885bd09f
 - kind: project-relative
   target: grok-build
   value: .grok/skills/glossary-terms-extraction/references/connector.md
@@ -3856,7 +3856,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:10d0f0dc769e33d3cc6a926ba5f33a68f433dd9efb7d25e0d1d9a0e222384ff1
+  content_hash: sha256:3b187ece36428d057be1ef458936b5bfb34f8e2d6733a8fff29b5486afdc3513
 - kind: project-relative
   target: grok-build
   value: .grok/skills/i18n-setup/evals/README.md
@@ -4315,7 +4315,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:46b09d480f19e30a8ac5e35b4144f7e44042f4b88295e0a8e27820aeab50d62e
+  content_hash: sha256:7f2959a9ba9ae1584b5e4200e9cc9d2fc2a267acdf96b3748cd9ae3bc64cccb6
 - kind: project-relative
   target: grok-build
   value: .grok/skills/i18n-setup/references/continuous-sync.md
@@ -4324,7 +4324,7 @@ deployments:
   owners:
   - crowdin/skills
   active_owner: crowdin/skills
-  content_hash: sha256:3c4fde0437f3b07f1d8cd9926e27c16d33063ddb9735762939f93a7a7ef152b3
+  content_hash: sha256:dbaa1bbcf28beab48f02bd3595485ab91e377dbbafcc6ab7ae2e57a84d5405d3
 - kind: project-relative
   target: grok-build
   value: .grok/skills/i18n-setup/references/delegate.md
