@@ -272,7 +272,7 @@ wheels = [
 
 [[package]]
 name = "apm-cli"
-version = "0.41.0"
+version = "0.42.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -293,9 +293,9 @@ dependencies = [
     { name = "watchdog" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c4/cd/026d1a95e44821a2afdecca2e3f5a13f64b47b985ce5f05322fc9f9bf5c4/apm_cli-0.41.0.tar.gz", hash = "sha256:3b824b76ae3452adcc04eceaa4861d419911d550679fe3145c2a2d6f7655e63f", size = 3434019, upload-time = "2026-12-15T08:21:19.559Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/77/73/b84a6b23daf65d6f45ba2028b3e0ab0c3b848409758bef053632b8ba49e4/apm_cli-0.42.0.tar.gz", hash = "sha256:e59715bc0e99c141784ab87032b8fd9ccfa78deee4e5e99aa72bd9275d011627", size = 3578532, upload-time = "2026-12-15T23:16:49.241Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f1/a8/d5eb4ec8aa0c51b7cba7263ec71036ebad40c9c197ee6f7a3c3831885854/apm_cli-0.41.0-py3-none-any.whl", hash = "sha256:db1d1de6d34b7677ed72669112a364522388c2c70983a3b11ae35f637047b73b", size = 3872641, upload-time = "2026-12-15T08:21:17.026Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/10/1c388ee27e6aa160d097368640a49912b32a73776dc21664f79842bd1daa/apm_cli-0.42.0-py3-none-any.whl", hash = "sha256:6cd6095d433ce75d4932702b80fdd1e3b1bfe97858f82c8c8fc1c311cd85335b", size = 4036877, upload-time = "2026-12-15T23:16:46.721Z" },
 ]
 
 [[package]]
@@ -2464,11 +2464,11 @@ provides-extras = ["cli", "crypto", "desktop", "lxml", "minijinja", "mobile", "t
 
 [package.metadata.requires-dev]
 agents = [
-    { name = "apm-cli", specifier = ">=0.41.0" },
+    { name = "apm-cli", specifier = ">=0.42.0" },
     { name = "flet-mcp" },
 ]
 all = [
-    { name = "apm-cli", specifier = ">=0.41.0" },
+    { name = "apm-cli", specifier = ">=0.42.0" },
     { name = "babel", specifier = ">=2.19.0" },
     { name = "buf-bin", specifier = ">=1.76.0" },
     { name = "datamodel-code-generator", specifier = ">=0.112.0" },
@@ -2490,7 +2490,7 @@ all = [
     { name = "ty", specifier = ">=1.4.0" },
     { name = "types-lxml", specifier = ">=2026.2.16" },
     { name = "types-pyinstaller", specifier = ">=6.22.1.20261122" },
-    { name = "types-pyyaml", specifier = ">=6.0.12.20261206" },
+    { name = "types-pyyaml", specifier = ">=6.0.12.20261215" },
     { name = "types-ujson", specifier = ">=5.10.0.20250822" },
     { name = "xsdata", extras = ["cli"], specifier = ">=26.12" },
     { name = "zensical", specifier = ">=0.1.6" },
@@ -2514,7 +2514,7 @@ linting = [
     { name = "ty", specifier = ">=1.4.0" },
     { name = "types-lxml", specifier = ">=2026.2.16" },
     { name = "types-pyinstaller", specifier = ">=6.22.1.20261122" },
-    { name = "types-pyyaml", specifier = ">=6.0.12.20261206" },
+    { name = "types-pyyaml", specifier = ">=6.0.12.20261215" },
     { name = "types-ujson", specifier = ">=5.10.0.20250822" },
 ]
 packaging = [
@@ -5602,11 +5602,11 @@ wheels = [
 
 [[package]]
 name = "types-pyyaml"
-version = "6.0.12.20261206"
+version = "6.0.12.20261215"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/31/dd/e2571f7849bb0c7f9ce9f0808cce71474d88a270d9144096acb060102c11/types_pyyaml-6.0.12.20261206.tar.gz", hash = "sha256:1acf26554738b7149f32e6ee4337cbee0ac2223d385f8369fdfb0c2c6b70a44e", size = 19114, upload-time = "2026-12-06T09:35:27.316Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c3/a4/c0a6e2fd13cd20dcac26344c4974aa9dc073c9a424b6272fd9100b75a57e/types_pyyaml-6.0.12.20261215.tar.gz", hash = "sha256:fe06f3a00fea10facdcfadf0acbd0ba3fe9c91e24cf1e10a6a92e95f670b563e", size = 19198, upload-time = "2026-12-15T20:56:31.256Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fe/99/a59d343930592abb2e520c22d5c4538e71f62772cfe0f94b8d9061ffed9d/types_pyyaml-6.0.12.20261206-py3-none-any.whl", hash = "sha256:ff9edf01ca2e513a10bfee745e6be045dc4e835491ecb4b2c55b583bfc6675a6", size = 21375, upload-time = "2026-12-06T09:35:26.401Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/c8/ec5d9d0413c203a52fcfc165cc34a6fed54260d2d7ac9c03d3f9462985f4/types_pyyaml-6.0.12.20261215-py3-none-any.whl", hash = "sha256:164b8caaa810f5381929361f8ae81d8b90324ae42582bd8caa7319a8d5896c3d", size = 21372, upload-time = "2026-12-15T20:56:30.247Z" },
 ]
 
 [[package]]
