@@ -22,7 +22,7 @@ ko-pron==1.3
 loguru==0.8.0
 lxml==6.2.1
 macholib==1.16.4 ; sys_platform == 'darwin'
-markdown-it-py==4.3.0
+markdown-it-py==4.4.0
 markupsafe==3.0.4
 mdurl==0.1.2
 minijinja==3.1.0
@@ -69,7 +69,7 @@ svg-py==1.10.0
 tatsu==5.24.0 ; python_full_version >= '3.12'
 tatsu-lts==5.16.0 ; python_full_version < '3.12'
 that-depends==4.3.2
-typer==0.29.3
+typer==0.29.4
 typing-extensions==4.16.0
 typing-inspection==0.4.5
 tzdata==2026.6
