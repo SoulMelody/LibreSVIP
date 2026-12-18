@@ -10,7 +10,7 @@ import httpx2
 from desktop_notifier import Button, DesktopNotifier
 from loguru import logger
 from packaging.version import Version
-from PySide6.QtCore import QObject, QTimer, Slot
+from PySide6.QtCore import QObject, Slot
 
 from __feature__ import snake_case, true_property  # isort:skip # noqa: F401
 
@@ -47,7 +47,8 @@ class Notifier(QObject):
             icon_path: AbstractContextManager[Path] = as_file(res_dir / "libresvip.ico")
             app.aboutToQuit.connect(lambda: icon_path.__exit__(None, None, None))
             self.notifier = DesktopNotifier(app_name=PACKAGE_NAME, app_icon=icon_path.__enter__())
-        except Exception:
+        except Exception as e:
+            logger.exception(e)
             self.notifier = None
 
     async def download_release(self, url: str, filename: str) -> None:
@@ -84,10 +85,10 @@ class Notifier(QObject):
         failed = False
         logger.info("Checking for updates...")
         notify_id = None
-        async with httpx2.AsyncClient(
-            follow_redirects=True, timeout=self.request_timeout, verify=False
-        ) as client:
-            try:
+        try:
+            async with httpx2.AsyncClient(
+                follow_redirects=True, timeout=self.request_timeout, verify=False
+            ) as client:
                 await self.clear_all_messages_async()
                 notify_id = await self.notify_async(
                     title=_("Checking for Updates"),
@@ -141,30 +142,29 @@ class Notifier(QObject):
                         )
                 else:
                     failed = True
-            except httpx2.HTTPError:
-                failed = True
-            finally:
-                if notify_id:
-                    await self.clear_message_async(notify_id)
-            if failed:
-                await self.notify_async(
-                    title=_("Error occurred while Checking for Updates"),
-                    message=_("Failed to check for updates. Please try again later."),
-                    send_timeout=self.notify_timeout,
-                )
+        except httpx2.HTTPError as e:
+            logger.warning("Failed to check for updates: {}", e)
+            failed = True
+        except Exception as e:
+            logger.exception(e)
+            failed = True
+        finally:
+            if notify_id:
+                await self.clear_message_async(notify_id)
+        if failed:
+            await self.notify_async(
+                title=_("Error occurred while Checking for Updates"),
+                message=_("Failed to check for updates. Please try again later."),
+                send_timeout=self.notify_timeout,
+            )
 
     @Slot(result=None)
     def check_for_updates(self) -> None:
-        timer = QTimer(self)
-        timer.interval = 100
-
-        def ensure_running_loop() -> None:
-            if event_loop.is_running():
-                event_loop.create_task(self._check_for_updates())
-                timer.stop()
-
-        timer.timeout.connect(ensure_running_loop)
-        timer.start()
+        logger.info("Update check requested")
+        try:
+            event_loop.create_task(self._check_for_updates())
+        except RuntimeError as e:
+            logger.warning("Failed to schedule update check: {}", e)
 
     async def notify_async(
         self,
@@ -174,12 +174,15 @@ class Notifier(QObject):
         send_timeout: int = -1,
     ) -> str | None:
         try:
+            if self.notifier is None:
+                logger.warning("Desktop notifier is not available")
+                return None
             if self.last_notify_time is None:
                 pass
             elif (elapsed := time.time() - self.last_notify_time) < 1:
                 await asyncio.sleep(1 - elapsed)
             self.last_notify_time = time.time()
-            return await self.notifier.send(
+            notify_id = await self.notifier.send(
                 title=title,
                 message=message,
                 buttons=buttons,
@@ -187,6 +190,9 @@ class Notifier(QObject):
             )
         except Exception as e:
             logger.exception(e)
+            return None
+        logger.info("Notification sent: {} ({})", str(title), notify_id)
+        return notify_id
 
     async def clear_all_messages_async(self) -> None:
         try:

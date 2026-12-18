@@ -33,15 +33,18 @@ if sys.platform == "win32":
         WinDLL,
         byref,
         c_int,
+        c_long,
+        c_size_t,
+        c_ssize_t,
+        c_wchar_p,
         cast,
         memset,
         sizeof,
     )
-    from ctypes.wintypes import HWND, LPARAM, MSG, POINT, RECT, UINT, WPARAM
+    from ctypes.wintypes import HANDLE, HWND, LPARAM, MSG, POINT, RECT, UINT, WPARAM
 
     GWL_STYLE = -16
     CS_DBLCLKS = 8
-    WS_MAXIMIZEBOX = 0x00010000
     WS_CAPTION = 0x00C00000
     WS_THICKFRAME = 0x00040000
     WS_MAXIMIZEBOX = 0x00010000
@@ -173,22 +176,69 @@ if sys.platform == "win32":
     shell32 = WinDLL("shell32")
 
     GetWindowLongPtrW = user32.GetWindowLongPtrW
+    GetWindowLongPtrW.argtypes = [HWND, c_int]
+    GetWindowLongPtrW.restype = c_ssize_t
     SetWindowLongPtrW = user32.SetWindowLongPtrW
+    SetWindowLongPtrW.argtypes = [HWND, c_int, c_ssize_t]
+    SetWindowLongPtrW.restype = c_ssize_t
     SetWindowPos = user32.SetWindowPos
+    SetWindowPos.argtypes = [HWND, HWND, c_int, c_int, c_int, c_int, UINT]
+    SetWindowPos.restype = c_int
     IsZoomed = user32.IsZoomed
+    IsZoomed.argtypes = [HWND]
+    IsZoomed.restype = c_int
     ScreenToClient = user32.ScreenToClient
+    ScreenToClient.argtypes = [HWND, POINTER(POINT)]
+    ScreenToClient.restype = c_int
     GetClientRect = user32.GetClientRect
+    GetClientRect.argtypes = [HWND, POINTER(RECT)]
+    GetClientRect.restype = c_int
     SystemParametersInfoW = user32.SystemParametersInfoW
+    SystemParametersInfoW.argtypes = [UINT, UINT, POINTER(RECT), UINT]
+    SystemParametersInfoW.restype = c_int
     GetSystemMetrics = user32.GetSystemMetrics
+    GetSystemMetrics.argtypes = [c_int]
+    GetSystemMetrics.restype = c_int
     DwmExtendFrameIntoClientArea = dwmapi.DwmExtendFrameIntoClientArea
+    DwmExtendFrameIntoClientArea.argtypes = [HWND, POINTER(MARGINS)]
+    DwmExtendFrameIntoClientArea.restype = c_long
+    DwmIsCompositionEnabled = dwmapi.DwmIsCompositionEnabled
+    DwmIsCompositionEnabled.argtypes = [POINTER(c_int)]
+    DwmIsCompositionEnabled.restype = c_long
     PostMessageW = user32.PostMessageW
+    PostMessageW.argtypes = [HWND, UINT, WPARAM, LPARAM]
+    PostMessageW.restype = c_int
     TrackPopupMenu = user32.TrackPopupMenu
+    TrackPopupMenu.argtypes = [HANDLE, UINT, c_int, c_int, c_int, HWND, POINTER(RECT)]
+    TrackPopupMenu.restype = c_int
     EnableMenuItem = user32.EnableMenuItem
+    EnableMenuItem.argtypes = [HANDLE, UINT, UINT]
+    EnableMenuItem.restype = c_int
     GetSystemMenu = user32.GetSystemMenu
+    GetSystemMenu.argtypes = [HWND, c_int]
+    GetSystemMenu.restype = HANDLE
+    ShowWindow = user32.ShowWindow
+    ShowWindow.argtypes = [HWND, c_int]
+    ShowWindow.restype = c_int
+    ReleaseCapture = user32.ReleaseCapture
+    ReleaseCapture.argtypes = []
+    ReleaseCapture.restype = c_int
+    SendMessageW = user32.SendMessageW
+    SendMessageW.argtypes = [HWND, UINT, WPARAM, LPARAM]
+    SendMessageW.restype = c_ssize_t
+    FindWindowW = user32.FindWindowW
+    FindWindowW.argtypes = [c_wchar_p, c_wchar_p]
+    FindWindowW.restype = HWND
+    MonitorFromWindow = user32.MonitorFromWindow
+    MonitorFromWindow.argtypes = [HWND, UINT]
+    MonitorFromWindow.restype = HANDLE
+    SHAppBarMessage = shell32.SHAppBarMessage
+    SHAppBarMessage.argtypes = [UINT, POINTER(APPBARDATA)]
+    SHAppBarMessage.restype = c_size_t
 
     def is_composition_enabled() -> bool:
         b_result = c_int(0)
-        dwmapi.DwmIsCompositionEnabled(byref(b_result))
+        DwmIsCompositionEnabled(byref(b_result))
         return bool(b_result.value)
 
     def set_shadow(hwnd: int) -> None:
@@ -347,7 +397,7 @@ if sys.platform == "win32":
                 native_pos.y(),
                 0,
                 hwnd,
-                0,
+                None,
             )
             if result:
                 PostMessageW(hwnd, WM_SYSCOMMAND, result, 0)
@@ -374,21 +424,19 @@ if sys.platform == "win32":
                 abd = APPBARDATA()
                 memset(byref(abd), 0, sizeof(abd))
                 abd.cbSize = sizeof(APPBARDATA)
-                taskbar_state = shell32.SHAppBarMessage(ABM_GETSTATE, byref(abd))
+                taskbar_state = SHAppBarMessage(ABM_GETSTATE, byref(abd))
                 if taskbar_state & ABS_AUTOHIDE:
                     edge = -1
                     abd2 = APPBARDATA()
                     memset(byref(abd2), 0, sizeof(abd2))
                     abd2.cbSize = sizeof(APPBARDATA)
-                    abd2.hWnd = user32.FindWindowW("Shell_TrayWnd", None)
+                    abd2.hWnd = FindWindowW("Shell_TrayWnd", None)
                     if abd2.hWnd:
-                        window_monitor = user32.MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST)
+                        window_monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST)
                         if window_monitor:
-                            taskbar_monitor = user32.MonitorFromWindow(
-                                abd2.hWnd, MONITOR_DEFAULTTONEAREST
-                            )
+                            taskbar_monitor = MonitorFromWindow(abd2.hWnd, MONITOR_DEFAULTTONEAREST)
                             if taskbar_monitor and taskbar_monitor == window_monitor:
-                                shell32.SHAppBarMessage(ABM_GETTASKBARPOS, byref(abd2))
+                                SHAppBarMessage(ABM_GETTASKBARPOS, byref(abd2))
                                 edge = int(abd2.uEdge)
                     top = edge == Qt.Edge.TopEdge.value
                     bottom = edge == Qt.Edge.BottomEdge.value
@@ -608,7 +656,7 @@ class FramelessHelper(QPyQmlParserStatus):
     def show_maximized(self, window: QQuickWindow) -> None:
         if sys.platform == "win32":
             hwnd = window.win_id()
-            user32.ShowWindow(hwnd, SW_SHOWMAXIMIZED)
+            ShowWindow(hwnd, SW_SHOWMAXIMIZED)
         else:
             window.show_maximized()
 
@@ -616,7 +664,7 @@ class FramelessHelper(QPyQmlParserStatus):
     def show_minimized(self, window: QQuickWindow) -> None:
         if sys.platform == "win32":
             hwnd = window.win_id()
-            user32.ShowWindow(hwnd, SW_SHOWMINIMIZED)
+            ShowWindow(hwnd, SW_SHOWMINIMIZED)
         else:
             window.show_minimized()
 
@@ -624,7 +672,7 @@ class FramelessHelper(QPyQmlParserStatus):
     def show_normal(self, window: QQuickWindow) -> None:
         if sys.platform == "win32":
             hwnd = window.win_id()
-            user32.ShowWindow(hwnd, SW_SHOWNORMAL)
+            ShowWindow(hwnd, SW_SHOWNORMAL)
         else:
             window.show_normal()
 
@@ -632,8 +680,8 @@ class FramelessHelper(QPyQmlParserStatus):
     def start_system_move(self, window: QQuickWindow) -> None:
         if sys.platform == "win32":
             hwnd = window.win_id()
-            user32.ReleaseCapture()
-            user32.SendMessageW(hwnd, WM_SYSCOMMAND, SC_MOVE + HTCAPTION, 0)
+            ReleaseCapture()
+            SendMessageW(hwnd, WM_SYSCOMMAND, SC_MOVE + HTCAPTION, 0)
         else:
             window.start_system_move()
 

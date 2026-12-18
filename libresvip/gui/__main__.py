@@ -2,6 +2,7 @@ import contextlib
 import gettext
 import sys
 
+from loguru import logger
 from PySide6.QtCore import QEventLoop, QObject, Qt, QTimer
 from PySide6.QtGui import QColor, QFont, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QSplashScreen
@@ -144,9 +145,11 @@ def run() -> None:
         "localeSwitcher": locale_switcher,
         "taskManager": task_manager,
     }
-    with contextlib.suppress(ImportError):
+    try:
         from libresvip.gui.modules import Notifier
-
+    except ImportError as e:
+        logger.warning("Desktop notification support is unavailable: {}", e)
+    else:
         initial_properties["notifier"] = Notifier()  # pyrefly: ignore[not-callable]
     qml_engine.set_initial_properties(initial_properties)
     _set_splash_message(_("Loading translations..."))

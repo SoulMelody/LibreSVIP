@@ -1006,14 +1006,12 @@ ApplicationWindow {
                 Accessible.role: Accessible.Button
                 focusPolicy: Qt.StrongFocus
                 implicitHeight: Theme.minClickSize
-                implicitWidth: Theme.minClickSize
-                background: Rectangle {
-                    color: "transparent"
-                }
+                implicitWidth: 46
                 Material.roundedScale: Material.NotRounded
                 Material.background: pressed ? settingsDialog.Material.background : "transparent"
                 Material.elevation: 0
                 Layout.fillHeight: true
+                hoverEnabled: true
                 leftPadding: 0
                 rightPadding: 0
                 topInset: 0
@@ -1024,32 +1022,11 @@ ApplicationWindow {
                 onClicked: settingsFramelessHelper.show_minimized(settingsDialog)
             }
             Button {
-                Accessible.name: qsTr("Maximize or Restore")
-                Accessible.role: Accessible.Button
-                focusPolicy: Qt.StrongFocus
-                implicitHeight: Theme.minClickSize
-                implicitWidth: Theme.minClickSize
-                background: Rectangle {
-                    color: "transparent"
-                }
-                Material.roundedScale: Material.NotRounded
-                Material.background: pressed ? settingsDialog.Material.background : "transparent"
-                Material.elevation: 0
-                Layout.fillHeight: true
-                text: iconicFontLoader.icon(settingsDialog.visibility === Window.Maximized ? "mdi7.window-restore" : "mdi7.window-maximize")
-                font.family: "Material Design Icons"
-                font.pixelSize: Qt.application.font.pixelSize
-                onClicked: settingsDialog.visibility === Window.Maximized ? settingsDialog.showNormal() : settingsDialog.showMaximized()
-            }
-            Button {
                 Accessible.name: qsTr("Close")
                 Accessible.role: Accessible.Button
                 focusPolicy: Qt.StrongFocus
                 implicitHeight: Theme.minClickSize
-                implicitWidth: Theme.minClickSize
-                background: Rectangle {
-                    color: "transparent"
-                }
+                implicitWidth: 46
                 Material.roundedScale: Material.NotRounded
                 Material.background: pressed ? Material.color(Material.Red, Material.Shade300) : (hovered ? Material.color(Material.Red, Material.Shade700) : "transparent")
                 Material.elevation: 0
