@@ -394,10 +394,6 @@ jobs:
     permissions:
       contents: write
     steps:
-      - id: mediainfo_version
-        uses: pozetroninc/github-action-get-latest-release@master
-        with:
-          repository: MediaArea/MediaInfo
       - uses: actions/checkout@v7
 
       - name: Set up uv
@@ -414,13 +410,10 @@ jobs:
         run: |
           uv build --wheel
           uv venv --python 3.15
-          export MEDIAINFO_VERSION=${{ steps.mediainfo_version.outputs.release }}
-          curl -L -o MediaInfo_GUI_Windows_ARM64_WithoutInstaller.7z https://mediaarea.net/download/binary/mediainfo-gui/${MEDIAINFO_VERSION#v}/MediaInfo_GUI_${MEDIAINFO_VERSION#v}_Windows_ARM64_WithoutInstaller.7z
-          7z x MediaInfo_GUI_Windows_ARM64_WithoutInstaller.7z -omediainfo-arm64
           cd packaging
           uv pip install -r requirements-desktop.txt
           uv pip install ../dist/*.whl --no-deps
-          LIBRESVIP_MEDIAINFO_DLL=../mediainfo-arm64/MediaInfo.dll uv run pydeploy libresvip-gui.spec --venv ../.venv --appv ${{ needs.make-outputs.outputs.VERSION }} -a LibreSVIP --id org.soulmelody.libresvip -l ../LICENSE -i ../libresvip/res/libresvip.ico --nsis libresvip-desktop.nsi -y -f LibreSVIP
+          uv run pydeploy libresvip-gui.spec --venv ../.venv --appv ${{ needs.make-outputs.outputs.VERSION }} -a LibreSVIP --id org.soulmelody.libresvip -l ../LICENSE -i ../libresvip/res/libresvip.ico --nsis libresvip-desktop.nsi -y -f LibreSVIP
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
