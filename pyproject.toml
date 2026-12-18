@@ -41,7 +41,7 @@ dependencies = [
   "loguru<1.0.0,>=0.8.0",
   "more-itertools<11.2.2,>=11.2.1",
   "packaging<26.5,>=26.4",
-  "platformdirs<5.0.0,>=4.15.1",
+  "platformdirs<5.0.0,>=4.16.0",
   "portion<3.0.0,>=2.6.4",
   "protobuf-py<0.8.0,>=0.7.0",
   "pydantic<3.0.0,>=2.14.4",
@@ -87,7 +87,7 @@ desktop = [
   "tkinter-icons-mat>=1.1.2",
   "httpx2>=2.18.1",
   "desktop-notifier>=6.3.0",
-  "qasync>=0.28.0",
+  "qasync>=0.29.1",
 ]
 lxml = ["lxml>=6.2.1"]
 minijinja = ["minijinja>=3.1.0"]

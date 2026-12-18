@@ -2424,7 +2424,7 @@ requires-dist = [
     { name = "more-itertools", specifier = ">=11.2.1,<11.2.2" },
     { name = "nicegui", marker = "extra == 'webui'", specifier = ">=4.2.0" },
     { name = "packaging", specifier = ">=26.4,<26.5" },
-    { name = "platformdirs", specifier = ">=4.15.1,<5.0.0" },
+    { name = "platformdirs", specifier = ">=4.16.0,<5.0.0" },
     { name = "portion", specifier = ">=2.6.4,<3.0.0" },
     { name = "protobuf-py", specifier = ">=0.7.0,<0.8.0" },
     { name = "py-yaml12", marker = "(sys_platform == 'darwin' or sys_platform == 'linux' or sys_platform == 'win32') and extra == 'yaml12'", specifier = ">=0.2.1,<0.3.0" },
@@ -2437,7 +2437,7 @@ requires-dist = [
     { name = "pyside6-essentials", marker = "extra == 'desktop'", specifier = ">=6.12.1,<6.13.0" },
     { name = "pysubs2", marker = "python_full_version < '3.12'", specifier = "<1.9.0" },
     { name = "pysubs2", marker = "python_full_version >= '3.12'", specifier = ">=1.9.1,<2.0.0" },
-    { name = "qasync", marker = "extra == 'desktop'", specifier = ">=0.28.0" },
+    { name = "qasync", marker = "extra == 'desktop'", specifier = ">=0.29.1" },
     { name = "retrie", specifier = ">=0.3.1,<1.0.0" },
     { name = "ruamel-yaml", specifier = ">=0.19.1,<=0.20.0" },
     { name = "ruamel-yaml-clib", marker = "sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32' and extra == 'yaml12'", specifier = ">=0.2.15,<0.3.0" },
@@ -3582,11 +3582,11 @@ wheels = [
 
 [[package]]
 name = "platformdirs"
-version = "4.15.1"
+version = "4.16.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/a2/2d/ee27732f2e2f29a14cbeaebfb5ffd4cd35e1d4336116dfc868c66b8868e6/platformdirs-4.15.1.tar.gz", hash = "sha256:37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251", size = 90190, upload-time = "2026-12-15T00:35:16.39Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz", hash = "sha256:95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef", size = 90767, upload-time = "2026-12-18T00:04:30.806Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7f/ce/807b8c140698bef8dcd0d878ac05772db37971ba7c31f735aaba62632987/platformdirs-4.15.1-py3-none-any.whl", hash = "sha256:0240841bd188c9faa801d410c660650f3996f9e88c630ac94a3e7d9649f0b630", size = 95574, upload-time = "2026-12-15T00:35:14.959Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/6a/0fa5bfa0587d7d9285b6d07bfbd1b27bd73cfd934119bd58998e77550c4d/platformdirs-4.16.0-py3-none-any.whl", hash = "sha256:b1e850499b77dd0c1d949a34c72f54efa964c59e66eb94bcc9ea05ceeb33dc18", size = 95660, upload-time = "2026-12-18T00:04:29.487Z" },
 ]
 
 [[package]]
@@ -4721,11 +4721,11 @@ wheels = [
 
 [[package]]
 name = "qasync"
-version = "0.28.0"
+version = "0.29.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ec/b2/5be08597dbbf331edb69478eae2f8dd511834cebf56a183b442e7437f8e0/qasync-0.28.0.tar.gz", hash = "sha256:6f7f1f18971f59cb259b107218269ba56e3ad475ec456e54714b426a6e30b71d", size = 14010, upload-time = "2025-08-28T01:31:36.785Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/09/3b/c769ac0cee6efffe7cf0cb330b36ea33d02f8d675a800dc4f14e03813703/qasync-0.29.1.tar.gz", hash = "sha256:533a0fb45f9999cdc6722dd61cbf8f965f4268df1f8e20d9104bb02cf8e0ac45", size = 15519, upload-time = "2026-12-17T18:52:51.654Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e5/84/0ce4cd946f6e958428c87d5accac35df70f81607e45ba4919947d0762d63/qasync-0.28.0-py3-none-any.whl", hash = "sha256:21faba8d047c717008378f5ac29ea58c32a8128528629e4afd57c59b768dba0f", size = 16188, upload-time = "2025-08-28T01:31:35.591Z" },
+    { url = "https://files.pythonhosted.org/packages/f2/b7/79a35eea08e5d2a8e7c2938b02bd883b5d85c26cbd1b376d45a8c051e4a7/qasync-0.29.1-py3-none-any.whl", hash = "sha256:8818aa6a79897bad3ec3f841cbd144f633648464ae965809f33b1841362d5cfc", size = 17658, upload-time = "2026-12-17T18:52:50.766Z" },
 ]
 
 [[package]]
