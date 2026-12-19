@@ -272,7 +272,7 @@ wheels = [
 
 [[package]]
 name = "apm-cli"
-version = "0.42.0"
+version = "1.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -293,9 +293,9 @@ dependencies = [
     { name = "watchdog" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/77/73/b84a6b23daf65d6f45ba2028b3e0ab0c3b848409758bef053632b8ba49e4/apm_cli-0.42.0.tar.gz", hash = "sha256:e59715bc0e99c141784ab87032b8fd9ccfa78deee4e5e99aa72bd9275d011627", size = 3578532, upload-time = "2026-12-15T23:16:49.241Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e1/7c/b40bbeed32d926687fb0aa8d5aae27eaa0ff62d7f8c83c34a5e8f858f52b/apm_cli-1.0.0.tar.gz", hash = "sha256:1fe0945e4be004d002ba46e8c6b37be3ade7af785c5cb684a7ba3098ab57b0b5", size = 4015579, upload-time = "2026-12-18T19:36:12.928Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4f/10/1c388ee27e6aa160d097368640a49912b32a73776dc21664f79842bd1daa/apm_cli-0.42.0-py3-none-any.whl", hash = "sha256:6cd6095d433ce75d4932702b80fdd1e3b1bfe97858f82c8c8fc1c311cd85335b", size = 4036877, upload-time = "2026-12-15T23:16:46.721Z" },
+    { url = "https://files.pythonhosted.org/packages/49/52/cd0642142e3da69d54124b4fb8cc2d9564c37b55507ab9ba38c7e9183ac5/apm_cli-1.0.0-py3-none-any.whl", hash = "sha256:86cfd137b472fd37f5b93b7b347c3d79f8b8c95a79662795a5d0ac8181708f96", size = 4527868, upload-time = "2026-12-18T19:36:10.977Z" },
 ]
 
 [[package]]
@@ -2464,11 +2464,11 @@ provides-extras = ["cli", "crypto", "desktop", "lxml", "minijinja", "mobile", "t
 
 [package.metadata.requires-dev]
 agents = [
-    { name = "apm-cli", specifier = ">=0.42.0" },
+    { name = "apm-cli", specifier = ">=1.0.0" },
     { name = "flet-mcp" },
 ]
 all = [
-    { name = "apm-cli", specifier = ">=0.42.0" },
+    { name = "apm-cli", specifier = ">=1.0.0" },
     { name = "babel", specifier = ">=2.19.0" },
     { name = "buf-bin", specifier = ">=1.76.0" },
     { name = "datamodel-code-generator", specifier = ">=0.114.0" },
