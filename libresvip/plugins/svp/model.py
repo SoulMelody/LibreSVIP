@@ -145,8 +145,12 @@ class SVBasePoints(BaseModel):
         return SVPoints(root=points)
 
     @field_serializer("points", when_used="json")
-    def serialize_points(self, points: SVPoints, _info: FieldSerializationInfo) -> list[float]:
-        return list(chain.from_iterable(points.root))
+    def serialize_points(
+        self, points: SVPoints, _info: FieldSerializationInfo
+    ) -> list[int | float]:
+        return list(
+            chain.from_iterable((round(point.offset), point.value) for point in points.root)
+        )
 
 
 class SVParamCurve(SVBasePoints):
