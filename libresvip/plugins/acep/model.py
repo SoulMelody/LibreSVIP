@@ -376,17 +376,13 @@ class AcepInstrumentTrack(AcepTrackProperties, BaseModel):
     ensemble_info: dict[str, Any] = Field(default_factory=dict, alias="ensembleInfo")
     articulation: str | None = None
     ensemble_config: AcepEnsembleConfig | None = Field(None, alias="ensembleConfig")
-    sound_source_metadata: AcepSoundSourceMetadata | None = Field(
-        None, alias="soundSourceMetadata"
-    )
+    sound_source_metadata: AcepSoundSourceMetadata | None = Field(None, alias="soundSourceMetadata")
 
 
 class AcepGenericMidiTrack(AcepTrackProperties, BaseModel):
     type_: Literal["genericMidi"] = Field(default="genericMidi", alias="type")
     patterns: list[AcepInstrumentPattern] = Field(default_factory=list)
-    sound_source_metadata: AcepSoundSourceMetadata | None = Field(
-        None, alias="soundSourceMetadata"
-    )
+    sound_source_metadata: AcepSoundSourceMetadata | None = Field(None, alias="soundSourceMetadata")
 
 
 class AcepSeedComposition(BaseModel):
