@@ -245,6 +245,8 @@ class AcepNote(BaseModel):
     dur: int = 0
     pitch: int = 0
     uuid: str | None = None
+    velocity: int | None = None
+    articulation: str | None = None
     language: AcepLyricsLanguage = AcepLyricsLanguage.CHINESE
     lyric: str = ""
     pronunciation: str | None = None
@@ -324,6 +326,22 @@ class AcepVocalPattern(AcepPattern):
 class AcepInstrumentPattern(AcepPattern):
     notes: list[AcepNote] = Field(default_factory=list)
     time_unit: str | None = Field("tick", alias="timeUnit")
+    fade_in: AcepAudioFadeEffect | None = Field(None, alias="fadeIn")
+    fade_out: AcepAudioFadeEffect | None = Field(None, alias="fadeOut")
+    notation_controls: dict[str, Any] | None = Field(None, alias="notationControls")
+
+
+class AcepSoundSourceMetadata(BaseModel):
+    group: str = ""
+    source_id: int = Field(-1, alias="id")
+    name: str = ""
+    state: str = "Unmixed"
+
+
+class AcepEnsembleConfig(BaseModel):
+    enabled: bool = False
+    offset: float = 0.08
+    spread: float = 3.0
 
 
 class AcepTrackProperties(AcepEffectTrackBase):
@@ -356,6 +374,19 @@ class AcepInstrumentTrack(AcepTrackProperties, BaseModel):
     patterns: list[AcepInstrumentPattern] = Field(default_factory=list)
     instruments: list[dict[str, Any]] = Field(default_factory=list)
     ensemble_info: dict[str, Any] = Field(default_factory=dict, alias="ensembleInfo")
+    articulation: str | None = None
+    ensemble_config: AcepEnsembleConfig | None = Field(None, alias="ensembleConfig")
+    sound_source_metadata: AcepSoundSourceMetadata | None = Field(
+        None, alias="soundSourceMetadata"
+    )
+
+
+class AcepGenericMidiTrack(AcepTrackProperties, BaseModel):
+    type_: Literal["genericMidi"] = Field(default="genericMidi", alias="type")
+    patterns: list[AcepInstrumentPattern] = Field(default_factory=list)
+    sound_source_metadata: AcepSoundSourceMetadata | None = Field(
+        None, alias="soundSourceMetadata"
+    )
 
 
 class AcepSeedComposition(BaseModel):
@@ -433,7 +464,12 @@ class AcepChordTrack(AcepTrackProperties, BaseModel):
 
 
 AcepTrack = Annotated[
-    AcepAudioTrack | AcepEmptyTrack | AcepVocalTrack | AcepChordTrack | AcepInstrumentTrack,
+    AcepAudioTrack
+    | AcepEmptyTrack
+    | AcepVocalTrack
+    | AcepChordTrack
+    | AcepInstrumentTrack
+    | AcepGenericMidiTrack,
     Field(discriminator="type_"),
 ]
 
