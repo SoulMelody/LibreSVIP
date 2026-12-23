@@ -121,7 +121,7 @@ all = [
   { include-group = "test" }
 ]
 agents = [
-  "apm-cli>=1.0.0",
+  "apm-cli>=1.0.1",
   # `flet-mcp` and `flet-cli` hard-pin `flet==<their own version>`, so their version
   # is deliberately left open here: the resolver picks the release matching the `flet`
   # range declared in the `mobile` extra. Pinning them here as well makes Renovate's
@@ -149,7 +149,7 @@ linting = [
   "ty>=1.5.0",
   "types-lxml>=2026.2.16",
   "types-pyinstaller>=6.22.1.20261122",
-  "types-pyyaml>=6.0.12.20261220",
+  "types-pyyaml>=6.0.12.20261223",
   "types-ujson>=5.10.0.20250822",
 ]
 packaging = [
