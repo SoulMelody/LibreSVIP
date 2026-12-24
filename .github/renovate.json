@@ -40,6 +40,12 @@
     },
     {
       "matchManagers": ["pep621"],
+      "matchPackageNames": ["fontconfig-py"],
+      "matchCurrentValue": "/^(<1\\.1\\.0|>=1\\.0\\.3)/",
+      "enabled": false
+    },
+    {
+      "matchManagers": ["pep621"],
       "matchDepTypes": ["requires-python"],
       "enabled": false
     },

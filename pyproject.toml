@@ -96,7 +96,8 @@ mobile = [
   "flet-notifications>=1.1.4,<1.1.5",
   "flet-permission-handler>=1.1.4,<1.1.5",
   "pyjnius>=1.9.0; sys_platform == \"android\"",
-  "fontconfig-py>=1.0.3; sys_platform == \"darwin\" or sys_platform == \"linux\"",
+  "fontconfig-py<1.1.0,>=1.0.3; sys_platform == \"darwin\" and platform_machine == \"x86_64\"",
+  "fontconfig-py>=1.0.3; (sys_platform == \"darwin\" and platform_machine != \"x86_64\") or sys_platform == \"linux\"",
 ]
 tui = [
   "textual-fspicker>=1.1.0",
