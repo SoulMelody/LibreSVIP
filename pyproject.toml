@@ -92,9 +92,9 @@ desktop = [
 lxml = ["lxml>=6.2.1"]
 minijinja = ["minijinja>=3.1.0"]
 mobile = [
-  "flet[desktop]>=1.1.4,<1.1.5",
-  "flet-notifications>=1.1.4,<1.1.5",
-  "flet-permission-handler>=1.1.4,<1.1.5",
+  "flet[desktop]>=1.2.0,<1.2.1",
+  "flet-notifications>=1.2.0,<1.2.1",
+  "flet-permission-handler>=1.2.0,<1.2.1",
   "pyjnius>=1.9.0; sys_platform == \"android\"",
   "fontconfig-py<1.1.0,>=1.0.3; sys_platform == \"darwin\" and platform_machine == \"x86_64\"",
   "fontconfig-py>=1.0.3; (sys_platform == \"darwin\" and platform_machine != \"x86_64\") or sys_platform == \"linux\"",

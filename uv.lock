@@ -1366,7 +1366,7 @@ wheels = [
 
 [[package]]
 name = "flet"
-version = "1.1.4"
+version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx", marker = "sys_platform != 'emscripten'" },
@@ -1374,9 +1374,9 @@ dependencies = [
     { name = "oauthlib", marker = "sys_platform != 'emscripten'" },
     { name = "repath" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/94/00/5b36a428fff1741c6e0fe0d0f468a3693214fa7660ee6d736b4050e6dc3d/flet-1.1.4.tar.gz", hash = "sha256:8d3bd112c32bad3e7688055f9c40b2fb03ae33b0bf7377d7143a8613a8de98b1", size = 633012, upload-time = "2026-11-26T20:42:45.365Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4f/ee/bcfa31e22adf8c6d04bf558ee8e96f2092b52fa5876fc52a0a48b1cb9151/flet-1.2.0.tar.gz", hash = "sha256:88e7b1dfc055ff512e424cff509f0718bdeed4cfedb53ff3a4aaeb8d58e0cd9e", size = 763264, upload-time = "2026-12-24T22:31:54.279Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2c/df/2c008cbf8a2998c59c7d7e3ed4f2f8f0640ea3a9a9f0eb6a1ac57cca2e71/flet-1.1.4-py3-none-any.whl", hash = "sha256:5b561830fe4170fca52868865f4f4206a0c57340ccdc1e5424bebcff5e7beca0", size = 667579, upload-time = "2026-11-26T20:42:43.992Z" },
+    { url = "https://files.pythonhosted.org/packages/12/c9/5d42bb96e20c353d1bc0cd25b6ebbdb1ae8258bc70be2a55dca9abc57a07/flet-1.2.0-py3-none-any.whl", hash = "sha256:d630c4aa8b645cccb37c6c2bb4cdc3b758502165a59da5687885758625796a11", size = 745244, upload-time = "2026-12-24T22:31:52.623Z" },
 ]
 
 [package.optional-dependencies]
@@ -1386,7 +1386,7 @@ desktop = [
 
 [[package]]
 name = "flet-cli"
-version = "1.1.4"
+version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "binaryornot" },
@@ -1399,22 +1399,22 @@ dependencies = [
     { name = "rich" },
     { name = "watchdog" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c6/8c/107a9c9e7e1407ce5dcc3046eca2f829f10be11c736b1bcbf94c7be44daf/flet_cli-1.1.4.tar.gz", hash = "sha256:4c52ea53170429b895d2021443168e913d7555c747b72f0ec629edbd0420cb9e", size = 280326, upload-time = "2026-11-26T20:42:48.292Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/41/ad/108ff227628cdeca989de2ee9ded9361267c8610d568bca8933b3e6e3479/flet_cli-1.2.0.tar.gz", hash = "sha256:af1a36111d125feabc238b3064145f595dd611222c6da14bc38f08e6ac7bd3ed", size = 323913, upload-time = "2026-12-24T22:31:57.992Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ee/73/6061b9d35539de3f7fb77f7a31a1539324cffe729f1b517ffccbe52fc69e/flet_cli-1.1.4-py3-none-any.whl", hash = "sha256:546c28a6a1cdf58b37cf381e864fcf19047ac0cc1cf3b083b1af8cc967d3cbf3", size = 185178, upload-time = "2026-11-26T20:42:47.113Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/5a/235db6ea23ae78c70448661559e370a73f241794329ed31ede5ba36b1d08/flet_cli-1.2.0-py3-none-any.whl", hash = "sha256:a49a9abec49be472ae044b57334023f09e27e7bed6d77496c5c3023b611a7d4e", size = 209437, upload-time = "2026-12-24T22:31:56.828Z" },
 ]
 
 [[package]]
 name = "flet-desktop"
-version = "1.1.4"
+version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "flet" },
     { name = "rich" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/58/58/9529faf2728f598f96f6da59897e54cca0f2d988b920caef0cf1d6396dcf/flet_desktop-1.1.4.tar.gz", hash = "sha256:913238e1c726b7bf956f4477c8ac4f9da8f2226232811c600a8f5bb76bbb9b1f", size = 22087, upload-time = "2026-11-26T20:42:50.396Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/52/76/47e188aa009df06f0cac54a2c7d9a599810fb30b24513171dc28fe703d27/flet_desktop-1.2.0.tar.gz", hash = "sha256:c13991fbbabea7b480e6cf223d1d005c70701ee0cb82d0c354dc510e1c2d1848", size = 22450, upload-time = "2026-12-24T22:32:00.831Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/85/9c/6a99e84fe15654f3a5f2e653c7b833a17170237789cf671d17330bc18c6a/flet_desktop-1.1.4-py3-none-any.whl", hash = "sha256:d02c45966e5e53a93991f0f3377098fd3454727d28d96fb30dc01e3edaebb59a", size = 19946, upload-time = "2026-11-26T20:42:49.667Z" },
+    { url = "https://files.pythonhosted.org/packages/40/8c/6470e3f59bd8fe168d9deb582a53457abf1abf5b1b117c574fac04956ac0/flet_desktop-1.2.0-py3-none-any.whl", hash = "sha256:bd1960a06cb32d5b800475e5f72e4ecc3384378f7e6bd19f2c8f7b5db9aae7a4", size = 20123, upload-time = "2026-12-24T22:32:00.016Z" },
 ]
 
 [[package]]
@@ -1431,40 +1431,40 @@ wheels = [
 
 [[package]]
 name = "flet-notifications"
-version = "1.1.4"
+version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "flet" },
     { name = "tzdata" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/42/27/ddbdcd765cc9468a43f4e4bd82c3fb2b4f46bc785f960b76186c96dac64e/flet_notifications-1.1.4.tar.gz", hash = "sha256:6e8dbc7dabd7b11942a31a088f6ab7e0219759a7fb77e72e3f9b4e81928b2fcf", size = 70289, upload-time = "2026-11-26T20:43:25.042Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/50/f5/c2e0b618902190997edfa8fc86b248852243ca49b16bb006eb4309345920/flet_notifications-1.2.0.tar.gz", hash = "sha256:b080a90572888b86432bdf4bf6030e4ea6494443598789f73b162c00e74a6bf1", size = 70314, upload-time = "2026-12-24T22:32:52.15Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d5/50/e8669e94085d6f94b72b2d4ad449e4a02ee2a0cca67362e34da0cab387d2/flet_notifications-1.1.4-py3-none-any.whl", hash = "sha256:89c5aa4f7059f75456021ca7a995950765e2e9959179a699ceeae6be2a930b51", size = 85859, upload-time = "2026-11-26T20:43:24.209Z" },
+    { url = "https://files.pythonhosted.org/packages/90/65/84f30509e0c68aeb91bc019a82f71f04e692e10b8fdcbe572e7b1fcf85b4/flet_notifications-1.2.0-py3-none-any.whl", hash = "sha256:f763e9d169e963c78270e938bf383080c9db24c29851409ba12b924c9c0b25e4", size = 85859, upload-time = "2026-12-24T22:32:51.168Z" },
 ]
 
 [[package]]
 name = "flet-permission-handler"
-version = "1.1.4"
+version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "flet" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ee/37/80356828699c9f17ad4a8390d375c320856638eef49a72b7e2ed5b65ea21/flet_permission_handler-1.1.4.tar.gz", hash = "sha256:b5c457d87761cef76426f2d7808f2f47b8df4713775ee0cef82ed0ce7fddb34b", size = 12577, upload-time = "2026-11-26T20:43:27.023Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f2/db/ec790f3af35d540837c3aac6c92cb5be9fb9de55d93dde4ff4071dd5b3c8/flet_permission_handler-1.2.0.tar.gz", hash = "sha256:c743fa0eb13557d0852b59f8375553a320e89397d1b7f2be0a726a31beda18d0", size = 12584, upload-time = "2026-12-24T22:32:54.674Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1f/9f/04eded0d9a0779a47f30ea5787757aace819957014bfc01311d9fc1493d5/flet_permission_handler-1.1.4-py3-none-any.whl", hash = "sha256:8df0cff358937df3e48b89024cec65ba7c5d18c464e860f8ba8b69fd6ff465dd", size = 13708, upload-time = "2026-11-26T20:43:26.247Z" },
+    { url = "https://files.pythonhosted.org/packages/66/bc/8037a92267a18ca0eb811335068846da1473f7ec4d49f98a8979551d45db/flet_permission_handler-1.2.0-py3-none-any.whl", hash = "sha256:d9a0d8a1d28466f1400636a9ec20389f4a75ca74f0da811e7aa741df6c30d0e5", size = 13720, upload-time = "2026-12-24T22:32:53.938Z" },
 ]
 
 [[package]]
 name = "flet-platform-assets"
-version = "1.1.4"
+version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pillow" },
     { name = "resvg-py" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/82/24/38ed83224e061abf72d07691003416ee7dc1e299b3de07def11f2a411cad/flet_platform_assets-1.1.4.tar.gz", hash = "sha256:aa90642e2e28c833ab99d9d3b29d120d8c2afc80b0ca71bb89716b02dcbc07a3", size = 40540, upload-time = "2026-11-26T20:42:52.623Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/58/fe/368d0a09609b9307d20a112b7bfc8f20df6753c0b98ba68bd80730b86c11/flet_platform_assets-1.2.0.tar.gz", hash = "sha256:9928fce908697fc55eb9602c83b12a51a9eb471ecee76c242324bfa4e1d55fa8", size = 40541, upload-time = "2026-12-24T22:32:03.515Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c2/f2/b97a3a183c750c3dc24bf2b596f3cde9bca0a7eb4f448294e167254d0400/flet_platform_assets-1.1.4-py3-none-any.whl", hash = "sha256:1e530be947d2f0e870bc3bf8780afba600227bbcdc4e34eb2b0012e5fd8af688", size = 28399, upload-time = "2026-11-26T20:42:51.691Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/b0/11e98b8d3a430af43ea6ff226fafce176f755be120f335b343b2866b9901/flet_platform_assets-1.2.0-py3-none-any.whl", hash = "sha256:b6786a71be920b69728ae1f34935129d568404faee24e8686367b27a9971f050", size = 28398, upload-time = "2026-12-24T22:32:02.671Z" },
 ]
 
 [[package]]
@@ -2460,9 +2460,9 @@ requires-dist = [
     { name = "construct-typing", specifier = ">=0.8.1,<1.0.0" },
     { name = "cryptography", marker = "extra == 'crypto'", specifier = ">=51.0.1" },
     { name = "desktop-notifier", marker = "extra == 'desktop'", specifier = ">=6.3.0" },
-    { name = "flet", extras = ["desktop"], marker = "extra == 'mobile'", specifier = ">=1.1.4,<1.1.5" },
-    { name = "flet-notifications", marker = "extra == 'mobile'", specifier = ">=1.1.4,<1.1.5" },
-    { name = "flet-permission-handler", marker = "extra == 'mobile'", specifier = ">=1.1.4,<1.1.5" },
+    { name = "flet", extras = ["desktop"], marker = "extra == 'mobile'", specifier = ">=1.2.0,<1.2.1" },
+    { name = "flet-notifications", marker = "extra == 'mobile'", specifier = ">=1.2.0,<1.2.1" },
+    { name = "flet-permission-handler", marker = "extra == 'mobile'", specifier = ">=1.2.0,<1.2.1" },
     { name = "fontconfig-py", marker = "platform_machine == 'x86_64' and sys_platform == 'darwin' and extra == 'mobile'", specifier = ">=1.0.3,<1.1.0" },
     { name = "fontconfig-py", marker = "(platform_machine != 'x86_64' and sys_platform == 'darwin' and extra == 'mobile') or (sys_platform == 'linux' and extra == 'mobile')", specifier = ">=1.0.3" },
     { name = "grpclib", marker = "extra == 'cli'", specifier = ">=0.4.9" },
