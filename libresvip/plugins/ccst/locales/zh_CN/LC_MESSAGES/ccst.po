@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Crowdin-Project: libresvip\n"
+"X-Crowdin-Project-ID: 645830\n"
+"X-Crowdin-Language: zh-CN\n"
+"X-Crowdin-File: /libresvip/plugins/ccst/ccst.po\n"
+"X-Crowdin-File-ID: 581\n"
+"Project-Id-Version: libresvip\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Chinese Simplified\n"
+"Language: zh_CN\n"
+"PO-Revision-Date: 1970-01-01 00:00\n"
+
+msgid "CeVIO"
+msgstr ""
+
+msgid "CeVIO Track File"
+msgstr ""
+
+msgid "Conversion plugin for CeVIO track file"
+msgstr ""
+
+msgid "LibreSVIP"
+msgstr ""
+
+msgid "Unsupported lyric: "
+msgstr "不支持的歌词: "
+
+msgid "Default Singer Name"
+msgstr "默认歌手名称"
+
+msgid "Default Voicebank ID"
+msgstr "默认声库ID"
+
