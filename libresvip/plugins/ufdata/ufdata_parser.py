@@ -92,35 +92,33 @@ class UFDataParser:
 
     def parse_pitch(self, pitch: UFPitch, note_list: list[Note], tick_prefix: int) -> ParamCurve:
         if pitch.is_absolute:
+            offset = tick_prefix + self.first_bar_length
+            legacy_zero_breaks = any(
+                tick == prev_tick for tick, prev_tick in zip(pitch.ticks[1:], pitch.ticks)
+            ) and any(value == 0 for value in pitch.values)
+
             pitch_points = [Point.start_point()]
-            prev_point = pitch_points[-1]
-            point = None
+            in_segment = False
             for tick, value in zip(pitch.ticks, pitch.values):
-                if value == 0 and prev_point.y == -100:
-                    pitch_points.append(
-                        Point(
-                            x=tick + tick_prefix + self.first_bar_length,
-                            y=-100,
-                        )
-                    )
-                if value is not None:
-                    point = Point(
-                        x=tick + tick_prefix + self.first_bar_length,
-                        y=round(value * 100),
-                    )
-                if point is not None:
-                    pitch_points.append(point)
-                if value == 0 and prev_point.y != -100:
-                    pitch_points.append(
-                        Point(
-                            x=tick + tick_prefix + self.first_bar_length,
-                            y=-100,
-                        )
-                    )
-                if point is not None:
-                    prev_point = point
-            if prev_point.y == 0:
-                pitch_points.append(prev_point._replace(y=-100))
+                x = tick + offset
+                is_break = value is None or (legacy_zero_breaks and value == 0)
+                if is_break:
+                    if in_segment:
+                        pitch_points.append(Point(x, -100))
+                        in_segment = False
+                else:
+                    assert value is not None
+                    point = Point(x, round(value * 100))
+                    if in_segment and pitch_points[-1].x >= x:
+                        # Same-tick duplicate: overwrite instead of appending
+                        pitch_points[-1] = point
+                    else:
+                        if not in_segment:
+                            pitch_points.append(Point(x, -100))
+                            in_segment = True
+                        pitch_points.append(point)
+            if in_segment and pitch_points[-1].y != -100:
+                pitch_points.append(Point(pitch_points[-1].x, -100))
             pitch_points.append(Point.end_point())
             return ParamCurve(points=Points(root=pitch_points))
         rel_pitch_points = [

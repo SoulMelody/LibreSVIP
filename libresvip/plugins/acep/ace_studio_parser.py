@@ -6,6 +6,7 @@ from collections.abc import Callable
 
 from libresvip.core.lyric_phoneme.chinese import get_pinyin_series
 from libresvip.core.tick_counter import shift_tempo_list
+from libresvip.core.time_interval import RangeInterval
 from libresvip.core.time_sync import TimeSynchronizer
 from libresvip.core.warning_types import show_warning
 from libresvip.model.base import (
@@ -104,6 +105,8 @@ class AceParser:
             ace_note_list = []
             ace_params = AcepParams()
             for pattern in sorted(ace_track.patterns, key=operator.attrgetter("clip_pos")):
+                if pattern.enabled is False:
+                    continue
                 pattern_pos = int(pattern.pos)
                 clip_pos = int(pattern.clip_pos)
                 clip_end = int(pattern.clip_pos + pattern.clip_dur)
@@ -168,7 +171,13 @@ class AceParser:
                             )
                         )
 
-                merge_curves(pattern.parameters.pitch_delta, ace_params.pitch_delta)
+                pitch_curves = self.apply_vuv_mask(
+                    pattern.parameters.pitch_delta,
+                    pattern.parameters.vuv,
+                    clip_pos,
+                    clip_end,
+                )
+                merge_curves(pitch_curves, ace_params.pitch_delta)
                 merge_curves(pattern.parameters.breathiness, ace_params.breathiness)
                 merge_curves(pattern.parameters.gender, ace_params.gender)
                 merge_curves(pattern.parameters.energy, ace_params.energy)
@@ -399,34 +408,71 @@ class AceParser:
             )
         return parameters
 
+    @staticmethod
+    def apply_vuv_mask(
+        pitch_delta: AcepParamCurveList,
+        vuv: AcepParamCurveList | None,
+        clip_pos: int,
+        clip_end: int,
+    ) -> AcepParamCurveList:
+        if vuv is None or not vuv.root or not pitch_delta.root:
+            return pitch_delta
+        unvoiced_ranges: list[tuple[int, int]] = []
+        for vrow in vuv.root:
+            pos = vrow.offset
+            for value in vrow.values:
+                if value is not None and not math.isnan(value) and value < 0.5:
+                    unvoiced_ranges.append((pos, pos + 1))
+                pos += 1
+        if not unvoiced_ranges:
+            return pitch_delta
+        unvoiced = RangeInterval(unvoiced_ranges)
+        masked = AcepParamCurveList()
+        for ace_curve in pitch_delta.root:
+            curve_start = ace_curve.offset
+            values = list(ace_curve.values)
+            for start, end in unvoiced.sub_ranges():
+                a = max(curve_start, max(clip_pos, start))
+                b = min(curve_start + len(values), min(clip_end, end))
+                for tick in range(a, b):
+                    values[tick - curve_start] = None
+            masked.root.append(ace_curve.model_copy(deep=True, update={"values": values}))
+        return masked
+
     def parse_pitch_curve(
         self, ace_curves: AcepParamCurveList, ace_note_list: list[AcepNote]
     ) -> ParamCurve:
         curve = ParamCurve()
         curve.points.append(Point.start_point())
-        if len(ace_curves.root) > 0:
+        if len(ace_curves.root) > 0 and ace_note_list:
             base_pitch = BasePitchCurve(ace_note_list, self.synchronizer)
-            for ace_curve in ace_curves.root:
+            is_relative = [ace_curve.curve_type in ("data", "") for ace_curve in ace_curves.root]
+            for ace_curve, relative in zip(ace_curves.root, is_relative, strict=False):
                 pos = ace_curve.offset
-                curve.points.append(Point(pos + self.first_bar_ticks, -100))
+                in_segment = False
                 for value in ace_curve.values:
-                    if ace_curve.curve_type == "anchor":
-                        curve.points.append(Point(pos + self.first_bar_ticks, round(value * 100)))
-                    elif value is not None and not math.isnan(value):
-                        abs_semitone = (
-                            base_pitch.semitone_value_at(
-                                self.synchronizer.get_actual_secs_from_ticks(pos)
+                    x = pos + self.first_bar_ticks
+                    if value is None or math.isnan(value):
+                        if in_segment:
+                            curve.points.append(Point(x, -100))
+                            in_segment = False
+                    else:
+                        if relative:
+                            abs_semitone = (
+                                base_pitch.semitone_value_at(
+                                    self.synchronizer.get_actual_secs_from_ticks(pos)
+                                )
+                                + value
                             )
-                            + value
-                        )
-                        curve.points.append(
-                            Point(
-                                pos + self.first_bar_ticks,
-                                round(abs_semitone * 100),
-                            )
-                        )
+                        else:
+                            abs_semitone = value
+                        if not in_segment:
+                            curve.points.append(Point(x, -100))
+                            in_segment = True
+                        curve.points.append(Point(x, round(abs_semitone * 100)))
                     pos += 1
-                curve.points.append(Point(pos - 1 + self.first_bar_ticks, -100))
+                if in_segment:
+                    curve.points.append(Point(pos - 1 + self.first_bar_ticks, -100))
         curve.points.append(Point.end_point())
         if self.options.curve_sample_interval > 0:
             curve = curve.reduce_sample_rate(self.options.curve_sample_interval, -100)

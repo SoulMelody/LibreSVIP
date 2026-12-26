@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import itertools
 import math
+import operator
 import statistics
 from itertools import chain
 from typing import (
@@ -11,7 +12,6 @@ from typing import (
     Literal,
     NamedTuple,
     Self,
-    cast,
 )
 
 from more_itertools import batched, minmax
@@ -40,11 +40,38 @@ if TYPE_CHECKING:
 
 class AcepAnchorPoint(NamedTuple):
     pos: float
-    value: float
+    value: float | None
 
 
 class AcepAnchorPoints(PointList[AcepAnchorPoint], RootModel[list[AcepAnchorPoint]]):
     root: list[AcepAnchorPoint] = Field(default_factory=list)
+
+
+def _to_optional_float(value: Any) -> float | None:
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        result = float(value)
+    except (TypeError, ValueError):
+        return None
+    return result if math.isfinite(result) else None
+
+
+def _fill_interpolated_values(
+    group: list[tuple[float, float]],
+    target: list[float | None],
+    start_tick: int,
+    end_tick: int,
+) -> None:
+    interpolator = HermiteInterpolator(group)
+    first_tick = max(start_tick, math.ceil(group[0][0]))
+    last_tick = min(end_tick - 1, math.floor(group[-1][0]))
+    if first_tick > last_tick:
+        return
+    sampled = interpolator.interpolate(list(range(first_tick, last_tick + 1)))
+    for tick, value in zip(range(first_tick, last_tick + 1), sampled):
+        if math.isfinite(value):
+            target[tick - start_tick] = value
 
 
 class AcepParamCurve(BaseModel):
@@ -56,32 +83,73 @@ class AcepParamCurve(BaseModel):
 
     @field_validator("points", mode="before")
     @classmethod
-    def validate_points(cls, points: list[float], _info: ValidationInfo) -> AcepAnchorPoints:
-        return AcepAnchorPoints(
-            root=[AcepAnchorPoint._make(each) for each in batched(points or [], 2)]
-        )
+    def validate_points(cls, points: Any, _info: ValidationInfo) -> AcepAnchorPoints | None:
+        if points is None or isinstance(points, AcepAnchorPoints):
+            return points
+        if not points:
+            return AcepAnchorPoints(root=[])
+        raw_pairs = points if isinstance(points[0], (list, tuple)) else batched(points, 2)
+        root = []
+        for pair in raw_pairs:
+            if len(pair) >= 2 and pair[0] is not None:
+                pos = float(pair[0])
+                value = _to_optional_float(pair[1])
+                if math.isfinite(pos):
+                    root.append(AcepAnchorPoint(pos, value))
+        root.sort(key=operator.attrgetter("pos"))
+        return AcepAnchorPoints(root=root)
+
+    @field_validator("values", mode="before")
+    @classmethod
+    def validate_values(cls, values: Any) -> Any:
+        if isinstance(values, list):
+            return [_to_optional_float(value) for value in values]
+        return values
 
     @field_serializer("points", when_used="json-unless-none")
     def serialize_points(
         self, points: AcepAnchorPoints, _info: FieldSerializationInfo
-    ) -> list[float]:
+    ) -> list[float | None]:
         return list(chain.from_iterable(points.root))
 
     @model_validator(mode="after")
     def points2values(self) -> Self:
-        if self.curve_type == "anchor" and self.points is not None and len(self.points.root):
-            interpolator = HermiteInterpolator(
-                cast("list[tuple[float, float]]", self.points.root),
-            )
-            self.offset = math.floor(self.points.root[0].pos)
-            self.values = interpolator.interpolate(
-                list(
-                    range(
-                        self.offset,
-                        math.ceil(self.points.root[-1].pos) + 1,
-                    )
-                ),
-            )
+        if (
+            self.curve_type in ("anchor", "curve", "sparse")
+            and self.points is not None
+            and len(self.points.root)
+        ):
+            start_tick = math.floor(self.points.root[0].pos)
+            end_tick = math.ceil(self.points.root[-1].pos)
+            self.offset = start_tick
+            values: list[float | None] = [None] * max(0, end_tick - start_tick)
+            group: list[tuple[float, float]] = []
+            for point in self.points.root:
+                if point.value is None:
+                    if group:
+                        _fill_interpolated_values(group, values, start_tick, end_tick)
+                        group = []
+                else:
+                    group.append((point.pos, point.value))
+            if group:
+                _fill_interpolated_values(group, values, start_tick, end_tick)
+            if self.points_vuv:
+                vuv_anchors: list[tuple[float, float]] = []
+                for pos_raw, flag_raw in zip(
+                    self.points_vuv[0::2], self.points_vuv[1::2], strict=False
+                ):
+                    pos = _to_optional_float(pos_raw)
+                    flag = _to_optional_float(flag_raw)
+                    if pos is not None and flag is not None:
+                        vuv_anchors.append((pos, flag))
+                if vuv_anchors:
+                    vuv_anchors.sort(key=operator.itemgetter(0))
+                    vuv_interp = HermiteInterpolator(vuv_anchors)
+                    for tick in range(start_tick, end_tick):
+                        uv = vuv_interp.interpolate([tick])[0]
+                        if uv < 0.5:
+                            values[tick - start_tick] = None
+            self.values = values
         return self
 
     def transform(self, value_transform: Callable[[float], float]) -> AcepParamCurve:
@@ -121,6 +189,9 @@ class AcepParamCurveList(RootModel[list[AcepParamCurve]]):
             for other_curve in (curve for curve in others.root if start <= curve.offset < end):
                 index = other_curve.offset - start
                 for value in other_curve.values:
+                    if value is None:
+                        index += 1
+                        continue
                     if result_curve.values[index] == 0.0:
                         result_curve.values[index] = default_value
                     result_curve.values[index] += transform(value)
@@ -135,7 +206,7 @@ class AcepParamCurveList(RootModel[list[AcepParamCurve]]):
             pos = curve.offset
             for value in curve.values:
                 pos += 1
-                if predicate(value):
+                if value is None or predicate(value):
                     if buffer:
                         result.root.append(AcepParamCurve(offset=pos - len(buffer), values=buffer))
                         buffer.clear()

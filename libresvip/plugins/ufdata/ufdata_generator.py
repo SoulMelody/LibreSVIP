@@ -91,9 +91,35 @@ class UFDataGenerator:
             ticks=[],
             values=[],
         )
-        if notes:
-            for point in pitch.points.root:
-                if point.x not in (-192000, 1073741823):
-                    uf_pitch.ticks.append(point.x - self.first_bar_length)
-                    uf_pitch.values.append(0 if point.y == -100 else point.y / 100)
+        if not notes:
+            return uf_pitch
+
+        runs: list[list[tuple[int, float]]] = []
+        current: list[tuple[int, float]] = []
+        for point in pitch.points.root:
+            if point.x in (-192000, 1073741823) or point.y == -100:
+                if current:
+                    runs.append(current)
+                    current = []
+                continue
+            tick = point.x - self.first_bar_length
+            value = point.y / 100
+            if current and tick <= current[-1][0]:
+                current[-1] = (tick, value)
+            else:
+                current.append((tick, value))
+        if current:
+            runs.append(current)
+
+        for run in runs:
+            while uf_pitch.ticks and uf_pitch.ticks[-1] >= run[0][0]:
+                uf_pitch.ticks.pop()
+                uf_pitch.values.pop()
+            if uf_pitch.values and uf_pitch.values[-1] is not None:
+                break_tick = uf_pitch.ticks[-1] + 1
+                if break_tick < run[0][0]:
+                    uf_pitch.ticks.append(break_tick)
+                    uf_pitch.values.append(None)
+            uf_pitch.ticks.extend(tick for tick, _ in run)
+            uf_pitch.values.extend(value for _, value in run)
         return uf_pitch

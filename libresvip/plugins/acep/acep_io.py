@@ -2,6 +2,7 @@ import contextlib
 import hashlib
 import importlib
 import pathlib
+from collections.abc import Mapping
 from typing import Any
 
 import cbor2
@@ -137,6 +138,26 @@ def decrypt_acep_content_v2(content: bytes, salt: str) -> bytes:
     return _decrypt_acep_aes_cbc(content, key, iv)
 
 
+def _clean_cbor_list(values: list[Any]) -> list[Any]:
+    return [
+        None
+        if item is cbor2.undefined
+        else _clean_cbor_list(item)
+        if isinstance(item, list)
+        else item
+        for item in values
+    ]
+
+
+def _cbor_object_hook(value: Mapping[Any, Any], _halt: bool) -> Mapping[Any, Any]:
+    result = {}
+    for key, item in value.items():
+        if item is cbor2.undefined:
+            continue
+        result[key] = _clean_cbor_list(item) if isinstance(item, list) else item
+    return result
+
+
 def decompress_ace_studio_project(src: pathlib.Path) -> dict[str, Any]:
     content = src.read_bytes()
     if content[:5] == ACEP2_MAGIC:
@@ -144,7 +165,7 @@ def decompress_ace_studio_project(src: pathlib.Path) -> dict[str, Any]:
         decompressed = zstd.decompress(result.compressed_content)
         if not isinstance(decompressed, bytes):
             decompressed = bytes(decompressed)
-        return cbor2.loads(decompressed)
+        return dict(cbor2.loads(decompressed, object_hook=_cbor_object_hook))
     else:
         acep_file = AcepFile.model_validate_json(content.decode("utf-8"))
         if acep_file.version == 1:
