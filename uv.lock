@@ -286,7 +286,7 @@ wheels = [
 
 [[package]]
 name = "apm-cli"
-version = "1.0.1"
+version = "1.0.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -307,9 +307,9 @@ dependencies = [
     { name = "watchdog" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/70/63/76a1be4de938a920ad70cc7069ec4ac13f31262a825ce6230840a21d9301/apm_cli-1.0.1.tar.gz", hash = "sha256:0cd0ff62c5f963ad4854fd0b100f7f9f37013cefede422579197e2d39d798d2e", size = 4180006, upload-time = "2026-12-23T18:11:48.658Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8b/db/2d8a09dc0c082c896653ea9406cbf539fdd976f2151a574c350c8e0b6ff0/apm_cli-1.0.2.tar.gz", hash = "sha256:397af59e8d5fba0d6d12dfd3284b33b86a76fd791b4f2ce86df73d2d4fb03441", size = 4287565, upload-time = "2026-12-26T20:32:39.147Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a2/b2/7f906e055c110410eff6f69de12a939bab8924ef898a2a984410f00827f1/apm_cli-1.0.1-py3-none-any.whl", hash = "sha256:156044eb3709e489bbfa97bff6c9fa3eed60aa72a5232273adfd241ea348d550", size = 4708639, upload-time = "2026-12-23T18:11:46.718Z" },
+    { url = "https://files.pythonhosted.org/packages/71/ba/489eff85edbb67c4152622837b9aabc8058d87214ae63e0c42cf292820de/apm_cli-1.0.2-py3-none-any.whl", hash = "sha256:57db1dc49d44490d77752d331016add1276d5d43b882d314b953e8fa1b6fdb0f", size = 4824496, upload-time = "2026-12-26T20:32:36.638Z" },
 ]
 
 [[package]]
@@ -2516,11 +2516,11 @@ provides-extras = ["cli", "crypto", "desktop", "lxml", "minijinja", "mobile", "t
 
 [package.metadata.requires-dev]
 agents = [
-    { name = "apm-cli", specifier = ">=1.0.1" },
+    { name = "apm-cli", specifier = ">=1.0.2" },
     { name = "flet-mcp" },
 ]
 all = [
-    { name = "apm-cli", specifier = ">=1.0.1" },
+    { name = "apm-cli", specifier = ">=1.0.2" },
     { name = "babel", specifier = ">=2.19.0" },
     { name = "buf-bin", specifier = ">=1.76.0" },
     { name = "datamodel-code-generator", specifier = ">=0.117.0" },
