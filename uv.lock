@@ -2541,8 +2541,8 @@ all = [
     { name = "textual-dev", specifier = ">=1.8.0" },
     { name = "ty", specifier = ">=1.5.0" },
     { name = "types-lxml", specifier = ">=2026.2.16" },
-    { name = "types-pyinstaller", specifier = ">=6.22.1.20261122" },
-    { name = "types-pyyaml", specifier = ">=6.0.12.20261223" },
+    { name = "types-pyinstaller", specifier = ">=6.22.1.20261226" },
+    { name = "types-pyyaml", specifier = ">=6.0.12.20261226" },
     { name = "types-ujson", specifier = ">=5.10.0.20250822" },
     { name = "xsdata", extras = ["cli"], specifier = ">=26.12" },
     { name = "zensical", specifier = ">=0.1.8" },
@@ -2565,8 +2565,8 @@ linting = [
     { name = "sortedcontainers-stubs", specifier = ">=2.4.3" },
     { name = "ty", specifier = ">=1.5.0" },
     { name = "types-lxml", specifier = ">=2026.2.16" },
-    { name = "types-pyinstaller", specifier = ">=6.22.1.20261122" },
-    { name = "types-pyyaml", specifier = ">=6.0.12.20261223" },
+    { name = "types-pyinstaller", specifier = ">=6.22.1.20261226" },
+    { name = "types-pyyaml", specifier = ">=6.0.12.20261226" },
     { name = "types-ujson", specifier = ">=5.10.0.20250822" },
 ]
 packaging = [
@@ -5669,20 +5669,20 @@ wheels = [
 
 [[package]]
 name = "types-pyinstaller"
-version = "6.22.1.20261122"
+version = "6.22.1.20261226"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/e2/10/2331ffc67c0a3d5b72d1730385fa0dbec28647a2e146a7d4da440c969878/types_pyinstaller-6.22.1.20261122.tar.gz", hash = "sha256:64bf0844eafd581091f5079546d7e1f59937edf450a2f74c128497ee4e57e4bd", size = 21114, upload-time = "2026-11-22T08:58:19.887Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f4/65/3a636bce4a71a31a2f3b8d5485751f0a9b692b38643ee0dc21ac0a55d5db/types_pyinstaller-6.22.1.20261226.tar.gz", hash = "sha256:b017f04ba64cb30227160cf85149f6a595910b2c433e2d012019cdffd458757f", size = 21172, upload-time = "2026-12-26T07:55:45.315Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d2/3c/9d7c485cc4fc1b7924e3336b04d64afba15fc236a7d1b5946d47ddd4fb71/types_pyinstaller-6.22.1.20261122-py3-none-any.whl", hash = "sha256:1b59ff14ffdf36c5c727b5308c22aa6eef86599e9be60e9e282f7508d9d5e8bc", size = 22901, upload-time = "2026-11-22T08:58:19.14Z" },
+    { url = "https://files.pythonhosted.org/packages/17/45/9f9751eefb5686e55513738368df3a169ea93dcbf1eb1b1e2f9c509934c4/types_pyinstaller-6.22.1.20261226-py3-none-any.whl", hash = "sha256:e10e9992ac35f59612e3d78d429dd6e1aed9c249d70ca3cb3b908c7138180e3b", size = 22884, upload-time = "2026-12-26T07:55:44.308Z" },
 ]
 
 [[package]]
 name = "types-pyyaml"
-version = "6.0.12.20261223"
+version = "6.0.12.20261226"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/18/79/df1a3d7e28a50ff7410984c9b816030689afa559ae8f37f28f52b7a0e520/types_pyyaml-6.0.12.20261223.tar.gz", hash = "sha256:f5aaa733554cdeaa0095d8a4681ac931c11b5966a0f97341f99c94e4a6f4e640", size = 19479, upload-time = "2026-12-23T07:58:42.894Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ce/c7/6e1cda39a53d77b01199ff9d452847e16fe97783fa7ed6ab123803e482ff/types_pyyaml-6.0.12.20261226.tar.gz", hash = "sha256:bc72ae110960900c6538e9c1e734d8a79f322479984ed85a1dbd4e0198da20b1", size = 19596, upload-time = "2026-12-26T07:55:49.888Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/11/69/70598298f3ac640ab863b683593baa96feb03c4f35776e5a7e7f081c75d0/types_pyyaml-6.0.12.20261223-py3-none-any.whl", hash = "sha256:44e1b677c9ef8ef5aec744fcba218e7dc44e3d950ada971fdcbe447f617b46be", size = 21500, upload-time = "2026-12-23T07:58:42.211Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/8c/26e67abaa05f50c0c69504cbc78450a9d0ac9421959c62bd2c2fcf206f5f/types_pyyaml-6.0.12.20261226-py3-none-any.whl", hash = "sha256:2d7464f60c2ebd63502e8498f3d5dd04c5eb36b22bf2610855ca9a73ed5809c3", size = 21583, upload-time = "2026-12-26T07:55:49.089Z" },
 ]
 
 [[package]]
