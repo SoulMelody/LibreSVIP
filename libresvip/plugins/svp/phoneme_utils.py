@@ -57,7 +57,12 @@ def sv_g2p(lyrics: Iterable[str], languages: Iterable[str]) -> list[str]:
     builder: list[str] = []
     language = None
     for lyric, language in zip(lyrics, languages):
-        if WHITE_SPACE.search(lyric) is not None and CHINESE_RE.search(lyric) is None:
+        if lyric.strip() in ("-", "+") and not CHINESE_RE.search(lyric):
+            if builder:
+                phoneme_list.extend(sv_g2p_one(builder, language))
+                builder.clear()
+            phoneme_list.append(lyric.strip())
+        elif WHITE_SPACE.search(lyric) is not None and CHINESE_RE.search(lyric) is None:
             if builder:
                 phoneme_list.extend(sv_g2p_one(builder, language))
                 builder.clear()

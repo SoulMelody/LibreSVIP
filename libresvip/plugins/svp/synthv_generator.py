@@ -395,6 +395,8 @@ class SynthVGenerator:
         """
         if not self.options.write_phonemes:
             return None
+        if note.lyric.strip() in ("-", "+"):
+            return None
         if not note.pronunciation:
             return None
         language = self.options.language_override.value
