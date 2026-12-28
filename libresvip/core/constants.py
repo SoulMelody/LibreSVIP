@@ -12,6 +12,7 @@ DEFAULT_SPANISH_LYRIC: Final[str] = DEFAULT_ENGLISH_LYRIC
 DEFAULT_CHINESE_LYRIC: Final[str] = "啦"
 DEFAULT_JAPANESE_LYRIC: Final[str] = "ラ"
 DEFAULT_KOREAN_LYRIC: Final[str] = "라"
+STRUCTURAL_LYRICS: Final[frozenset[str]] = frozenset({"-", "+", "+~", "+*", "ー", "−"})
 
 # midi related constants
 DEFAULT_BPM: Final[float] = 120.0

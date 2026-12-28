@@ -1,16 +1,15 @@
 import unicodedata
 from importlib.resources import files
 
+from libresvip.core.constants import STRUCTURAL_LYRICS
 from libresvip.extension import base as plugin_base
 from libresvip.model.base import Project, SingingTrack
 
 from .options import ProcessOptions
 
-_STRUCTURAL_LYRICS = frozenset({"-", "+", "+~", "+*"})
-
 
 def remove_numbers_and_punctuation(lyric: str) -> str:
-    if lyric in _STRUCTURAL_LYRICS:
+    if lyric in STRUCTURAL_LYRICS:
         return lyric
     return "".join(
         char

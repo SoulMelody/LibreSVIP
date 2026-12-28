@@ -2,7 +2,7 @@ import dataclasses
 from collections.abc import Callable
 
 from libresvip.core.compat import prefix_match
-from libresvip.core.constants import DEFAULT_CHINESE_LYRIC
+from libresvip.core.constants import DEFAULT_CHINESE_LYRIC, STRUCTURAL_LYRICS
 from libresvip.core.lyric_phoneme.chinese import CHINESE_RE
 from libresvip.core.time_sync import TimeSynchronizer
 from libresvip.core.warning_types import show_warning
@@ -179,7 +179,7 @@ class BinarySvipGenerator:
                 value=svip_note_head_tags.get(note.head_tag, XSNoteHeadTagEnum.NoTag)
             ),
             lyric=note.lyric
-            if prefix_match(CHINESE_RE, note.lyric) is not None
+            if note.lyric in STRUCTURAL_LYRICS or prefix_match(CHINESE_RE, note.lyric) is not None
             else DEFAULT_CHINESE_LYRIC,
             pronouncing=note.pronunciation or "",
         )
