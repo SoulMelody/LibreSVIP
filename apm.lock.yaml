@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-21T13:54:40.673081+00:00'
+generated_at: '2026-12-28T15:15:12.715728+00:00'
 apm_version: 0.40.0
 manifest_targets:
 - antigravity
@@ -995,7 +995,7 @@ dependencies:
 - repo_url: pydantic/skills
   name: pydantic
   host: github.com
-  resolved_commit: 8d3b5aea3737173fce7180cdd79ea8dbe23109d8
+  resolved_commit: 4de843281f5c2799548c39162b248141db03d39d
   resolved_ref: main
   version: unknown
   virtual_path: skills/pydantic
