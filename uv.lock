@@ -1124,7 +1124,7 @@ wheels = [
 
 [[package]]
 name = "datamodel-code-generator"
-version = "0.117.0"
+version = "0.118.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "argcomplete" },
@@ -1137,9 +1137,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c5/c0/9088395bc1214f107b36c191f7755f53e0a5841997e8e41430142cf6b7a2/datamodel_code_generator-0.117.0.tar.gz", hash = "sha256:65185d4227690243a68f1ede50408325503597a00dded55f1d9a6f6634c52bbf", size = 17064934, upload-time = "2026-12-26T02:56:55.118Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/71/7f/863a565d92b7bf0c9f4fdb04e28765c1636492b2e623c89a4cd01f24c35b/datamodel_code_generator-0.118.0.tar.gz", hash = "sha256:b4e0e4f1ffa0fc32ce48641e6938126f743059550900ab3d4ef575912c717c62", size = 17446233, upload-time = "2026-12-28T05:46:14.728Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/df/5a/edbd2c0e6387e41e8cc22ba582dfda02005802cbbfc3818576209dc36ffc/datamodel_code_generator-0.117.0-py3-none-any.whl", hash = "sha256:ef28930fac1d1e487d0fa695a27b720123460b18ebe9a52badd30690d1e54a2e", size = 2843265, upload-time = "2026-12-26T02:56:52.793Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/e2/d99ba5a7a46a608edf27d2be9b49b226cb345669d272c50a66d45c5c4166/datamodel_code_generator-0.118.0-py3-none-any.whl", hash = "sha256:786edfbb83e29781e891537d95dd6ea8d147171f54e1ab7a5532b195cade496e", size = 2848359, upload-time = "2026-12-28T05:46:12.599Z" },
 ]
 
 [[package]]
@@ -2523,7 +2523,7 @@ all = [
     { name = "apm-cli", specifier = ">=1.0.2" },
     { name = "babel", specifier = ">=2.19.0" },
     { name = "buf-bin", specifier = ">=1.76.0" },
-    { name = "datamodel-code-generator", specifier = ">=0.117.0" },
+    { name = "datamodel-code-generator", specifier = ">=0.118.0" },
     { name = "flet-cli" },
     { name = "flet-mcp" },
     { name = "prek", specifier = ">=0.6.2" },
@@ -2549,7 +2549,7 @@ all = [
 ]
 code-gen = [
     { name = "buf-bin", specifier = ">=1.76.0" },
-    { name = "datamodel-code-generator", specifier = ">=0.117.0" },
+    { name = "datamodel-code-generator", specifier = ">=0.118.0" },
     { name = "protoc-gen-py", specifier = ">=0.7.0,<0.8.0" },
     { name = "protoloom", specifier = ">=0.1.4" },
     { name = "pyside6-addons", specifier = ">=6.12.1,<6.13.0" },
