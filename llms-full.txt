@@ -233,7 +233,8 @@ uv sync --group code_gen    # 提供 buf-bin 与 protoc-gen-py
 | --- | --- | --- | --- | --- | --- |
 | `ace` | ACE虚拟歌姬 | 标准序列化格式 | 基于json |  | 停止开发 |
 | `acep`(版本1) | ACE Studio | 标准序列化格式 | 基于json；内容使用了zstandard压缩 | 公测期间曾更换过加密方法，最终于1.7.8版本移除 | 尚在维护 |
-| `acep`(版本2) | ACE Studio | 自定义二进制格式 | 基于cbor；内容使用了zstandard压缩 | 文件头部仍存在加密区段 | 活跃开发 |
+| `acep`(版本2) | ACE Studio 2.0.7-2.2.0 | 自定义二进制格式 | 基于cbor；内容使用了zstandard压缩 | 文件头部仍存在加密区段 | 尚在维护 |
+| `acep`(版本3) | ACE Studio 2.3.0+ | 自定义二进制格式 | 基于cbor；各分节(section)使用zstandard压缩 | 分节式容器；2.3.0原生文件外层包有ACEP2兼容头（内容为`acep3-requires-newer-studio`占位数据） | 活跃开发 |
 | `ais` | AISingers Web | 混合类型 | 将json头和自定义文本拼接而成 |  | 暂停维护 |
 | `aisp` | AISingers Studio | 混合类型 | 基于json；为两段json拼接而成 |  | 尚在维护 |
 | `ccs/ccst` | CeVIO Creative Studio | 标准序列化格式 | 基于xml | `ccst` 为单轨轨道文件 | 活跃开发 |
