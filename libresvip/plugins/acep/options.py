@@ -40,21 +40,33 @@ class AcepSerialization(Enum):
                 Field(
                     title="JSON",
                     description=_(
-                        "Use the project file version which is compatible with ACE Studio 2.0.6 and earlier."
+                        "Use the legacy JSON-serialized project format, compatible with ACE Studio 2.0.6 and earlier."
                     ),
                 ),
             ),
-            CBOR=(
+            ACEP2=(
                 str,
                 Field(
-                    title="CBOR",
-                    description=_("Use the project file version of ACE Studio 2.0.7 and later."),
+                    title="ACEP2",
+                    description=_(
+                        "Use the ACEP2 container format introduced in ACE Studio 2.0.7, compatible with ACE Studio 2.3.0 as well."
+                    ),
+                ),
+            ),
+            ACEP3=(
+                str,
+                Field(
+                    title="ACEP3",
+                    description=_(
+                        "Use the ACEP3 container format introduced in ACE Studio 2.3.0, which cannot be opened by ACE Studio 2.2.0 or earlier."
+                    ),
                 ),
             ),
         ),
     ]
     JSON = "json"
-    CBOR = "cbor"
+    ACEP2 = "acep2"
+    ACEP3 = "acep3"
 
 
 class StrengthMappingOption(Enum):

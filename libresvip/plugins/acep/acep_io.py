@@ -2,6 +2,7 @@ import contextlib
 import hashlib
 import importlib
 import pathlib
+import struct
 from collections.abc import Mapping
 from typing import Any
 
@@ -27,6 +28,40 @@ from libresvip.model.base import BaseModel
 from libresvip.utils.translation import gettext_lazy as _
 
 from .options import AcepSerialization
+
+ACEP3_MAGIC = b"ACEP3"
+CBOR_TAG_F64_ARRAY = 86  # RFC 8746: little-endian IEEE 754 binary64 typed array
+
+
+class AcepF64Array(list[float]):
+    """Marker list that serializes to a CBOR tag 86 float64 typed array."""
+
+
+def _encode_f64_array(encoder: Any, values: AcepF64Array) -> None:
+    data = list(values)
+    raw = struct.pack(f"<{len(data)}d", *data) if data else b""
+    encoder.encode(cbor2.CBORTag(CBOR_TAG_F64_ARRAY, raw))
+
+
+def _decode_f64_array(raw: bytes, _halt: bool) -> list[float]:
+    return list(struct.unpack(f"<{len(raw) // 8}d", raw[: len(raw) // 8 * 8])) if raw else []
+
+
+_CBOR_ENCODERS: dict[type, Any] = {AcepF64Array: _encode_f64_array}
+_CBOR_SEMANTIC_DECODERS: dict[int, Any] = {CBOR_TAG_F64_ARRAY: _decode_f64_array}
+
+
+def loads_cbor(data: bytes) -> Any:
+    return cbor2.loads(
+        data,
+        object_hook=_cbor_object_hook,
+        semantic_decoders=_CBOR_SEMANTIC_DECODERS,
+    )
+
+
+def dumps_cbor(obj: Any) -> bytes:
+    return cbor2.dumps(obj, encoders=_CBOR_ENCODERS)
+
 
 for zstd_backend in (
     "compression.zstd",
@@ -158,14 +193,69 @@ def _cbor_object_hook(value: Mapping[Any, Any], _halt: bool) -> Mapping[Any, Any
     return result
 
 
+def _zstd_decompress_bytes(data: bytes) -> bytes:
+    decompressed = zstd.decompress(data)
+    return decompressed if isinstance(decompressed, bytes) else bytes(decompressed)
+
+
+def _zstd_compress_bytes(data: bytes) -> bytes:
+    compressed = zstd.compress(data)
+    return compressed if isinstance(compressed, bytes) else bytes(compressed)
+
+
+def _decode_acep3_container(content: bytes, start: int) -> dict[str, Any]:
+    if len(content) < start + 20:
+        msg = _("ACEP3 header is cut short")
+        raise ValueError(msg)
+    magic, version = content[start : start + 5], content[start + 5]
+    if magic != ACEP3_MAGIC or version != 1:
+        msg = _("Unsupported ACEP3 container version")
+        raise UnsupportedProjectVersionError(msg)
+    plain_len, encrypted_len, index_len = struct.unpack_from("<III", content, start + 8)
+    plain_start = start + 20
+    encrypted_start = plain_start + plain_len
+    index_start = encrypted_start + encrypted_len
+    data_start = index_start + index_len
+    if data_start > len(content):
+        msg = _("ACEP3 metadata blocks run past the end of the file")
+        raise ValueError(msg)
+    loads_cbor(content[plain_start:encrypted_start])
+    index = loads_cbor(content[index_start:data_start])
+    sections: dict[str, Any] = {}
+    for entry in index:
+        if not isinstance(entry, Mapping):
+            continue
+        offset = int(entry["offset"])
+        stored_size = int(entry["storedSize"])
+        compressed = content[data_start + offset : data_start + offset + stored_size]
+        compression = entry.get("compression", "zstd")
+        raw = _zstd_decompress_bytes(compressed) if compression == "zstd" else compressed
+        sections[str(entry["name"])] = loads_cbor(raw)
+    project_section = dict(sections.get("project") or {})
+    project_section["version"] = 10
+    track_entries = [k for k in sections if k.startswith("track/") and k[6:].isdigit()]
+    tracks = [sections[key] for key in sorted(track_entries, key=lambda k: int(k[6:]))]
+    project_section["tracks"] = tracks
+    if "master" not in project_section:
+        for t in tracks:
+            if isinstance(t, dict) and t.get("type") == "master":
+                project_section["master"] = t
+                break
+    return project_section
+
+
 def decompress_ace_studio_project(src: pathlib.Path) -> dict[str, Any]:
     content = src.read_bytes()
+    # ACE Studio 2.3.0 wraps ACEP3 with an ACEP2 outer header holding a
+    # `acep3-requires-newer-studio` placeholder; the real payload starts with ACEP3.
+    embedded_acep3 = content.find(ACEP3_MAGIC)
+    if embedded_acep3 >= 0:
+        return _decode_acep3_container(content, embedded_acep3)
+    if content[:5] == ACEP3_MAGIC:
+        return _decode_acep3_container(content, 0)
     if content[:5] == ACEP2_MAGIC:
         result = Acep2File.parse(content)
-        decompressed = zstd.decompress(result.compressed_content)
-        if not isinstance(decompressed, bytes):
-            decompressed = bytes(decompressed)
-        return dict(cbor2.loads(decompressed, object_hook=_cbor_object_hook))
+        return dict(loads_cbor(_zstd_decompress_bytes(result.compressed_content)))
     else:
         acep_file = AcepFile.model_validate_json(content.decode("utf-8"))
         if acep_file.version == 1:
@@ -180,10 +270,68 @@ def decompress_ace_studio_project(src: pathlib.Path) -> dict[str, Any]:
         return json.loads(decompressed)
 
 
+def compress_acep3_container(
+    project_section: dict[str, Any],
+    track_sections: list[dict[str, Any]],
+    target: pathlib.Path,
+) -> None:
+    manifest = {
+        "writer": {"application": "ACE Studio", "build": "25440", "version": "2.3.0"},
+        "kind": "ace-project",
+        "features": {
+            "required": ["base", "track-sections"],
+            "known": ["base", "track-sections"],
+            "discardable": [],
+            "additive": [],
+        },
+    }
+    plain_bytes = dumps_cbor(manifest)
+    entries: list[dict[str, Any]] = []
+    blobs: list[bytes] = []
+    offset = 0
+
+    def add_section(name: str, payload: dict[str, Any], feature: str | None = None) -> None:
+        nonlocal offset
+        raw = dumps_cbor(payload)
+        compressed = _zstd_compress_bytes(raw)
+        entry: dict[str, Any] = {
+            "name": name,
+            "compression": "zstd",
+            "storedSize": len(compressed),
+            "size": len(raw),
+            "offset": offset,
+        }
+        if feature is not None:
+            entry["feature"] = feature
+        entries.append(entry)
+        blobs.append(compressed)
+        offset += len(compressed)
+
+    add_section("project", project_section)
+    for i, section in enumerate(track_sections):
+        add_section(f"track/{i}", section, feature="track-sections")
+    index_bytes = dumps_cbor(entries)
+    header = (
+        ACEP3_MAGIC
+        + b"\x01\x00\x00"
+        + struct.pack("<III", len(plain_bytes), 0, len(index_bytes))
+        + plain_bytes
+        + index_bytes
+    )
+    target.write_bytes(header + b"".join(blobs))
+
+
 def compress_ace_studio_project(
     src: dict[str, Any], target: pathlib.Path, serialization: AcepSerialization
 ) -> None:
-    if serialization == AcepSerialization.JSON:
+    if serialization == AcepSerialization.ACEP3:
+        sections = src.get("_v3Sections")
+        if sections is None:
+            msg = "ACEP3 serialization requires sections generated by AceGenerator"
+            raise ValueError(msg)
+        compress_acep3_container(sections[0], sections[1:], target)
+        return
+    elif serialization == AcepSerialization.JSON:
         raw_content = json.dumps(src).encode()
         compressed = zstd.compress(raw_content)
         if not isinstance(compressed, bytes):
@@ -194,7 +342,7 @@ def compress_ace_studio_project(
             separators=(",", ":"),
         ).encode("utf-8")
     else:
-        raw_content = cbor2.dumps(src)
+        raw_content = dumps_cbor(src)
         content_size = len(raw_content)
         compressed = zstd.compress(raw_content)
         if not isinstance(compressed, bytes):

@@ -33,9 +33,13 @@ repos:
     hooks:
       - id: ty
         name: ty (type checking)
+        env:
+          UV_INDEX_URL: https://pypi.org/simple
 
   - repo: https://github.com/astral-sh/uv-pre-commit
     rev: 0.14.0
     hooks:
       - id: uv-lock
         args: ["--frozen"]
+        env:
+          UV_INDEX_URL: https://pypi.org/simple

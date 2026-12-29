@@ -1,18 +1,3 @@
-msgid "VoiSona"
-msgstr ""
-
-msgid "VoiSona Project File"
-msgstr ""
-
-msgid "Conversion plugin for VoiSona project file"
-msgstr ""
-
-msgid "LibreSVIP"
-msgstr ""
-
-msgid "Unsupported lyric: "
-msgstr ""
-
 msgid "Default Singer Name"
 msgstr ""
 
@@ -27,3 +12,19 @@ msgstr ""
 
 msgid "Default Language"
 msgstr ""
+
+msgid "VoiSona"
+msgstr ""
+
+msgid "VoiSona Project File"
+msgstr ""
+
+msgid "Conversion plugin for VoiSona project file"
+msgstr ""
+
+msgid "SoulMelody"
+msgstr ""
+
+msgid "Unsupported lyric: "
+msgstr ""
+

@@ -7,7 +7,7 @@ msgstr ""
 msgid "Conversion plugin for CeVIO track file"
 msgstr ""
 
-msgid "LibreSVIP"
+msgid "SoulMelody"
 msgstr ""
 
 msgid "Unsupported lyric: "
@@ -18,3 +18,4 @@ msgstr ""
 
 msgid "Default Voicebank ID"
 msgstr ""
+

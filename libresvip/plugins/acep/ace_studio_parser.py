@@ -61,7 +61,8 @@ class AceParser:
         )
         self.synchronizer = TimeSynchronizer(project.song_tempo_list)
         for ace_track in ace_project.tracks:
-            ace_track.gain += ace_project.master.gain
+            if hasattr(ace_track, "gain"):
+                ace_track.gain += ace_project.master.gain
         for ace_track in ace_project.tracks:
             if (track := self.parse_track(ace_track)) is not None:
                 project.track_list.append(track)
@@ -99,9 +100,8 @@ class AceParser:
                 ),
             )
         elif isinstance(ace_track, AcepVocalTrack):
-            track = SingingTrack(
-                ai_singer_name=(id2singer.get(ace_track.singers[0].singer.singer_id, None) or "")
-            )
+            singer_id = ace_track.singers[0].singer.singer_id if ace_track.singers else None
+            track = SingingTrack(ai_singer_name=(id2singer.get(singer_id, None) or ""))
             ace_note_list = []
             ace_params = AcepParams()
             for pattern in sorted(ace_track.patterns, key=operator.attrgetter("clip_pos")):

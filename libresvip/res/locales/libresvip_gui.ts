@@ -488,7 +488,7 @@ Regex: for advanced users with knowledge of regular expressions.</source>
         <translation type="unfinished">设置</translation>
     </message>
     <message>
-        <location filename="../qml/components/settings_dialog.qml" line="1157"/>
+        <location filename="../qml/components/settings_dialog.qml" line="1134"/>
         <source>Format Provider Plugins</source>
         <translation type="unfinished"></translation>
     </message>
@@ -508,22 +508,22 @@ Regex: for advanced users with knowledge of regular expressions.</source>
         <translation type="unfinished">转换设置</translation>
     </message>
     <message>
-        <location filename="../qml/components/settings_dialog.qml" line="1119"/>
+        <location filename="../qml/components/settings_dialog.qml" line="1096"/>
         <source>Basic Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/settings_dialog.qml" line="1137"/>
+        <location filename="../qml/components/settings_dialog.qml" line="1114"/>
         <source>Save Path Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/settings_dialog.qml" line="1178"/>
+        <location filename="../qml/components/settings_dialog.qml" line="1155"/>
         <source>Lyric Replacement Rules</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/settings_dialog.qml" line="1198"/>
+        <location filename="../qml/components/settings_dialog.qml" line="1175"/>
         <source>Updates Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -549,12 +549,7 @@ Regex: for advanced users with knowledge of regular expressions.</source>
         <translation>最小化</translation>
     </message>
     <message>
-        <location filename="../qml/components/settings_dialog.qml" line="1027"/>
-        <source>Maximize or Restore</source>
-        <translation>最大化或还原</translation>
-    </message>
-    <message>
-        <location filename="../qml/components/settings_dialog.qml" line="1045"/>
+        <location filename="../qml/components/settings_dialog.qml" line="1025"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
@@ -755,22 +750,22 @@ Regex: for advanced users with knowledge of regular expressions.</source>
         <translation>语言 (&amp;L)</translation>
     </message>
     <message>
-        <location filename="../qml/components/top_toolbar.qml" line="435"/>
+        <location filename="../qml/components/top_toolbar.qml" line="434"/>
         <source>Help (&amp;H)</source>
         <translation>帮助 (&amp;H)</translation>
     </message>
     <message>
-        <location filename="../qml/components/top_toolbar.qml" line="442"/>
+        <location filename="../qml/components/top_toolbar.qml" line="441"/>
         <source>About (Ctrl+A)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/top_toolbar.qml" line="446"/>
+        <location filename="../qml/components/top_toolbar.qml" line="445"/>
         <source>Check for Updates</source>
         <translation>检查更新</translation>
     </message>
     <message>
-        <location filename="../qml/components/top_toolbar.qml" line="453"/>
+        <location filename="../qml/components/top_toolbar.qml" line="452"/>
         <source>Documentation (F1)</source>
         <translation>在线文档 (F1)</translation>
     </message>

@@ -13,6 +13,15 @@ msgstr ""
 msgid "Unsupported project version"
 msgstr ""
 
+msgid "ACEP3 header is cut short"
+msgstr ""
+
+msgid "Unsupported ACEP3 container version"
+msgstr ""
+
+msgid "ACEP3 metadata blocks run past the end of the file"
+msgstr ""
+
 msgid "Chinese"
 msgstr ""
 
@@ -38,11 +47,18 @@ msgid "Italian"
 msgstr ""
 
 msgid ""
-"Use the project file version which is compatible with ACE Studio 2.0.6 "
-"and earlier."
+"Use the legacy JSON-serialized project format, compatible with ACE Studio"
+" 2.0.6 and earlier."
 msgstr ""
 
-msgid "Use the project file version of ACE Studio 2.0.7 and later."
+msgid ""
+"Use the ACEP2 container format introduced in ACE Studio 2.0.7, compatible"
+" with ACE Studio 2.3.0 as well."
+msgstr ""
+
+msgid ""
+"Use the ACEP3 container format introduced in ACE Studio 2.3.0, which "
+"cannot be opened by ACE Studio 2.2.0 or earlier."
 msgstr ""
 
 msgid "Both strength and tension"
@@ -248,10 +264,10 @@ msgid "Write the syllable (phoneme) layer"
 msgstr ""
 
 msgid ""
-"Write the syllable (phoneme) layer. Turn this off to leave the phoneme"
-" layer empty and let ACE Studio derive the phonemes from the lyrics -"
-" useful when the source stores romanised lyrics, or when cleaning up a"
-" project whose syllables are not valid phonemes."
+"Write the syllable (phoneme) layer. Turn this off to leave the phoneme "
+"layer empty and let ACE Studio derive the phonemes from the lyrics - "
+"useful when the source stores romanised lyrics, or when cleaning up a "
+"project whose syllables are not valid phonemes."
 msgstr ""
 
 msgid "Specify the serialization method of the generated .acep file"

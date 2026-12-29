@@ -30,7 +30,9 @@ from libresvip.model.base import BaseModel
 from libresvip.model.point import PointList
 from libresvip.utils.audio import audio_path_validator
 from libresvip.utils.music_math import HermiteInterpolator
+from libresvip.utils.text import uuid_str
 
+from .acep_io import AcepF64Array
 from .enums import AcepLyricsLanguage
 from .singers import DEFAULT_SEED, DEFAULT_SINGER, DEFAULT_SINGER_ID
 
@@ -157,6 +159,82 @@ class AcepParamCurve(BaseModel):
             update={"values": [value_transform(each) for each in self.values]},
             deep=True,
         )
+
+
+def _decode_v3_list_param(value: Any) -> AcepParamCurveList:
+    result = AcepParamCurveList()
+    if not isinstance(value, list):
+        return result
+    for segment in value:
+        if isinstance(segment, list):
+            result = AcepParamCurveList(root=result.root + _pairs_to_curve_list(segment).root)
+    return result
+
+
+def _pairs_to_curve_list(pairs: list[float]) -> AcepParamCurveList:
+    points = [
+        (round(pos), value)
+        for pos, value in zip(pairs[0::2], pairs[1::2], strict=False)
+        if value is not None and not math.isnan(value)
+    ]
+    result = AcepParamCurveList()
+    for pos, value in points:
+        result.root.append(AcepParamCurve(offset=pos, values=[value]))
+    # merge contiguous integer ticks into runs
+    merged = AcepParamCurveList()
+    for curve in result.root:
+        if merged.root and merged.root[-1].offset + len(merged.root[-1].values) == curve.offset:
+            merged.root[-1].values.extend(curve.values)
+        else:
+            merged.root.append(curve)
+    return merged
+
+
+def _decode_v3_pitch(value: Any) -> AcepParamCurveList:
+    result = AcepParamCurveList()
+    if not isinstance(value, list):
+        return result
+    for pairs in value:
+        if not isinstance(pairs, list):
+            continue
+        anchors = [
+            AcepAnchorPoint(
+                float(pos), value if value is not None and not math.isnan(value) else None
+            )
+            for pos, value in zip(pairs[0::2], pairs[1::2], strict=False)
+        ]
+        if not anchors:
+            continue
+        anchors.sort(key=operator.attrgetter("pos"))
+        result.root.append(
+            AcepParamCurve(curve_type="anchor", points=AcepAnchorPoints(root=anchors))
+        )
+    return result
+
+
+def _decode_v3_vuv(voicing: Any) -> AcepParamCurveList:
+    result = AcepParamCurveList()
+    if not isinstance(voicing, list):
+        return result
+    for interval in voicing:
+        if not isinstance(interval, dict):
+            continue
+        start = math.floor(float(interval.get("start", 0)))
+        end = math.ceil(float(interval.get("end", 0)))
+        mode = interval.get("mode")
+        value = 1.0 if mode == "voiced" else (0.0 if mode == "unvoiced" else None)
+        if value is not None and end > start:
+            result.root.append(AcepParamCurve(offset=start, values=[value] * (end - start)))
+    return result
+
+
+def _curve_list_to_v3_pairs(curves: AcepParamCurveList) -> AcepF64Array:
+    flat = AcepF64Array()
+    for curve in sorted(curves.root, key=operator.attrgetter("offset")):
+        for i, value in enumerate(curve.values):
+            if value is not None and not math.isnan(value):
+                flat.extend([float(curve.offset + i), float(value)])
+    return flat
 
 
 class AcepParamCurveList(RootModel[list[AcepParamCurve]]):
@@ -295,6 +373,86 @@ class AcepParams(BaseModel):
     )
     vuv: AcepParamCurveList | None = Field(default_factory=AcepParamCurveList)
 
+    @model_validator(mode="before")
+    @classmethod
+    def migrate_v3_params(cls, data: Any) -> Any:
+        if isinstance(data, dict) and "pitch" in data and "pitchDelta" not in data:
+            data = dict(data)
+            pitch = _decode_v3_pitch(data.get("pitch"))
+            vuv = _decode_v3_vuv(data.get("voicing"))
+            # apply voicing mask to pitch anchors if intervals explicitly mark unvoiced spans
+            unvoiced: list[tuple[float, float]] = []
+            if isinstance(data.get("voicing"), list):
+                unvoiced.extend(
+                    (float(iv["start"]), float(iv["end"]))
+                    for iv in data["voicing"]
+                    if isinstance(iv, dict)
+                    and iv.get("mode") == "unvoiced"
+                    and "start" in iv
+                    and "end" in iv
+                )
+            if unvoiced:
+                for curve in pitch.root:
+                    values = curve.values
+                    for start, end in unvoiced:
+                        for tick in range(
+                            max(curve.offset, math.ceil(start)),
+                            min(curve.offset + len(values), math.ceil(end)),
+                        ):
+                            values[tick - curve.offset] = None
+            data["pitchDelta"] = pitch.model_dump()
+            data["vuv"] = vuv.model_dump()
+            for src_key, dst_key in (
+                ("energy", "energy"),
+                ("tension", "tension"),
+                ("breathiness", "breathiness"),
+                ("falsetto", "falsetto"),
+                ("gender", "gender"),
+            ):
+                raw_curve = data.get(src_key)
+                if isinstance(raw_curve, list):
+                    data[dst_key] = _pairs_to_curve_list(raw_curve).model_dump()
+            data["realEnergy"] = _decode_v3_list_param(data.get("analyzedEnergy")).model_dump()
+            data["realTension"] = _decode_v3_list_param(data.get("analyzedTension")).model_dump()
+            data["realBreathiness"] = _decode_v3_list_param(
+                data.get("analyzedBreathiness")
+            ).model_dump()
+            data["realFalsetto"] = _decode_v3_list_param(data.get("analyzedFalsetto")).model_dump()
+        return data
+
+    def to_v3_parameters(self) -> dict[str, Any]:
+        pitch_segments: list[AcepF64Array] = []
+        for curve in self.pitch_delta.root:
+            flat = AcepF64Array()
+            # use anchor points if present (lossless), else sample values
+            if curve.curve_type == "anchor" and curve.points is not None and len(curve.points.root):
+                for pt in curve.points.root:
+                    flat.extend([float(pt.pos), pt.value if pt.value is not None else float("nan")])
+            else:
+                for i, value in enumerate(curve.values):
+                    flat.extend(
+                        [float(curve.offset + i), value if value is not None else float("nan")]
+                    )
+            if flat:
+                pitch_segments.append(flat)
+        return {
+            "pitch": pitch_segments,
+            "energy": _curve_list_to_v3_pairs(self.energy),
+            "tension": _curve_list_to_v3_pairs(self.tension),
+            "breathiness": _curve_list_to_v3_pairs(self.breathiness),
+            "falsetto": _curve_list_to_v3_pairs(self.falsetto),
+            "gender": _curve_list_to_v3_pairs(self.gender),
+            "directEnergy": [],
+            "directTension": [],
+            "directBreathiness": [],
+            "directFalsetto": [],
+            "analyzedEnergy": [],
+            "analyzedTension": [],
+            "analyzedBreathiness": [],
+            "analyzedFalsetto": [],
+            "voicing": [],
+        }
+
 
 class AcepVibrato(BaseModel):
     start: float = 0.0
@@ -331,6 +489,19 @@ class AcepNote(BaseModel):
     vibrato: AcepVibrato | None = None
     extra_info: dict[str, Any] = Field(default_factory=dict, alias="extraInfo")
 
+    @model_validator(mode="before")
+    @classmethod
+    def migrate_v3_note(cls, data: Any) -> Any:
+        if isinstance(data, dict) and "frozenDefaultSyllable" in data:
+            data = dict(data)
+            if "freezedDefaultSyllable" not in data:
+                data["freezedDefaultSyllable"] = data["frozenDefaultSyllable"]
+            if "brLen" not in data and data.get("breath") is not None:
+                data["brLen"] = data["breath"]
+            if data.get("syllable") is None:
+                data["syllable"] = ""
+        return data
+
 
 class AcepPattern(BaseModel):
     name: str = ""
@@ -342,6 +513,66 @@ class AcepPattern(BaseModel):
     enabled: bool | None = True
     color: str | None = None
     extra_info: dict[str, Any] = Field(default_factory=dict, alias="extraInfo")
+
+    def _v3_clip_base(self, unit: Literal["tick", "sec"]) -> dict[str, Any]:
+        span = {
+            "pos": float(self.pos),
+            "dur": float(self.dur),
+            "clipPos": float(self.clip_pos),
+            "clipDur": float(self.clip_dur),
+        }
+        fade = {"length": 0.0, "shapeX": 0.0, "shapeY": 0.0, "crossfade": False}
+        return {
+            "id": self.uuid or uuid_str(),
+            "name": self.name,
+            "color": self.color,
+            "enabled": True if self.enabled is None else self.enabled,
+            "ticks": span if unit == "tick" else None,
+            "seconds": span if unit == "sec" else None,
+            "fadeIn": fade,
+            "fadeOut": fade,
+        }
+
+
+def _migrate_v3_clip(clip: Any) -> Any:
+    if not isinstance(clip, dict) or not isinstance(clip.get("base"), dict):
+        return clip
+    clip = dict(clip)
+    base = dict(clip.pop("base"))
+    rng = base.get("ticks") or base.get("seconds") or {}
+    unit = "tick" if base.get("ticks") is not None else "sec"
+    for k in ("pos", "dur", "clipPos", "clipDur"):
+        if k in rng:
+            clip[k] = rng[k]
+    clip.setdefault("timeUnit", unit)
+    for src, dst in (("name", "name"), ("color", "color"), ("enabled", "enabled"), ("id", "uuid")):
+        if src in base and dst not in clip:
+            clip[dst] = base[src]
+    if "fadeIn" in base and base["fadeIn"] is not None and "fadeIn" not in clip:
+        fi = base["fadeIn"]
+        clip["fadeIn"] = (
+            {
+                "length": fi.get("length", 0.0),
+                "shape": {"offsetX": fi.get("shapeX", 0.0), "offsetY": fi.get("shapeY", 0.0)},
+                "crossfade": fi.get("crossfade", False),
+            }
+            if isinstance(fi, dict)
+            else None
+        )
+    if "fadeOut" in base and base["fadeOut"] is not None and "fadeOut" not in clip:
+        fo = base["fadeOut"]
+        clip["fadeOut"] = (
+            {
+                "length": fo.get("length", 0.0),
+                "shape": {"offsetX": fo.get("shapeX", 0.0), "offsetY": fo.get("shapeY", 0.0)},
+                "crossfade": fo.get("crossfade", False),
+            }
+            if isinstance(fo, dict)
+            else None
+        )
+    if "analyzedBpm" in clip and "analyzedBpm" not in clip:
+        clip["analyzedBpm"] = clip["analyzedBpm"]
+    return clip
 
 
 class AcepAnalysedBeat(BaseModel):
@@ -404,7 +635,7 @@ class AcepInstrumentPattern(AcepPattern):
 
 class AcepSoundSourceMetadata(BaseModel):
     group: str = ""
-    source_id: int = Field(-1, alias="id")
+    source_id: int | None = Field(-1, alias="id")
     name: str = ""
     state: str = "Unmixed"
 
@@ -429,6 +660,64 @@ class AcepTrackProperties(AcepEffectTrackBase):
     built_in_fx: dict[str, Any] = Field(default_factory=dict, alias="builtInFx")
     input_source: dict[str, Any] | None = Field(None, alias="inputSource")
 
+    @model_validator(mode="before")
+    @classmethod
+    def migrate_v3_track(cls, data: Any) -> Any:
+        if isinstance(data, dict) and isinstance(data.get("base"), dict):
+            data = dict(data)
+            base = data.pop("base")
+            for src, dst in (
+                ("name", "name"),
+                ("color", "color"),
+                ("gain", "gain"),
+                ("pan", "pan"),
+                ("mute", "mute"),
+                ("solo", "solo"),
+                ("listen", "listen"),
+            ):
+                if base.get(src) is not None and dst not in data:
+                    data[dst] = base[src]
+            if "id" in base and "uuid" not in data:
+                data["uuid"] = base["id"]
+            if "clips" in data and "patterns" not in data:
+                data["patterns"] = [_migrate_v3_clip(c) for c in data.pop("clips")]
+            elif "clips" in data:
+                data.pop("clips")
+            if "inputChannel" in data and "inputChannelIndex" not in data:
+                data["inputChannelIndex"] = data.pop("inputChannel")
+            elif "inputChannel" in data:
+                data.pop("inputChannel")
+            if "ensemble" in data and "ensembleConfig" not in data:
+                data["ensembleConfig"] = data.pop("ensemble")
+            elif "ensemble" in data:
+                data.pop("ensemble")
+            if isinstance(data.get("noteBase"), dict):
+                note_base = data.pop("noteBase")
+                if "soundSource" in note_base and "soundSourceMetadata" not in data:
+                    data["soundSourceMetadata"] = note_base["soundSource"]
+        return data
+
+    def _v3_base(
+        self, row: int, region: str = "arrangement", color: str | None = None
+    ) -> dict[str, Any]:
+        return {
+            "id": self.uuid or uuid_str(),
+            "name": self.name,
+            "color": color if color is not None else self.color,
+            "region": region,
+            "row": row,
+            "parentGroup": None,
+            "height": None,
+            "gain": self.gain,
+            "pan": self.pan,
+            "mute": self.mute,
+            "solo": self.solo,
+            "armed": False,
+            "listen": bool(self.listen),
+            "fxChain": [],
+            "automation": {"lanes": [], "hungRows": []},
+        }
+
 
 class AcepEmptyTrack(AcepTrackProperties, BaseModel):
     type_: Literal["empty"] = Field(default="empty", alias="type")
@@ -438,6 +727,55 @@ class AcepAudioTrack(AcepTrackProperties, BaseModel):
     type_: Literal["audio"] = Field(default="audio", alias="type")
     patterns: list[AcepAudioPattern] = Field(default_factory=list)
     input_channel_index: int | None = Field(None, alias="inputChannelIndex")
+
+    def to_v3_section(self, row: int) -> dict[str, Any]:
+        clips = []
+        for p in self.patterns:
+            c = p.model_dump(mode="json", by_alias=True)
+            for key in (
+                "pos",
+                "dur",
+                "clipPos",
+                "clipDur",
+                "timeUnit",
+                "uuid",
+                "name",
+                "color",
+                "enabled",
+                "extraInfo",
+            ):
+                c.pop(key, None)
+            clip_base = p._v3_clip_base("sec")
+            c.pop("fadeIn", None)
+            c.pop("fadeOut", None)
+            beat_grid = {
+                "offset": 0.0,
+                "length": 0.0,
+                "beats": AcepF64Array(),
+                "downbeats": AcepF64Array(),
+                "adoptIfWholeSource": False,
+            }
+            clips.append(
+                {
+                    "base": clip_base,
+                    "path": p.path,
+                    "gain": p.gain if p.gain is not None else 0.0,
+                    "reversed": False,
+                    "pitch": 0.0,
+                    "formant": 0.0,
+                    "warp": None,
+                    "beatGrid": beat_grid,
+                    "beatAnalysis": None,
+                    "analyzedBpm": p.analyzed_bpm,
+                    "analyzedBpmCleared": False,
+                }
+            )
+        return {
+            "type": self.type_,
+            "base": self._v3_base(row),
+            "inputChannel": self.input_channel_index,
+            "clips": clips,
+        }
 
 
 class AcepInstrumentTrack(AcepTrackProperties, BaseModel):
@@ -492,6 +830,111 @@ class AcepVocalTrack(AcepTrackProperties, BaseModel):
     record_mode: str | None = Field(None, alias="recordMode")
     sound_source_metadata: dict[str, Any] | None = Field(None, alias="soundSourceMetadata")
 
+    def to_v3_section(self, row: int) -> dict[str, Any]:
+        clips = []
+        for p in self.patterns:
+            notes = [
+                {
+                    "id": n.uuid or uuid_str(),
+                    "pos": n.pos,
+                    "dur": n.dur,
+                    "pitch": n.pitch,
+                    "lyric": n.lyric,
+                    "language": n.language.value,
+                    "syllable": n.syllable or None,
+                    "frozenDefaultSyllable": n.freezed_default_syllable,
+                    "headConsonants": n.head_consonants or [],
+                    "tailConsonants": n.tail_consonants or [],
+                    "phonemeTimings": [],
+                    "vibrato": n.vibrato.model_dump(mode="json", by_alias=True)
+                    if n.vibrato
+                    else None,
+                    "breath": float(n.br_len or 0.0),
+                }
+                for n in p.notes
+            ]
+            clips.append(
+                {
+                    "base": p._v3_clip_base("tick"),
+                    "notes": notes,
+                    "parameters": p.parameters.to_v3_parameters(),
+                    "vocalControls": p.vocal_controls or {},
+                }
+            )
+        singers = []
+        for s in self.singers:
+            sd = s.model_dump(mode="json", by_alias=True)
+            singer = sd.get("singer", {})
+            # v3 sound source custom singer fields
+            singer.setdefault("group", "")
+            singer.setdefault("router", 1)
+            singers.append(
+                {
+                    "singer": {
+                        "id": singer.get("id", DEFAULT_SINGER_ID),
+                        "group": singer.get("group") or "",
+                        "name": singer.get("name", DEFAULT_SINGER),
+                        "head": singer.get("head"),
+                        "router": singer.get("router") if singer.get("router") is not None else 1,
+                        "state": singer.get("state", "Unmixed"),
+                        "composition": [
+                            {
+                                "code": c.get("code", DEFAULT_SEED),
+                                "timbre": c.get("timbre", 1.0),
+                                "style": c.get("style", 1.0),
+                                "lock": c.get("lock", True),
+                            }
+                            for c in singer.get("composition", [])
+                        ],
+                    },
+                    "gain": s.gain,
+                    "mute": s.mute,
+                    "randomSeed": s.random_seed,
+                }
+            )
+        room_effect = self.room_effect or {
+            "enabled": False,
+            "type": "Studio Room",
+            "x": 0.0,
+            "y": 0.0,
+        }
+        if "type" not in room_effect:
+            room_effect = {
+                **room_effect,
+                "type": "Studio Room",
+                "x": room_effect.get("x", 0.0),
+                "y": room_effect.get("y", 0.0),
+            }
+        choir = (
+            self.choir_config
+            if self.choir_config.get("enabled") is not None
+            else {"enabled": False, "offset": 0.08, "spread": 3.0}
+        )
+        if "offset" not in choir or "spread" not in choir:
+            choir = {"enabled": False, "offset": 0.08, "spread": 3.0}
+        return {
+            "type": self.type_,
+            "base": self._v3_base(row),
+            "noteBase": {
+                "midiInput": {"type": "all", "device": None, "channel": None},
+                "soundSource": self.sound_source_metadata
+                or {
+                    "group": "",
+                    "id": None,
+                    "name": "",
+                    "state": "unmixed",
+                    "unisonPreset": False,
+                },
+                "sourceCard": {"collapsed": False, "sideAreaOpen": False},
+            },
+            "singers": singers,
+            "choir": choir,
+            "roomEffect": room_effect,
+            "language": self.language.value,
+            "recordMode": self.record_mode or "monophonic",
+            "clips": clips,
+        }
+
     @model_validator(mode="after")
     def migrate_singer_attr(self) -> Self:
         if self.singer is not None:
@@ -529,6 +972,104 @@ class AcepChordTrack(AcepTrackProperties, BaseModel):
     type_: Literal["chord"] = Field(default="chord", alias="type")
     patterns: list[AcepChordPattern] = Field(default_factory=list)
 
+    def to_v3_section(self, row: int = 0) -> dict[str, Any]:
+        clips = []
+        for p in self.patterns:
+            chords = []
+            for c in p.chords:
+                cd = c.model_dump(mode="json", by_alias=True)
+                cd["id"] = uuid_str()
+                chords.append(cd)
+            clips.append({"base": p._v3_clip_base("tick"), "chords": chords})
+        return {
+            "type": self.type_,
+            "base": self._v3_base(row, region="chord", color=self.color or "#91bcdc"),
+            "clips": clips,
+        }
+
+
+class AcepClipTimeRange(BaseModel):
+    pos: float = 0.0
+    dur: float = 0.0
+    clip_pos: float = Field(0.0, alias="clipPos")
+    clip_dur: float = Field(0.0, alias="clipDur")
+
+
+class AcepClipFade(BaseModel):
+    length: float = 0.0
+    shape_x: float = Field(0.0, alias="shapeX")
+    shape_y: float = Field(0.0, alias="shapeY")
+    crossfade: bool | None = False
+
+
+class AcepClipBase(BaseModel):
+    id: str = ""
+    name: str = ""
+    color: str | None = None
+    enabled: bool = True
+    ticks: AcepClipTimeRange | None = None
+    seconds: AcepClipTimeRange | None = None
+    fade_in: AcepClipFade | None = Field(None, alias="fadeIn")
+    fade_out: AcepClipFade | None = Field(None, alias="fadeOut")
+
+
+class AcepCanvasTrackProperties(BaseModel):
+    id: str = ""
+    name: str = ""
+    color: str | None = None
+    region: str = "arrangement"
+    row: int = 0
+    parent_group: str | None = Field(None, alias="parentGroup")
+    height: float | None = None
+    gain: float = 0.0
+    pan: float = 0.0
+    mute: bool = False
+    solo: bool = False
+    armed: bool = False
+    listen: bool = False
+    fx_chain: list[dict[str, Any]] = Field(default_factory=list, alias="fxChain")
+    automation: dict[str, Any] = Field(default_factory=dict)
+
+
+class AcepGroupTrack(BaseModel):
+    type_: Literal["group"] = Field(default="group", alias="type")
+    base: AcepCanvasTrackProperties = Field(default_factory=AcepCanvasTrackProperties)
+    row_count: int = Field(0, alias="rowCount")
+    folded: bool = False
+    empty_row_heights: dict[str, float] = Field(default_factory=dict, alias="emptyRowHeights")
+
+
+class AcepVideoClip(BaseModel):
+    base: AcepClipBase = Field(default_factory=AcepClipBase)
+    path: str = ""
+    library_asset: dict[str, Any] | None = Field(None, alias="libraryAsset")
+    gain: float | None = None
+    detached: bool = False
+    validate_path = field_validator("path", mode="before")(audio_path_validator)
+
+
+class AcepVideoTrack(BaseModel):
+    type_: Literal["video"] = Field(default="video", alias="type")
+    base: AcepCanvasTrackProperties = Field(default_factory=AcepCanvasTrackProperties)
+    clips: list[AcepVideoClip] = Field(default_factory=list)
+
+
+class AcepMarkerClip(BaseModel):
+    base: AcepClipBase = Field(default_factory=AcepClipBase)
+
+
+class AcepMarkerTrack(BaseModel):
+    type_: Literal["marker"] = Field(default="marker", alias="type")
+    base: AcepCanvasTrackProperties = Field(default_factory=AcepCanvasTrackProperties)
+    protected: bool = False
+    protected_role: str | None = Field(None, alias="protectedRole")
+    clips: list[AcepMarkerClip] = Field(default_factory=list)
+
+
+class AcepMasterTrack(BaseModel):
+    type_: Literal["master"] = Field(default="master", alias="type")
+    base: AcepCanvasTrackProperties = Field(default_factory=AcepCanvasTrackProperties)
+
 
 AcepTrack = Annotated[
     AcepAudioTrack
@@ -536,7 +1077,11 @@ AcepTrack = Annotated[
     | AcepVocalTrack
     | AcepChordTrack
     | AcepInstrumentTrack
-    | AcepGenericMidiTrack,
+    | AcepGenericMidiTrack
+    | AcepGroupTrack
+    | AcepVideoTrack
+    | AcepMarkerTrack
+    | AcepMasterTrack,
     Field(discriminator="type_"),
 ]
 
@@ -588,6 +1133,103 @@ class AcepProject(BaseModel):
     marker_tracks: list[dict[str, Any]] = Field(default_factory=list, alias="markerTracks")
     vocal_control_route: int | None = Field(None, alias="vocalControlRoute")
     canvas: dict[str, Any] | None = None
+
+    def to_v3_project_section(self) -> dict[str, Any]:
+        tempos = [
+            {"position": float(t.position), "bpm": t.bpm, "bend": float(t.bend or 0.0)}
+            for t in self.tempos
+        ] or [{"position": 0.0, "bpm": 120.0, "bend": 0.0}]
+        return {
+            "canvas": self.canvas
+            or {"adaptive": True, "frameRate": 30.0, "height": 480, "width": 1400},
+            "clipColorIndex": self.color_index,
+            "duration": int(self.duration),
+            "loop": {
+                "active": self.loop.active if isinstance(self.loop, AcepLoop) else bool(self.loop),
+                "end": self.loop.end
+                if isinstance(self.loop, AcepLoop)
+                else (self.loop_end or 7680),
+                "start": self.loop.start
+                if isinstance(self.loop, AcepLoop)
+                else (self.loop_start or 0),
+                "valid": self.loop.valid if isinstance(self.loop, AcepLoop) else False,
+            },
+            "mergedClipIndex": self.merged_pattern_index,
+            "mvLibraryLkg": [],
+            "recordedClipIndex": self.record_pattern_index,
+            "singerLibraryId": self.singer_library_id or "1200593006",
+            "tempos": tempos,
+            "timeSignatures": [
+                {"barPos": ts.bar_pos, "numerator": ts.numerator, "denominator": ts.denominator}
+                for ts in self.time_signatures
+            ]
+            or [{"barPos": 0, "numerator": 4, "denominator": 4}],
+            "trackColorIndex": self.color_index,
+            "trackPaletteStart": 0,
+            "tracks": [],
+            "vocalControlRoute": self.vocal_control_route
+            if self.vocal_control_route is not None
+            else 2,
+            "view": {
+                "arrangementGrid": {
+                    "density": 0,
+                    "fixed": 1,
+                    "mode": 0,
+                    "snap": True,
+                    "triplet": False,
+                },
+                "arrangementZoom": 1.0,
+                "bottomRegion": {"editorOpen": False, "expanded": False, "view": "editor"},
+                "clipEditorGrid": {
+                    "density": 0,
+                    "fixed": 1,
+                    "mode": 0,
+                    "snap": True,
+                    "triplet": False,
+                },
+                "emptyRowHeights": {},
+                "pianoDisplay": {
+                    "fold": False,
+                    "isOn": False,
+                    "keySignature": "C",
+                    "keySnap": False,
+                    "mode": "scale",
+                    "scale": "Major",
+                },
+                "tempoLane": {
+                    "brushOn": bool(self.tempo_brush_on),
+                    "height": float(self.tempo_track_height or 120),
+                    "maxBpm": self.max_bpm or 180.0,
+                    "minBpm": self.min_bpm or 60.0,
+                },
+                "timeSignatureLane": {"height": 48.0},
+            },
+        }
+
+    @model_validator(mode="before")
+    @classmethod
+    def migrate_v3_project(cls, data: Any) -> Any:
+        if isinstance(data, dict) and "trackPaletteStart" in data and "colorIndex" not in data:
+            data = dict(data)
+            data["colorIndex"] = data.get("trackColorIndex", 0)
+            data["mergedPatternIndex"] = data.get("mergedClipIndex", 0)
+            data["recordPatternIndex"] = data.get("recordedClipIndex", 0)
+            for t in data.get("tracks") or []:
+                if (
+                    isinstance(t, dict)
+                    and t.get("type") == "master"
+                    and isinstance(t.get("base"), dict)
+                ):
+                    data["master"] = {"gain": t["base"].get("gain", 0.0)}
+                    break
+            if isinstance(data.get("view"), dict):
+                lane = data["view"].get("tempoLane", {})
+                if isinstance(lane, dict):
+                    data["tempoBrushOn"] = lane.get("brushOn", False)
+                    data["maxBpm"] = lane.get("maxBpm")
+                    data["minBpm"] = lane.get("minBpm")
+                    data["tempoTrackHeight"] = lane.get("height")
+        return data
 
     @model_validator(mode="after")
     def migrate_time_signatures(self) -> Self:
