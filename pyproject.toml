@@ -74,7 +74,7 @@ repository = "https://github.com/SoulMelody/LibreSVIP"
 [project.optional-dependencies]
 cli = [
   "grpclib>=0.4.9",
-  "typer<1.0.0,>=0.30.1",
+  "typer<1.0.0,>=0.30.3",
   "winloop>=0.8.4; sys_platform == \"win32\"",
   "zeromcp>=1.10.3",
 ]
@@ -85,7 +85,7 @@ crypto = [
 desktop = [
   "pyside6-essentials<6.13.0,>=6.12.1",
   "tkinter-icons-mat>=1.1.2",
-  "httpx2>=2.18.3",
+  "httpx2>=2.18.4",
   "desktop-notifier>=6.3.0",
   "qasync>=0.29.1",
 ]
