@@ -19,9 +19,11 @@ from pydantic import (
     Field,
     FieldSerializationInfo,
     RootModel,
+    SerializationInfo,
     ValidationInfo,
     field_serializer,
     field_validator,
+    model_serializer,
     model_validator,
 )
 
@@ -32,7 +34,7 @@ from libresvip.utils.audio import audio_path_validator
 from libresvip.utils.music_math import HermiteInterpolator
 from libresvip.utils.text import uuid_str
 
-from .acep_io import AcepF64Array
+from .acep_io import f64_cbor_tag
 from .enums import AcepLyricsLanguage
 from .singers import DEFAULT_SEED, DEFAULT_SINGER, DEFAULT_SINGER_ID
 
@@ -228,13 +230,13 @@ def _decode_v3_vuv(voicing: Any) -> AcepParamCurveList:
     return result
 
 
-def _curve_list_to_v3_pairs(curves: AcepParamCurveList) -> AcepF64Array:
-    flat = AcepF64Array()
+def _curve_list_to_v3_pairs(curves: AcepParamCurveList) -> Any:
+    flat: list[float] = []
     for curve in sorted(curves.root, key=operator.attrgetter("offset")):
         for i, value in enumerate(curve.values):
             if value is not None and not math.isnan(value):
                 flat.extend([float(curve.offset + i), float(value)])
-    return flat
+    return f64_cbor_tag(flat)
 
 
 class AcepParamCurveList(RootModel[list[AcepParamCurve]]):
@@ -420,10 +422,14 @@ class AcepParams(BaseModel):
             data["realFalsetto"] = _decode_v3_list_param(data.get("analyzedFalsetto")).model_dump()
         return data
 
-    def to_v3_parameters(self) -> dict[str, Any]:
-        pitch_segments: list[AcepF64Array] = []
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler: Any, info: SerializationInfo) -> Any:
+        result: dict[str, Any] = handler(self)
+        if not (isinstance(info.context, dict) and info.context.get("acep3")):
+            return result
+        pitch_segments: list[Any] = []
         for curve in self.pitch_delta.root:
-            flat = AcepF64Array()
+            flat: list[float] = []
             # use anchor points if present (lossless), else sample values
             if curve.curve_type == "anchor" and curve.points is not None and len(curve.points.root):
                 for pt in curve.points.root:
@@ -434,7 +440,7 @@ class AcepParams(BaseModel):
                         [float(curve.offset + i), value if value is not None else float("nan")]
                     )
             if flat:
-                pitch_segments.append(flat)
+                pitch_segments.append(f64_cbor_tag(flat))
         return {
             "pitch": pitch_segments,
             "energy": _curve_list_to_v3_pairs(self.energy),
@@ -503,6 +509,14 @@ class AcepNote(BaseModel):
         return data
 
 
+def _is_acep3_context(info: SerializationInfo) -> bool:
+    return isinstance(info.context, dict) and bool(info.context.get("acep3"))
+
+
+def _fade_dict(length: float = 0.0) -> dict[str, Any]:
+    return {"length": length, "shapeX": 0.0, "shapeY": 0.0, "crossfade": False}
+
+
 class AcepPattern(BaseModel):
     name: str = ""
     pos: float = 0.0
@@ -514,14 +528,13 @@ class AcepPattern(BaseModel):
     color: str | None = None
     extra_info: dict[str, Any] = Field(default_factory=dict, alias="extraInfo")
 
-    def _v3_clip_base(self, unit: Literal["tick", "sec"]) -> dict[str, Any]:
+    def _clip_base(self, unit: Literal["tick", "sec"]) -> dict[str, Any]:
         span = {
             "pos": float(self.pos),
             "dur": float(self.dur),
             "clipPos": float(self.clip_pos),
             "clipDur": float(self.clip_dur),
         }
-        fade = {"length": 0.0, "shapeX": 0.0, "shapeY": 0.0, "crossfade": False}
         return {
             "id": self.uuid or uuid_str(),
             "name": self.name,
@@ -529,8 +542,8 @@ class AcepPattern(BaseModel):
             "enabled": True if self.enabled is None else self.enabled,
             "ticks": span if unit == "tick" else None,
             "seconds": span if unit == "sec" else None,
-            "fadeIn": fade,
-            "fadeOut": fade,
+            "fadeIn": _fade_dict(),
+            "fadeOut": _fade_dict(),
         }
 
 
@@ -613,6 +626,31 @@ class AcepAudioPattern(AcepPattern):
     fade_out: AcepAudioFadeEffect | None = Field(None, alias="fadeOut")
     validate_path = field_validator("path", mode="before")(audio_path_validator)
 
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler: Any, info: SerializationInfo) -> Any:
+        result: dict[str, Any] = handler(self)
+        if not _is_acep3_context(info):
+            return result
+        return {
+            "base": self._clip_base("sec"),
+            "path": self.path,
+            "gain": self.gain if self.gain is not None else 0.0,
+            "reversed": False,
+            "pitch": 0.0,
+            "formant": 0.0,
+            "warp": None,
+            "beatGrid": {
+                "offset": 0.0,
+                "length": 0.0,
+                "beats": f64_cbor_tag([]),
+                "downbeats": f64_cbor_tag([]),
+                "adoptIfWholeSource": False,
+            },
+            "beatAnalysis": None,
+            "analyzedBpm": self.analyzed_bpm,
+            "analyzedBpmCleared": False,
+        }
+
 
 class AcepVocalPattern(AcepPattern):
     language: AcepLyricsLanguage = AcepLyricsLanguage.CHINESE
@@ -623,6 +661,40 @@ class AcepVocalPattern(AcepPattern):
     fade_in: dict[str, Any] | None = Field(None, alias="fadeIn")
     fade_out: dict[str, Any] | None = Field(None, alias="fadeOut")
     vocal_controls: dict[str, Any] | None = Field(None, alias="vocalControls")
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler: Any, info: SerializationInfo) -> Any:
+        result: dict[str, Any] = handler(self)
+        if not _is_acep3_context(info):
+            return result
+        notes = [
+            {
+                "id": note.uuid or uuid_str(),
+                "pos": note.pos,
+                "dur": note.dur,
+                "pitch": note.pitch,
+                "lyric": note.lyric,
+                "language": note.language.value,
+                "syllable": note.syllable or None,
+                "frozenDefaultSyllable": note.freezed_default_syllable,
+                "headConsonants": note.head_consonants or [],
+                "tailConsonants": note.tail_consonants or [],
+                "phonemeTimings": [],
+                "vibrato": note.vibrato.model_dump(mode="python", by_alias=True)
+                if note.vibrato
+                else None,
+                "breath": float(note.br_len or 0.0),
+            }
+            for note in self.notes
+        ]
+        return {
+            "base": self._clip_base("tick"),
+            "notes": notes,
+            "parameters": self.parameters.model_dump(
+                mode="python", by_alias=True, context={"acep3": True}
+            ),
+            "vocalControls": self.vocal_controls or {},
+        }
 
 
 class AcepInstrumentPattern(AcepPattern):
@@ -697,7 +769,7 @@ class AcepTrackProperties(AcepEffectTrackBase):
                     data["soundSourceMetadata"] = note_base["soundSource"]
         return data
 
-    def _v3_base(
+    def _track_base(
         self, row: int, region: str = "arrangement", color: str | None = None
     ) -> dict[str, Any]:
         return {
@@ -718,6 +790,110 @@ class AcepTrackProperties(AcepEffectTrackBase):
             "automation": {"lanes": [], "hungRows": []},
         }
 
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler: Any, info: SerializationInfo) -> Any:
+        result: dict[str, Any] = handler(self)
+        if not _is_acep3_context(info):
+            return result
+        ctx: dict[str, Any] = info.context
+        row = ctx.get("row", 0)
+        if isinstance(self, AcepAudioTrack):
+            return {
+                "type": self.type_,
+                "base": self._track_base(row),
+                "inputChannel": self.input_channel_index,
+                "clips": [
+                    p.model_dump(mode="python", by_alias=True, context={"acep3": True})
+                    for p in self.patterns
+                ],
+            }
+        if isinstance(self, AcepVocalTrack):
+            singers = []
+            for s in self.singers:
+                sd = s.model_dump(mode="python", by_alias=True)
+                singer = sd.get("singer", {})
+                singers.append(
+                    {
+                        "singer": {
+                            "id": singer.get("id", DEFAULT_SINGER_ID),
+                            "group": singer.get("group") or "",
+                            "name": singer.get("name", DEFAULT_SINGER),
+                            "head": singer.get("head"),
+                            "router": singer.get("router")
+                            if singer.get("router") is not None
+                            else 1,
+                            "state": singer.get("state", "Unmixed"),
+                            "composition": [
+                                {
+                                    "code": c.get("code", DEFAULT_SEED),
+                                    "timbre": c.get("timbre", 1.0),
+                                    "style": c.get("style", 1.0),
+                                    "lock": c.get("lock", True),
+                                }
+                                for c in singer.get("composition", [])
+                            ],
+                        },
+                        "gain": s.gain,
+                        "mute": s.mute,
+                        "randomSeed": s.random_seed,
+                    }
+                )
+            room_effect = self.room_effect or {
+                "enabled": False,
+                "type": "Studio Room",
+                "x": 0.0,
+                "y": 0.0,
+            }
+            if "type" not in room_effect:
+                room_effect = {
+                    **room_effect,
+                    "type": "Studio Room",
+                    "x": room_effect.get("x", 0.0),
+                    "y": room_effect.get("y", 0.0),
+                }
+            choir = (
+                self.choir_config
+                if self.choir_config.get("enabled") is not None
+                else {"enabled": False, "offset": 0.08, "spread": 3.0}
+            )
+            if "offset" not in choir or "spread" not in choir:
+                choir = {"enabled": False, "offset": 0.08, "spread": 3.0}
+            return {
+                "type": self.type_,
+                "base": self._track_base(row),
+                "noteBase": {
+                    "midiInput": {"type": "all", "device": None, "channel": None},
+                    "soundSource": self.sound_source_metadata
+                    or {
+                        "group": "",
+                        "id": None,
+                        "name": "",
+                        "state": "unmixed",
+                        "unisonPreset": False,
+                    },
+                    "sourceCard": {"collapsed": False, "sideAreaOpen": False},
+                },
+                "singers": singers,
+                "choir": choir,
+                "roomEffect": room_effect,
+                "language": self.language.value,
+                "recordMode": self.record_mode or "monophonic",
+                "clips": [
+                    p.model_dump(mode="python", by_alias=True, context={"acep3": True})
+                    for p in self.patterns
+                ],
+            }
+        if isinstance(self, AcepChordTrack):
+            return {
+                "type": self.type_,
+                "base": self._track_base(0, region="chord", color=self.color or "#91bcdc"),
+                "clips": [
+                    p.model_dump(mode="python", by_alias=True, context={"acep3": True})
+                    for p in self.patterns
+                ],
+            }
+        return result
+
 
 class AcepEmptyTrack(AcepTrackProperties, BaseModel):
     type_: Literal["empty"] = Field(default="empty", alias="type")
@@ -727,55 +903,6 @@ class AcepAudioTrack(AcepTrackProperties, BaseModel):
     type_: Literal["audio"] = Field(default="audio", alias="type")
     patterns: list[AcepAudioPattern] = Field(default_factory=list)
     input_channel_index: int | None = Field(None, alias="inputChannelIndex")
-
-    def to_v3_section(self, row: int) -> dict[str, Any]:
-        clips = []
-        for p in self.patterns:
-            c = p.model_dump(mode="json", by_alias=True)
-            for key in (
-                "pos",
-                "dur",
-                "clipPos",
-                "clipDur",
-                "timeUnit",
-                "uuid",
-                "name",
-                "color",
-                "enabled",
-                "extraInfo",
-            ):
-                c.pop(key, None)
-            clip_base = p._v3_clip_base("sec")
-            c.pop("fadeIn", None)
-            c.pop("fadeOut", None)
-            beat_grid = {
-                "offset": 0.0,
-                "length": 0.0,
-                "beats": AcepF64Array(),
-                "downbeats": AcepF64Array(),
-                "adoptIfWholeSource": False,
-            }
-            clips.append(
-                {
-                    "base": clip_base,
-                    "path": p.path,
-                    "gain": p.gain if p.gain is not None else 0.0,
-                    "reversed": False,
-                    "pitch": 0.0,
-                    "formant": 0.0,
-                    "warp": None,
-                    "beatGrid": beat_grid,
-                    "beatAnalysis": None,
-                    "analyzedBpm": p.analyzed_bpm,
-                    "analyzedBpmCleared": False,
-                }
-            )
-        return {
-            "type": self.type_,
-            "base": self._v3_base(row),
-            "inputChannel": self.input_channel_index,
-            "clips": clips,
-        }
 
 
 class AcepInstrumentTrack(AcepTrackProperties, BaseModel):
@@ -830,111 +957,6 @@ class AcepVocalTrack(AcepTrackProperties, BaseModel):
     record_mode: str | None = Field(None, alias="recordMode")
     sound_source_metadata: dict[str, Any] | None = Field(None, alias="soundSourceMetadata")
 
-    def to_v3_section(self, row: int) -> dict[str, Any]:
-        clips = []
-        for p in self.patterns:
-            notes = [
-                {
-                    "id": n.uuid or uuid_str(),
-                    "pos": n.pos,
-                    "dur": n.dur,
-                    "pitch": n.pitch,
-                    "lyric": n.lyric,
-                    "language": n.language.value,
-                    "syllable": n.syllable or None,
-                    "frozenDefaultSyllable": n.freezed_default_syllable,
-                    "headConsonants": n.head_consonants or [],
-                    "tailConsonants": n.tail_consonants or [],
-                    "phonemeTimings": [],
-                    "vibrato": n.vibrato.model_dump(mode="json", by_alias=True)
-                    if n.vibrato
-                    else None,
-                    "breath": float(n.br_len or 0.0),
-                }
-                for n in p.notes
-            ]
-            clips.append(
-                {
-                    "base": p._v3_clip_base("tick"),
-                    "notes": notes,
-                    "parameters": p.parameters.to_v3_parameters(),
-                    "vocalControls": p.vocal_controls or {},
-                }
-            )
-        singers = []
-        for s in self.singers:
-            sd = s.model_dump(mode="json", by_alias=True)
-            singer = sd.get("singer", {})
-            # v3 sound source custom singer fields
-            singer.setdefault("group", "")
-            singer.setdefault("router", 1)
-            singers.append(
-                {
-                    "singer": {
-                        "id": singer.get("id", DEFAULT_SINGER_ID),
-                        "group": singer.get("group") or "",
-                        "name": singer.get("name", DEFAULT_SINGER),
-                        "head": singer.get("head"),
-                        "router": singer.get("router") if singer.get("router") is not None else 1,
-                        "state": singer.get("state", "Unmixed"),
-                        "composition": [
-                            {
-                                "code": c.get("code", DEFAULT_SEED),
-                                "timbre": c.get("timbre", 1.0),
-                                "style": c.get("style", 1.0),
-                                "lock": c.get("lock", True),
-                            }
-                            for c in singer.get("composition", [])
-                        ],
-                    },
-                    "gain": s.gain,
-                    "mute": s.mute,
-                    "randomSeed": s.random_seed,
-                }
-            )
-        room_effect = self.room_effect or {
-            "enabled": False,
-            "type": "Studio Room",
-            "x": 0.0,
-            "y": 0.0,
-        }
-        if "type" not in room_effect:
-            room_effect = {
-                **room_effect,
-                "type": "Studio Room",
-                "x": room_effect.get("x", 0.0),
-                "y": room_effect.get("y", 0.0),
-            }
-        choir = (
-            self.choir_config
-            if self.choir_config.get("enabled") is not None
-            else {"enabled": False, "offset": 0.08, "spread": 3.0}
-        )
-        if "offset" not in choir or "spread" not in choir:
-            choir = {"enabled": False, "offset": 0.08, "spread": 3.0}
-        return {
-            "type": self.type_,
-            "base": self._v3_base(row),
-            "noteBase": {
-                "midiInput": {"type": "all", "device": None, "channel": None},
-                "soundSource": self.sound_source_metadata
-                or {
-                    "group": "",
-                    "id": None,
-                    "name": "",
-                    "state": "unmixed",
-                    "unisonPreset": False,
-                },
-                "sourceCard": {"collapsed": False, "sideAreaOpen": False},
-            },
-            "singers": singers,
-            "choir": choir,
-            "roomEffect": room_effect,
-            "language": self.language.value,
-            "recordMode": self.record_mode or "monophonic",
-            "clips": clips,
-        }
-
     @model_validator(mode="after")
     def migrate_singer_attr(self) -> Self:
         if self.singer is not None:
@@ -967,25 +989,22 @@ class AcepChordPattern(AcepPattern):
     chords: list[AcepChord] = Field(default_factory=list)
     time_unit: str | None = Field("tick", alias="timeUnit")
 
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler: Any, info: SerializationInfo) -> Any:
+        result: dict[str, Any] = handler(self)
+        if not _is_acep3_context(info):
+            return result
+        chords = []
+        for chord in self.chords:
+            cd = chord.model_dump(mode="python", by_alias=True)
+            cd["id"] = uuid_str()
+            chords.append(cd)
+        return {"base": self._clip_base("tick"), "chords": chords}
+
 
 class AcepChordTrack(AcepTrackProperties, BaseModel):
     type_: Literal["chord"] = Field(default="chord", alias="type")
     patterns: list[AcepChordPattern] = Field(default_factory=list)
-
-    def to_v3_section(self, row: int = 0) -> dict[str, Any]:
-        clips = []
-        for p in self.patterns:
-            chords = []
-            for c in p.chords:
-                cd = c.model_dump(mode="json", by_alias=True)
-                cd["id"] = uuid_str()
-                chords.append(cd)
-            clips.append({"base": p._v3_clip_base("tick"), "chords": chords})
-        return {
-            "type": self.type_,
-            "base": self._v3_base(row, region="chord", color=self.color or "#91bcdc"),
-            "clips": clips,
-        }
 
 
 class AcepClipTimeRange(BaseModel):
@@ -1134,12 +1153,16 @@ class AcepProject(BaseModel):
     vocal_control_route: int | None = Field(None, alias="vocalControlRoute")
     canvas: dict[str, Any] | None = None
 
-    def to_v3_project_section(self) -> dict[str, Any]:
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler: Any, info: SerializationInfo) -> Any:
+        result: dict[str, Any] = handler(self)
+        if not _is_acep3_context(info):
+            return result
         tempos = [
             {"position": float(t.position), "bpm": t.bpm, "bend": float(t.bend or 0.0)}
             for t in self.tempos
         ] or [{"position": 0.0, "bpm": 120.0, "bend": 0.0}]
-        return {
+        section = {
             "canvas": self.canvas
             or {"adaptive": True, "frameRate": 30.0, "height": 480, "width": 1400},
             "clipColorIndex": self.color_index,
@@ -1166,7 +1189,6 @@ class AcepProject(BaseModel):
             or [{"barPos": 0, "numerator": 4, "denominator": 4}],
             "trackColorIndex": self.color_index,
             "trackPaletteStart": 0,
-            "tracks": [],
             "vocalControlRoute": self.vocal_control_route
             if self.vocal_control_route is not None
             else 2,
@@ -1205,6 +1227,21 @@ class AcepProject(BaseModel):
                 "timeSignatureLane": {"height": 48.0},
             },
         }
+
+        arrangement_tracks = [
+            t for t in self.tracks if isinstance(t, (AcepVocalTrack, AcepAudioTrack))
+        ]
+        serialized_tracks = [
+            t.model_dump(mode="python", by_alias=True, context={"acep3": True, "row": row})
+            for row, t in enumerate(arrangement_tracks)
+        ]
+        chord_tracks = [
+            t.model_dump(mode="python", by_alias=True, context={"acep3": True, "row": 0})
+            for t in self.tracks
+            if isinstance(t, AcepChordTrack)
+        ]
+        section["tracks"] = [*serialized_tracks, *chord_tracks]
+        return section
 
     @model_validator(mode="before")
     @classmethod
