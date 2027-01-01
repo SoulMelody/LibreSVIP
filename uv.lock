@@ -2533,7 +2533,7 @@ requires-dist = [
     { name = "universal-pathlib", specifier = ">=0.3.11,<1.0.0" },
     { name = "wanakana-python", index = "https://www.piwheels.org/simple/" },
     { name = "winloop", marker = "sys_platform == 'win32' and extra == 'cli'", specifier = ">=0.8.4" },
-    { name = "xsdata-pydantic", specifier = ">=26.12,<26.13" },
+    { name = "xsdata-pydantic", specifier = ">=27.1,<27.2" },
     { name = "yamlcore", specifier = ">=0.1.1" },
     { name = "zeromcp", marker = "extra == 'cli'", specifier = ">=1.10.3" },
     { name = "zhon", specifier = ">=2.1.1,<3.0.0" },
@@ -6408,15 +6408,15 @@ cli = [
 
 [[package]]
 name = "xsdata-pydantic"
-version = "26.12"
+version = "27.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
     { name = "xsdata" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b7/3a/89451a31f13e28bd0dae9c1de60ab17726e0583ca54a61e1969884dc45e3/xsdata_pydantic-26.12.tar.gz", hash = "sha256:46b2eabdd85f465cc1159557709bad6559ffc33cd44211f6a05a0803e29500fb", size = 22640, upload-time = "2026-12-13T09:49:21.957Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/55/c9/94c53d6f0ffa48305888a2eb625a95a3215af1b702dd4a8b9cf474b46816/xsdata_pydantic-27.1.tar.gz", hash = "sha256:e00d9b17f7a1e57afbcba74f2fca6b2e4d5319e2033488985627e6a329173cda", size = 28061, upload-time = "2027-01-01T08:07:06.49Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ec/6f/6ecd0bd22cce5b4113303564e9aeef2777ff36682438ebb404c3cd28ddec/xsdata_pydantic-26.12-py3-none-any.whl", hash = "sha256:838c7287a2a19b55aef4b1d03c7ff89aa0bae992ea3ccb362d9b8f7f069b4823", size = 11162, upload-time = "2026-12-13T09:49:20.673Z" },
+    { url = "https://files.pythonhosted.org/packages/92/de/e1869653e8c782787336a8eed84f56f84bc49c51687fd6aa79cfd037bd0a/xsdata_pydantic-27.1-py3-none-any.whl", hash = "sha256:110efc1799ea042dde396ad5b9a30e060e44285f873f981f5d1de10a38d7a07d", size = 13491, upload-time = "2027-01-01T08:07:05.021Z" },
 ]
 
 [[package]]
