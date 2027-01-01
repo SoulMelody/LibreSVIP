@@ -2,6 +2,7 @@ import pathlib
 from importlib.resources import files
 from typing import TYPE_CHECKING, Any
 
+from xsdata.formats.dataclass.parsers.config import ParserConfig
 from xsdata.formats.dataclass.serializers.config import SerializerConfig
 from xsdata_pydantic.bindings import XmlParser, XmlSerializer
 
@@ -75,7 +76,7 @@ class VsqxConverter(plugin_base.SVSConverter):
     @classmethod
     def load(cls, path: pathlib.Path, options: plugin_base.OptionsDict) -> Project:
         options_obj = cls.input_option_cls.model_validate(options)
-        xml_parser = XmlParser()
+        xml_parser = XmlParser(config=ParserConfig(recover=True))
         vsqx_proj: Vsqx = xml_parser.from_bytes(path.read_bytes())
         return VsqxParser(options_obj, path).parse_project(vsqx_proj)
 
@@ -92,8 +93,7 @@ class VsqxConverter(plugin_base.SVSConverter):
         vsqx_proj = vsqx_generator_class(options_obj).generate_project(project)
         xml_serializer = XmlSerializer(
             config=SerializerConfig(
-                pretty_print=options_obj.pretty_xml,
-                pretty_print_indent="\t",
+                indent="\t" if options_obj.pretty_xml else None,
                 schema_location=f"{vsqx_namespace} vsq{options_obj.vsqx_version.value}.xsd",
             ),
             writer=VocaloidXMLWriter,

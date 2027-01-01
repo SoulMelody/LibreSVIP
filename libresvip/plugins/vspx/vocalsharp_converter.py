@@ -3,6 +3,7 @@ import re
 from importlib.resources import files
 from typing import Any
 
+from xsdata.formats.dataclass.parsers.config import ParserConfig
 from xsdata.formats.dataclass.serializers.config import SerializerConfig
 from xsdata_pydantic.bindings import XmlParser, XmlSerializer
 
@@ -72,7 +73,9 @@ class VocalSharpConverter(plugin_base.SVSConverter):
     @classmethod
     def load(cls, path: pathlib.Path, options: plugin_base.OptionsDict) -> Project:
         options_obj = cls.input_option_cls(**options)
-        vspx_project = XmlParser().from_bytes(path.read_bytes(), VocalSharpProject)
+        vspx_project = XmlParser(config=ParserConfig(recover=True)).from_bytes(
+            path.read_bytes(), VocalSharpProject
+        )
         return VocalSharpParser(options_obj).parse_project(vspx_project)
 
     @classmethod
@@ -80,7 +83,7 @@ class VocalSharpConverter(plugin_base.SVSConverter):
         options_obj = cls.output_option_cls(**options)
         vspx_project = VocalSharpGenerator(options_obj).generate_project(project)
         serializer = XmlSerializer(
-            config=SerializerConfig(pretty_print=True, pretty_print_indent="\t"),
+            config=SerializerConfig(indent="\t"),
             writer=VocalSharpXMLWriter,
         )
         xml_text = serializer.render(vspx_project)

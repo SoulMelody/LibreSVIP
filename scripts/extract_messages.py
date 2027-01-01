@@ -65,7 +65,7 @@ def extract_from_qt_ts(
     comment_tags: list[str],
     options: dict[str, Any],
 ) -> Iterator[tuple[int, str, str | tuple[str, str], str]]:
-    xml_parser = XmlParser(config=ParserConfig(fail_on_unknown_properties=False))
+    xml_parser = XmlParser(config=ParserConfig(fail_on_unknown_properties=False, recover=True))
     ts = xml_parser.from_bytes(fileobj.read(), Ts)
     for context in ts.context:
         context_name = context.name.content[0]

@@ -26,9 +26,9 @@ class CeVIOConverter(plugin_base.SVSConverter):
     @classmethod
     def load(cls, path: pathlib.Path, options: plugin_base.OptionsDict) -> Project:
         options_obj = cls.input_option_cls.model_validate(options)
-        ccs_project = XmlParser(config=ParserConfig(fail_on_unknown_properties=False)).from_bytes(
-            path.read_bytes(), CeVIOCreativeStudioProject
-        )
+        ccs_project = XmlParser(
+            config=ParserConfig(fail_on_unknown_properties=False, recover=True)
+        ).from_bytes(path.read_bytes(), CeVIOCreativeStudioProject)
         return CeVIOParser(options_obj).parse_project(ccs_project)
 
     @classmethod
@@ -40,8 +40,6 @@ class CeVIOConverter(plugin_base.SVSConverter):
     ) -> None:
         options_obj = cls.output_option_cls.model_validate(options)
         ccs_project = CeVIOGenerator(options_obj).generate_project(project)
-        serializer = XmlSerializer(
-            config=SerializerConfig(pretty_print=True),
-        )
+        serializer = XmlSerializer(config=SerializerConfig(indent="  "))
         xml_text = serializer.render(ccs_project)
         path.write_bytes(xml_text.encode("utf-8"))

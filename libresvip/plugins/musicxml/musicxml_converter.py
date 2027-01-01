@@ -40,7 +40,7 @@ class MusicXMLConverter(plugin_base.SVSConverter):
     def load(cls, path: pathlib.Path, options: plugin_base.OptionsDict) -> Project:
         options_obj = cls.input_option_cls(**options)
         content = path.read_bytes()
-        xml_parser = XmlParser(config=ParserConfig(fail_on_unknown_properties=False))
+        xml_parser = XmlParser(config=ParserConfig(fail_on_unknown_properties=False, recover=True))
         if content[:2] == b"PK":
             zip_path = zipfile.Path(io.BytesIO(content))
             container_content = (zip_path / "META-INF/container.xml").read_bytes()
@@ -61,7 +61,5 @@ class MusicXMLConverter(plugin_base.SVSConverter):
     def dump(cls, path: pathlib.Path, project: Project, options: plugin_base.OptionsDict) -> None:
         options_obj = cls.output_option_cls(**options)
         score = MusicXMLGenerator(options_obj).generate_project(project)
-        xml_serializer = XmlSerializer(
-            config=SerializerConfig(pretty_print=True), writer=MusicXMLWriter
-        )
+        xml_serializer = XmlSerializer(config=SerializerConfig(indent="  "), writer=MusicXMLWriter)
         path.write_bytes(xml_serializer.render(score).encode("utf-8"))

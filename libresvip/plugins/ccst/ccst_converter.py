@@ -26,14 +26,14 @@ class CCSTConverter(plugin_base.SVSConverter):
     @classmethod
     def load(cls, path: pathlib.Path, options: plugin_base.OptionsDict) -> Project:
         options_obj = cls.input_option_cls.model_validate(options)
-        ccst_project = XmlParser(config=ParserConfig(fail_on_unknown_properties=False)).from_bytes(
-            path.read_bytes(), CCSTProject
-        )
+        ccst_project = XmlParser(
+            config=ParserConfig(fail_on_unknown_properties=False, recover=True)
+        ).from_bytes(path.read_bytes(), CCSTProject)
         return CCSTParser(options_obj).parse_project(ccst_project)
 
     @classmethod
     def dump(cls, path: pathlib.Path, project: Project, options: plugin_base.OptionsDict) -> None:
         options_obj = cls.output_option_cls.model_validate(options)
         ccst_project = CCSTGenerator(options_obj).generate_project(project)
-        serializer = XmlSerializer(config=SerializerConfig(pretty_print=True))
+        serializer = XmlSerializer(config=SerializerConfig(indent="  "))
         path.write_bytes(serializer.render(ccst_project).encode("utf-8"))

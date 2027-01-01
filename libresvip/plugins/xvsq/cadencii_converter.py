@@ -2,6 +2,7 @@ import pathlib
 from importlib.resources import files
 from typing import TYPE_CHECKING
 
+from xsdata.formats.dataclass.parsers.config import ParserConfig
 from xsdata.formats.dataclass.serializers.config import SerializerConfig
 from xsdata_pydantic.bindings import XmlParser, XmlSerializer
 
@@ -28,7 +29,7 @@ class CadenciiConverter(plugin_base.SVSConverter):
     @classmethod
     def load(cls, path: pathlib.Path, options: plugin_base.OptionsDict) -> Project:
         options_obj = cls.input_option_cls.model_validate(options)
-        xml_parser = XmlParser()
+        xml_parser = XmlParser(config=ParserConfig(recover=True))
         xvsq_proj: VsqFileEx = xml_parser.from_bytes(path.read_bytes())
         return CadenciiParser(options=options_obj).parse_project(xvsq_proj)
 
@@ -36,10 +37,7 @@ class CadenciiConverter(plugin_base.SVSConverter):
     def dump(cls, path: pathlib.Path, project: Project, options: plugin_base.OptionsDict) -> None:
         options_obj = cls.output_option_cls.model_validate(options)
         xml_serializer = XmlSerializer(
-            config=SerializerConfig(
-                pretty_print=options_obj.pretty_xml,
-                pretty_print_indent="\t",
-            ),
+            config=SerializerConfig(indent="\t" if options_obj.pretty_xml else None),
         )
         xvsq_project = CadenciiGenerator(options=options_obj).generate_project(project)
         path.write_bytes(xml_serializer.render(xvsq_project).encode("utf-8"))
