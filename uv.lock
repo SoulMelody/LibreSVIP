@@ -2572,7 +2572,7 @@ all = [
     { name = "types-pyinstaller", specifier = ">=6.22.1.20261226" },
     { name = "types-pyyaml", specifier = ">=6.0.12.20261230" },
     { name = "types-ujson", specifier = ">=5.10.0.20250822" },
-    { name = "xsdata", extras = ["cli"], specifier = ">=26.12" },
+    { name = "xsdata", extras = ["cli"], specifier = ">=27.1" },
     { name = "zensical", specifier = ">=0.1.8" },
 ]
 code-gen = [
@@ -2581,7 +2581,7 @@ code-gen = [
     { name = "protoc-gen-py", specifier = ">=0.7.0,<0.8.0" },
     { name = "protoloom", specifier = ">=0.1.4" },
     { name = "pyside6-addons", specifier = ">=6.12.1,<6.13.0" },
-    { name = "xsdata", extras = ["cli"], specifier = ">=26.12" },
+    { name = "xsdata", extras = ["cli"], specifier = ">=27.1" },
 ]
 docs = [{ name = "zensical", specifier = ">=0.1.8" }]
 i18n = [{ name = "babel", specifier = ">=2.19.0" }]
@@ -6391,11 +6391,11 @@ wheels = [
 
 [[package]]
 name = "xsdata"
-version = "26.12"
+version = "27.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ee/7d/fc4b74a8bae9bdaffe343ef1206dc6944ee628caa1725c1aac05d13c34b4/xsdata-26.12.tar.gz", hash = "sha256:f805b0dcd4e6cb499276ef321062bcb94f0933f4f00ba85215d878aa9a11466c", size = 364150, upload-time = "2026-12-13T09:43:56.959Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/30/38/afc08ab524557a0fc4d1fbe4d8149831b12a1a9b43786f2f1ff66fdb5e85/xsdata-27.1.tar.gz", hash = "sha256:b2a6703cec521bb961f34c55f008e86b57a9ffc0ab68c4da11f76f18c96d50d0", size = 511979, upload-time = "2027-01-01T07:48:32.458Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a1/ca/781ab1a7cf9874877fabbc55da06245ed3e3484c57bbdf7c38776a290b91/xsdata-26.12-py3-none-any.whl", hash = "sha256:35f15e31fb8acee10112ab89d49dfafe290a13acdce069b83a9f3a2fe093ca87", size = 246750, upload-time = "2026-12-13T09:43:55.226Z" },
+    { url = "https://files.pythonhosted.org/packages/3b/1c/f663da729d705ecc3863c7730327f8df6ea1cf2bfb1c62d6e39563abd6ac/xsdata-27.1-py3-none-any.whl", hash = "sha256:667a0698f0a5cd418cc90ffd71b89886d4a8197defa67ef0d79f2e7b6d1e3114", size = 296349, upload-time = "2027-01-01T07:48:30.892Z" },
 ]
 
 [package.optional-dependencies]
