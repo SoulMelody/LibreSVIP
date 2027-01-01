@@ -1000,7 +1000,8 @@
 <p><code>--snake-case-field</code> 会把 camelCase 键转成 snake_case 字段并<strong>自动保留原始键名作为别名</strong>（生成 <code>full_name: str = Field(..., alias='fullName')</code>），正好对齐本仓库“snake_case 字段 + camelCase 别名 + <code>by_alias=True</code> 序列化”的约定，省掉最机械的手写工作；<code>--base-class</code> 让模型直接继承仓库的 <code>BaseModel</code>；<code>--disable-timestamp</code> 保证重复生成不产生无谓 diff。生成结果仍是初版——之后照<a href="../coding_style/">代码规范</a>清理：把必填改成可选并给默认值、删掉转换用不到的冗余字段。</p>
 <h2 id="xmlxsdata">XML：xsdata</h2>
 <p>XML 格式统一用 <a href="https://xsdata.readthedocs.io/">xsdata</a> 处理，仓库用的是它的 pydantic 集成 <code>xsdata-pydantic</code>（<code>XmlParser</code> / <code>XmlSerializer</code>）。生成的模型放进插件目录的 <code>models/</code> 子包（参考 <code>vsqx</code>：<code>models/vsqx3.py</code>、<code>models/vsqx4.py</code>）：</p>
-<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>--group<span class="w"> </span>code_gen<span class="w"> </span>xsdata<span class="w"> </span>generate<span class="w"> </span>--output<span class="w"> </span>xsdata_pydantic<span class="w"> </span>样例文件或xsd<span class="w"> </span>-o<span class="w"> </span>libresvip/plugins/&lt;format&gt;/models/
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>libresvip/plugins/&lt;format&gt;
+uv<span class="w"> </span>run<span class="w"> </span>--group<span class="w"> </span>code_gen<span class="w"> </span>xsdata<span class="w"> </span>generate<span class="w"> </span>--output<span class="w"> </span>pydantic<span class="w"> </span>-p<span class="w"> </span>models<span class="w"> </span>样例文件或xsd
 </code></pre></div>
 <p><code>scripts/ts_model.py</code> 是同一个套路应用在 Qt Linguist <code>.ts</code> 文件上的例子——为"格式本身没有官方 schema"的情况提供了参照：拿一份样例文件生成模型，再手工修整。</p>
 <h2 id="tatsu-jinja2">自定义文本格式：tatsu 文法 + jinja2 模板</h2>

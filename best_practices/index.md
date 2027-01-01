@@ -32,7 +32,8 @@ uv run --group code_gen datamodel-codegen \
 XML 格式统一用 [xsdata](<https://xsdata.readthedocs.io/>) 处理，仓库用的是它的 pydantic 集成 `xsdata-pydantic`（`XmlParser` / `XmlSerializer`）。生成的模型放进插件目录的 `models/` 子包（参考 `vsqx`：`models/vsqx3.py`、`models/vsqx4.py`）：
 
 ```
-uv run --group code_gen xsdata generate --output xsdata_pydantic 样例文件或xsd -o libresvip/plugins/<format>/models/
+cd libresvip/plugins/<format>
+uv run --group code_gen xsdata generate --output pydantic -p models 样例文件或xsd
 ```
 
 `scripts/ts_model.py` 是同一个套路应用在 Qt Linguist `.ts` 文件上的例子——为"格式本身没有官方 schema"的情况提供了参照：拿一份样例文件生成模型，再手工修整。
