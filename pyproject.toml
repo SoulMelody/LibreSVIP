@@ -46,7 +46,7 @@ dependencies = [
   "protobuf-py<0.8.0,>=0.7.0",
   "pydantic<3.0.0,>=2.14.4",
   "pydantic-extra-types<3.0.0,>=2.11.1",
-  "pydantic-settings<3.0.0,>=2.16.4",
+  "pydantic-settings<3.0.0,>=2.17.0",
   "pymediainfo<=8.0.0; (sys_platform == \"win32\" or sys_platform == \"darwin\" or sys_platform == \"linux\")",
   "pypinyin<1.0.0,>=0.56.0",
   "pysubs2<2.0.0,>=1.9.1; python_version >= \"3.12\"",
