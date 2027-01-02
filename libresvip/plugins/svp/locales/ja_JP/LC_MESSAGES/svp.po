@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Japanese\n"
 "Language: ja_JP\n"
-"PO-Revision-Date: 2026-12-01 03:15\n"
+"PO-Revision-Date: 1970-01-01 00:00\n"
 
 msgid "Compatible with Synthesizer V Studio 1.9.0 and below"
 msgstr "Synthesizer V Studio 1.9.0 以前と互換"
@@ -141,14 +141,20 @@ msgstr "パフォーマンス向上のためパラメータ点の平均サンプ
 msgid "Reduce the sampling interval to improve the accuracy of parameter curves, but may cause rendering lag (e.g. Synthesizer V Studio Pro + AI voicebank). Please set this value according to your hardware configuration and actual experience."
 msgstr "サンプリング間隔を小さくするとパラメータカーブの精度が向上しますが、描画の遅延を引き起こす可能性があります（例: Synthesizer V Studio Pro + AI 音源）。ハードウェア構成と実際の使用感に応じてこの値を設定してください。"
 
-msgid "Override default language for the voicebank"
-msgstr "音源の既定言語を上書き"
-
 msgid "Fit legacy pitch deviation with cubic curves (5 cents)"
 msgstr "旧バージョンのピッチ偏差を三次曲線で近似（5 セント）"
 
 msgid "For Synthesizer V 1.x only; uses the full-resolution pitch curve instead of the sampling interval. Falls back to linear if cubic fitting cannot meet the tolerance."
 msgstr "Synthesizer V 1.x 専用。サンプリング間隔を使わず、元の解像度のピッチカーブを使用します。三次曲線で許容誤差を満たせない場合は線形曲線を使用します。"
+
+msgid "Override default language for the voicebank"
+msgstr "音源の既定言語を上書き"
+
+msgid "Write the phoneme layer"
+msgstr ""
+
+msgid "Synthesizer V derives the phonemes from the lyrics, which is what LibreSVIP does by default; turn this on to write the stored pronunciation of every note into the phoneme layer instead (converted to the project language's notation)."
+msgstr ""
 
 msgid "SynthV Studio"
 msgstr "SynthV Studio"

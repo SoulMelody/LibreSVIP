@@ -10,13 +10,22 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
-"PO-Revision-Date: 2026-12-01 03:15\n"
+"PO-Revision-Date: 1970-01-01 00:00\n"
 
-msgid "Export as legacy format"
-msgstr "导出为旧版格式"
+msgid "Legacy binary format"
+msgstr ""
 
-msgid "Export in the legacy binary PPSF format instead of the newer ZIP-based JSON format"
-msgstr "导出旧式二进制PPSF格式，而不是基于NT版本较新的格式"
+msgid "Compatible with Piapro Studio NT2 1.2.2.2 and below"
+msgstr ""
+
+msgid "Compatible with Piapro Studio NT2 1.3.0 and up"
+msgstr ""
+
+msgid "Project file version"
+msgstr ""
+
+msgid "Pick the Piapro Studio version you will open the project with. The project layout below 1.3.0 is also readable by 1.3.0 and keeps the pitch closer to the imported curve; the 1.3.0 layout stores the pitch as per-note f0 points and lets the engine smooth it more. The legacy binary format targets very old versions."
+msgstr ""
 
 msgid "Ppsf"
 msgstr ""
