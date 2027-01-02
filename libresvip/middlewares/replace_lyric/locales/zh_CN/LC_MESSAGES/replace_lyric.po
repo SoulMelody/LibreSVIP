@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
-"PO-Revision-Date: 2026-12-01 03:15\n"
+"PO-Revision-Date: 1970-01-01 00:00\n"
 
 msgid "Name of lyric replacement preset"
 msgstr "歌词替换预设的名称"

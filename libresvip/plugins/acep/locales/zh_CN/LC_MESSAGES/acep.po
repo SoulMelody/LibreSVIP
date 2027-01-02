@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
-"PO-Revision-Date: 2026-12-01 03:15\n"
+"PO-Revision-Date: 1970-01-01 00:00\n"
 
 msgid "ACE Studio"
 msgstr ""
@@ -26,6 +26,15 @@ msgstr "YQ之神"
 
 msgid "Unsupported project version"
 msgstr "不支持的工程版本"
+
+msgid "ACEP3 header is cut short"
+msgstr ""
+
+msgid "Unsupported ACEP3 container version"
+msgstr ""
+
+msgid "ACEP3 metadata blocks run past the end of the file"
+msgstr ""
 
 msgid "Chinese"
 msgstr "中文"
@@ -51,11 +60,14 @@ msgstr "法语"
 msgid "Italian"
 msgstr "意大利语"
 
-msgid "Use the project file version which is compatible with ACE Studio 2.0.6 and earlier."
-msgstr "使用兼容ACE Studio 2.0.6 及更早版本的项目文件格式。"
+msgid "Use the legacy JSON-serialized project format, compatible with ACE Studio 2.0.6 and earlier."
+msgstr ""
 
-msgid "Use the project file version of ACE Studio 2.0.7 and later."
-msgstr "使用ACE Studio 2.0.7 及更高版本的项目文件格式。"
+msgid "Use the ACEP2 container format introduced in ACE Studio 2.0.7, compatible with ACE Studio 2.3.0 as well."
+msgstr ""
+
+msgid "Use the ACEP3 container format introduced in ACE Studio 2.3.0, which cannot be opened by ACE Studio 2.2.0 or earlier."
+msgstr ""
 
 msgid "Both strength and tension"
 msgstr "力度与张力"
