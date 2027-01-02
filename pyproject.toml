@@ -138,7 +138,7 @@ code_gen = [
   "xsdata[cli]>=27.1",
 ]
 docs = [
-  "zensical>=0.1.8",
+  "zensical>=0.1.9",
 ]
 i18n = ["babel>=2.19.0"]
 linting = [
